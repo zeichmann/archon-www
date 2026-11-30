@@ -1,0 +1,613 @@
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("media/cinzel-decorative.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Grenze Gotisch";
+  src: url("media/grenze-gotisch.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("media/crimson-pro.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+/* Embedded font notices
+Cinzel Decorative — Copyright (c) 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'
+Grenze Gotisch — Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
+Crimson Pro — Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro)
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+#bbt-kierunki {
+  --figure-sheet: url("media/figury-kroniki.avif");
+  --crest-sheet: url("media/herby-krolestw.avif");
+  --night-map: url("media/atlas-nocy.avif");
+}
+#bbt-kierunki .bbt-page {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  --chronicle: "Crimson Pro", Georgia, serif;
+  --inscription: "Cinzel Decorative", "Palatino Linotype", Georgia, serif;
+  --gothic: "Grenze Gotisch", Georgia, serif;
+  font: 400 18px/1.4 var(--chronicle);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+#bbt-kierunki .bbt-page *, #bbt-kierunki .bbt-page *::before, #bbt-kierunki .bbt-page *::after { box-sizing: border-box; }
+#bbt-kierunki .bbt-page :is(h1,h2,p,figure) { margin: 0; }
+#bbt-kierunki .bbt-page h1, #bbt-kierunki .bbt-page h2 { color: inherit; }
+#bbt-kierunki .bbt-page a { color: inherit; text-decoration: none; }
+#bbt-kierunki .bbt-page button { appearance: none; font: inherit; text-align: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; }
+#bbt-kierunki .bbt-page img { display: block; }
+#bbt-kierunki .bbt-page [hidden] { display: none !important; }
+#bbt-kierunki .site-mast { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: clamp(56px, 7.4cqw, 69px); padding-inline: clamp(18px, 5cqw, 52px); }
+#bbt-kierunki .site-mast nav { display: flex; align-items: center; gap: clamp(16px, 3.4cqw, 37px); }
+#bbt-kierunki .site-mast a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 17px; font-weight: 400; white-space: nowrap; }
+#bbt-kierunki .site-mast a:hover { text-decoration: underline; text-underline-offset: 5px; }
+#bbt-kierunki .site-mast a span, #bbt-kierunki .download-line span, #bbt-kierunki .arena-arrow { font-family: "Segoe UI Symbol", Arial, sans-serif; }
+#bbt-kierunki .site-mast a :is(.nav-short,.nav-long) { font-family: inherit; }
+#bbt-kierunki .site-mast a .nav-short { display: none; }
+#bbt-kierunki .feature { height: clamp(345px, 45cqw, 429px); }
+#bbt-kierunki .lower-section { min-height: clamp(218px, 28cqw, 260px); }
+#bbt-kierunki .atlas-page { color-scheme: light; background: #f3eddf; color: #29221d; }
+#bbt-kierunki .atlas-mast { background: #f7f3e9; border-bottom: 1px solid #dfd6c5; }
+#bbt-kierunki .atlas-hero { position: relative; overflow: hidden; background: #f2ebda; }
+#bbt-kierunki .map-art { position: absolute; inset: 0 0 0 29%; background: url("media/mapa.webp") 67% 50%/cover no-repeat; opacity: var(--map-opacity, .56); mix-blend-mode: multiply; filter: sepia(.4) saturate(.6); mask-image: linear-gradient(90deg, transparent, #000 46%); }
+#bbt-kierunki .atlas-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #eee4d07a, transparent 19%); }
+#bbt-kierunki .hero-miniature { position: absolute; z-index: 1; right: 12.5%; bottom: 5%; width: 32%; height: 92%; object-fit: contain; object-position: center bottom; filter: drop-shadow(2px 4px 3px #4934172b); }
+#bbt-kierunki .figure-shadow { position: absolute; right: 15%; bottom: 3.6%; width: 26%; height: 8%; border-radius: 50%; background: radial-gradient(ellipse at center, #513a2554, transparent 65%); transform: rotate(-5deg); }
+#bbt-kierunki .field-inscription { position: absolute; right: 4%; top: 6%; z-index: 1; font: 700 clamp(43px, 7.2cqw, 78px)/1 var(--inscription); letter-spacing: -.045em; color: #63412565; transform: rotate(-5deg); user-select: none; }
+#bbt-kierunki .atlas-lead { position: relative; z-index: 2; padding-left: 5%; height: 100%; width: 51%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+#bbt-kierunki .genre, #bbt-kierunki .duel-invitation, #bbt-kierunki .faction { font-family: var(--inscription); font-weight: 700; }
+#bbt-kierunki .genre { color: #893c2d; font-size: 13px; letter-spacing: .1em; }
+#bbt-kierunki .atlas-lead h1 { width: min(100%, 404px); margin: 0 0 clamp(16px, 2.6cqw, 27px); }
+#bbt-kierunki .atlas-title-logo { width: 100%; height: auto; }
+#bbt-kierunki .atlas-intro { max-width: 34ch; font: 400 clamp(17px, 2.12cqw, 21px)/1.4 var(--chronicle); color: #51453b; }
+#bbt-kierunki .atlas-page .download-line { display: inline-flex; align-items: center; gap: clamp(18px, 3cqw, 30px); min-height: 44px; width: fit-content; margin-top: clamp(10px, 2cqw, 21px); border-bottom: 2px solid currentColor; color: #823b2b; font: 700 clamp(13px, 1.65cqw, 16px)/1.3 var(--inscription); transition: color .2s; }
+#bbt-kierunki .atlas-page .download-line:hover { color: #47261d; }
+#bbt-kierunki .download-line span { font-size: 19px; }
+#bbt-kierunki .figure-caption { position: absolute; z-index: 2; right: 4.5%; bottom: 5%; color: #412e25; font: 400 16px/1.2 var(--chronicle); }
+#bbt-kierunki .figure-caption span { margin-inline: .3em; opacity: .7; }
+#bbt-kierunki .atlas-lesson { display: grid; grid-template-columns: 40% 1fr; align-items: center; column-gap: 4%; padding: 16px 6% 17px; background: #faf7ee; }
+#bbt-kierunki .board-paper { position: relative; justify-self: center; width: clamp(159px, 21cqw, 210px); aspect-ratio: 1; padding: 14px 0 0 14px; }
+#bbt-kierunki .file-labels, #bbt-kierunki .rank-labels { display: grid; position: absolute; align-items: center; text-align: center; color: #514438; font: 400 12px/1 var(--chronicle); font-variant-numeric: lining-nums tabular-nums; }
+#bbt-kierunki .file-labels { grid-template-columns: repeat(9, 1fr); left: 14px; right: 0; top: 0; height: 12px; }
+#bbt-kierunki .rank-labels { grid-template-rows: repeat(9,1fr); left: 0; width: 11px; bottom: 0; top: 14px; }
+#bbt-kierunki .board-marks { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(9,1fr); grid-template-rows: repeat(9,1fr); isolation: isolate; }
+#bbt-kierunki .square { position: relative; background: #d5bea1; }
+#bbt-kierunki .square[data-tone="L"] { background: #f1e5cd; }
+#bbt-kierunki .square[data-tone="D"] { background: #84766d; }
+#bbt-kierunki .square.power-point::after { content: ""; position: absolute; inset: 33%; border: 1px solid #755136; transform: rotate(45deg); }
+#bbt-kierunki .unit { position: absolute; width: calc(100% / 9); height: calc(100% / 9); left: calc(var(--file) * 100% / 9); top: calc(var(--rank) * 100% / 9); z-index: 2; background-image: var(--figure-sheet); background-size: 400% 400%; background-repeat: no-repeat; }
+#bbt-kierunki .moving-unit { z-index: 4; transition: left .7s cubic-bezier(.35,.03,.21,1), transform .35s; }
+#bbt-kierunki .route-line { position: absolute; z-index: 3; top: 9.2%; left: 5.6%; width: 33.33%; border-top: 2px dotted #9e3c25; }
+#bbt-kierunki .destination { position: absolute; inset: 0 auto auto 33.3333%; width: calc(100% / 9); height: calc(100% / 9); border: 2px solid #9e3c25; }
+#bbt-kierunki .subheading { font: 400 16px/1.2 var(--chronicle); color: #894431; }
+#bbt-kierunki .lesson-copy h2 { margin: 4px 0 8px; font: 700 clamp(23px, 3.25cqw, 34px)/1.18 var(--inscription); letter-spacing: -.018em; }
+#bbt-kierunki .move-note, #bbt-kierunki .fighter-description { max-width: 46ch; font: 400 clamp(17px, 1.95cqw, 20px)/1.38 var(--chronicle); }
+#bbt-kierunki .atlas-intro { text-wrap: balance; }
+#bbt-kierunki .move-note, #bbt-kierunki .fighter-description { text-wrap: pretty; }
+#bbt-kierunki .move-note { color: #584c42; }
+#bbt-kierunki .atlas-page .move-link { min-height: 44px; display: inline-flex; align-items: center; gap: 14px; margin-top: 5px; font: 700 13px/1.3 var(--inscription); color: #823b2b; }
+#bbt-kierunki .move-link:hover .move-label { text-decoration: underline; text-underline-offset: 4px; }
+#bbt-kierunki .move-coords { font: 400 16px/1 var(--chronicle); font-variant-numeric: lining-nums tabular-nums; }
+#bbt-kierunki .duel-page { color-scheme: dark; background: #1b151e; color: #f9f1e5; }
+#bbt-kierunki .duel-mast { background: #17131a; }
+#bbt-kierunki .game-logo { width: clamp(98px, 13cqw, 132px); height: auto; max-height: 84%; object-fit: contain; }
+#bbt-kierunki .duel-mast .roster-nav { color: #d7c9c6; }
+#bbt-kierunki .duel-mast .duel-download { color: #ffdda1; }
+#bbt-kierunki .duel-feature { position: relative; isolation: isolate; background: #1a151c; overflow: hidden; }
+#bbt-kierunki .duel-poster, #bbt-kierunki .arena-still, #bbt-kierunki .poster-tone { position: absolute; inset: 0; }
+#bbt-kierunki .duel-poster { isolation: isolate; }
+#bbt-kierunki .portrait { position: absolute; inset-block: 0; transition: width .52s ease, filter .52s ease; }
+#bbt-kierunki .portrait img { height: 100%; width: 100%; object-fit: cover; }
+#bbt-kierunki .portrait-light { left: 0; width: 57%; }
+#bbt-kierunki .portrait-dark { right: 0; width: 51%; mask-image: linear-gradient(90deg, transparent 0%, #000 15%); filter: saturate(.82) brightness(.89); }
+#bbt-kierunki .portrait-light img { object-position: 55% 29%; }
+#bbt-kierunki .portrait-dark img { object-position: 45% 27%; }
+#bbt-kierunki [data-side="dark"] .portrait-light { width: 51%; filter: saturate(.76) brightness(.85); }
+#bbt-kierunki [data-side="dark"] .portrait-dark { width: 57%; filter: none; }
+#bbt-kierunki .poster-tone { pointer-events: none; z-index: 1; background: linear-gradient(0deg, #160f19 0%, #160f19d4 12%, #1c111642 45%, transparent 66%, #180f1c27 85%, #130d1780 100%); }
+#bbt-kierunki .duel-poster .duel-invitation { position: absolute; z-index: 1; top: 5.5%; left: 0; width: 100%; text-align: center; font: 700 clamp(13px, 1.8cqw, 18px)/1.35 var(--inscription); letter-spacing: .05em; color: #fff4e2; text-shadow: 0 1px 4px #160e14, 0 2px 9px #160e14; }
+#bbt-kierunki .side-picks { position: absolute; z-index: 2; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+#bbt-kierunki .duel-page .side-pick { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 0 5.5cqw clamp(16px, 2.5cqw, 27px); gap: 6px; color: #fff2d8; }
+#bbt-kierunki .duel-page .dark-pick { justify-self: end; align-items: flex-end; color: #f7e8ff; }
+#bbt-kierunki .faction { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .065em; }
+#bbt-kierunki .faction i { width: 8px; height: 8px; border: 1px solid currentColor; transform: rotate(45deg); }
+#bbt-kierunki .side-pick[aria-pressed="true"] .faction i { background: currentColor; }
+#bbt-kierunki .side-pick strong { --letter-metal: linear-gradient(174deg, #fff3ce 4%, #ffe5a6 38%, #e6bd6e 61%, #fff1c0 75%, #f4d897 96%); --letter-edge: #5f4026; --name-ink: #ffe5a6; padding: .045em .045em .055em; margin: -.045em; color: var(--name-ink); font: 700 clamp(37px, 6.8cqw, 70px)/1.1 var(--inscription); letter-spacing: -.025em; }
+#bbt-kierunki .dark-pick strong { --letter-metal: linear-gradient(174deg, #fff5f1 3%, #e9d7ed 38%, #ceb4d6 62%, #f4e4f3 77%, #dec7e0 96%); --letter-edge: #392a43; --name-ink: #ead5ed; font: 700 clamp(44px, 8.8cqw, 91px)/.98 var(--gothic); letter-spacing: -.012em; }
+@supports (background-clip: text) {
+  #bbt-kierunki .side-pick strong { background-image: var(--letter-metal); background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 var(--letter-edge)) drop-shadow(0 2px 2px #1b1118); }
+}
+#bbt-kierunki .side-pick:hover strong { text-decoration: underline; text-decoration-color: var(--name-ink); text-decoration-thickness: 1px; text-underline-offset: .13em; }
+#bbt-kierunki .versus { position: absolute; pointer-events: none; left: 50%; bottom: 6%; transform: translateX(-50%); color: #f3ddc8a6; font: 400 clamp(25px, 4cqw, 42px)/1.1 var(--chronicle); }
+#bbt-kierunki .arena-still { display: grid; place-items: center; background: #120f15; overflow: hidden; }
+#bbt-kierunki .arena-still img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; position: absolute; inset: 0; }
+#bbt-kierunki .arena-still figcaption { position: absolute; right: 12px; bottom: 7px; background: #17121de8; color: #f6ede9; padding: 3px 7px; font-size: 15px; }
+#bbt-kierunki .duel-lower { display: grid; column-gap: 6%; grid-template-columns: 1fr minmax(135px, 22%); align-items: center; padding: 21px 6%; background: linear-gradient(114deg, #23181a, #211820 61%, #201825); }
+#bbt-kierunki .duel-credit { color: #e7bf91; }
+#bbt-kierunki [data-side="dark"] .duel-credit { color: #d9b7e6; }
+#bbt-kierunki .fighter-copy h2 { margin: 4px 0 8px; font: 700 clamp(26px, 3.8cqw, 39px)/1.2 var(--inscription); letter-spacing: -.015em; }
+#bbt-kierunki [data-side="dark"] .fighter-copy h2 { font-family: var(--gothic); font-size: clamp(33px, 4.6cqw, 48px); line-height: 1.05; }
+#bbt-kierunki .fighter-description { color: #e2d5d1; }
+#bbt-kierunki .duel-page .arena-link { color: #f9eedf; width: 100%; min-height: 44px; align-self: center; }
+#bbt-kierunki .arena-thumb { display: block; width: 100%; aspect-ratio: 2.6; background: url("media/arena-mini.webp") 50%/cover; }
+#bbt-kierunki .arena-link-line { display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 8px; font: 400 18px/1.2 var(--chronicle); }
+#bbt-kierunki .arena-arrow { font-size: 19px; }
+#bbt-kierunki .arena-link:hover .arena-action { text-decoration: underline; text-underline-offset: 5px; }
+#bbt-kierunki [data-view="arena"] .arena-thumb { background-position: 50% 30%; }
+@container (max-width: 600px) {
+  #bbt-kierunki .site-mast { height: 53px; gap: 8px; }
+  #bbt-kierunki .site-mast nav { gap: 15px; }
+  #bbt-kierunki .site-mast a { font-size: 15px; }
+  #bbt-kierunki .feature { height: 360px; }
+  #bbt-kierunki .lower-section { min-height: 240px; }
+  #bbt-kierunki .atlas-lead { width: 53%; }
+  #bbt-kierunki .atlas-intro { font-size: 17px; }
+  #bbt-kierunki .hero-miniature { right: 7%; width: 37%; height: 88%; }
+  #bbt-kierunki .figure-shadow { right: 10%; width: 34%; }
+  #bbt-kierunki .field-inscription { right: 4%; }
+  #bbt-kierunki .side-pick strong { font-size: clamp(31px, 6.8cqw, 44px); }
+  #bbt-kierunki .dark-pick strong { font-size: clamp(38px, 8.6cqw, 52px); }
+  #bbt-kierunki .atlas-lesson { grid-template-columns: 40% 1fr; gap: 6%; padding-inline: 4%; }
+  #bbt-kierunki .duel-lower { grid-template-columns: 1fr 26%; gap: 5%; padding-inline: 5%; }
+}
+@container (max-width: 460px) {
+  #bbt-kierunki .site-mast { padding-inline: 15px; }
+  #bbt-kierunki .atlas-mast nav { gap: 12px; }
+  #bbt-kierunki .atlas-mast nav .out-arrow, #bbt-kierunki .site-mast a .nav-long { display: none; }
+  #bbt-kierunki .site-mast a .nav-short { display: inline; }
+  #bbt-kierunki .game-logo { width: clamp(74px, 22cqw, 98px); }
+  #bbt-kierunki .duel-mast nav { gap: 12px; }
+  #bbt-kierunki .feature { height: 447px; }
+  #bbt-kierunki .lower-section { min-height: 355px; }
+  #bbt-kierunki .atlas-hero { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  #bbt-kierunki .atlas-lead { grid-area: 2 / 1; padding: 14px 6% 21px; width: 100%; height: auto; background: linear-gradient(0deg, #f2ebda 76%, #f2ebda00); }
+  #bbt-kierunki .atlas-lead h1 { width: min(81%, 266px); margin: 0 0 14px; }
+  #bbt-kierunki .atlas-intro { max-width: 40ch; font-size: 17px; color: #493a30; }
+  #bbt-kierunki .atlas-page .download-line { margin-top: 5px; }
+  #bbt-kierunki .map-art { inset: 0 0 36% 0; mask-image: linear-gradient(0deg, transparent, #000 33%); }
+  #bbt-kierunki .hero-miniature { position: relative; grid-area: 1 / 1; justify-self: end; inset: auto; width: 49%; height: 100%; min-height: 0; margin-right: 7%; padding-top: 4px; }
+  #bbt-kierunki .figure-shadow { position: relative; grid-area: 1 / 1; place-self: end; inset: auto; width: 43%; height: 14px; margin-right: 10%; }
+  #bbt-kierunki .field-inscription { left: 9%; right: auto; top: 10%; font-size: 57px; }
+  #bbt-kierunki .figure-caption { left: 9%; right: auto; top: 26%; bottom: auto; font-size: 14px; }
+  #bbt-kierunki .atlas-lesson { grid-template-columns: minmax(0,1fr); gap: 11px; padding: 13px 6% 12px; align-content: center; }
+  #bbt-kierunki .board-paper { width: 166px; }
+  #bbt-kierunki .lesson-copy h2 { font-size: clamp(21px, 6.4cqw, 26px); margin: 2px 0 4px; }
+  #bbt-kierunki .move-link { margin-top: 0; }
+  #bbt-kierunki .portrait-light, #bbt-kierunki [data-side="dark"] .portrait-light { inset: 0 0 50%; width: 100%; }
+  #bbt-kierunki .portrait-dark, #bbt-kierunki [data-side="dark"] .portrait-dark { inset: 50% 0 0; width: 100%; mask-image: none; }
+  #bbt-kierunki .portrait-light img { object-position: 50% 27%; }
+  #bbt-kierunki .portrait-dark img { object-position: 50% 33%; }
+  #bbt-kierunki .poster-tone { background: linear-gradient(180deg, #160f19aa, transparent 15%, transparent 28%, #180f1ac9 50%, #180f1a15 51%, transparent 68%, #160f19e8 100%); }
+  #bbt-kierunki .duel-poster .duel-invitation { font-size: 13px; top: 13px; left: 6%; width: auto; }
+  #bbt-kierunki .side-picks { grid-template-rows: 1fr 1fr; grid-template-columns: 1fr; }
+  #bbt-kierunki .duel-page .side-pick { padding: 0 6cqw 13px; gap: 3px; }
+  #bbt-kierunki .duel-page .dark-pick { padding-bottom: 16px; }
+  #bbt-kierunki .side-pick strong { font-size: clamp(37px, 10.4cqw, 47px); }
+  #bbt-kierunki .dark-pick strong { font-size: clamp(43px, 12.2cqw, 55px); }
+  #bbt-kierunki .faction { font-size: 12px; letter-spacing: .045em; }
+  #bbt-kierunki .versus { display: none; }
+  #bbt-kierunki .duel-lower { grid-template-columns: 1fr; align-content: center; gap: 19px; padding: 18px 6%; }
+  #bbt-kierunki .duel-page .arena-link { display: flex; align-items: center; gap: 14px; }
+  #bbt-kierunki .arena-thumb { width: 104px; aspect-ratio: 2; flex: none; }
+  #bbt-kierunki .arena-link-line { gap: 15px; }
+  #bbt-kierunki .fighter-copy h2 { font-size: 28px; }
+}
+@media (forced-colors: active) {
+  #bbt-kierunki .side-pick strong { color: CanvasText; background-image: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bbt-kierunki .bbt-page *, #bbt-kierunki .bbt-page *::before, #bbt-kierunki .bbt-page *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+}
+
+/* Complete site chapters */
+body.concept-site { margin: 0; background: #f5efdf; }
+body.concept-site.duel-edition { background: #17131b; }
+#bbt-kierunki.bbt-standalone { width: 100%; max-width: 1600px; margin-inline: auto; }
+#bbt-kierunki .bbt-page .skip-story { position: absolute; z-index: 10; top: 9px; left: 12px; transform: translateY(-240%); padding: 8px 12px; background: var(--paper); color: var(--ink); font: 400 17px/1.2 var(--chronicle); }
+#bbt-kierunki .bbt-page .skip-story:focus { transform: none; }
+#bbt-kierunki .atlas-page {
+  --paper: #faf7ee; --leaf: #efe8d8; --ink: #33261e; --soft-ink: #594a3d; --accent-ink: #883e2b; --rule: #cec1ae;
+}
+#bbt-kierunki .duel-page {
+  --paper: #201820; --leaf: #2b1f2c; --ink: #fff1dd; --soft-ink: #e5d5d3; --accent-ink: #f0c892; --rule: #5a454f;
+}
+#bbt-kierunki .bbt-page button { cursor: pointer; }
+#bbt-kierunki .bbt-page button:focus-visible, #bbt-kierunki .bbt-page a:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+#bbt-kierunki .site-mast .edition-nav { margin-inline-start: auto; display: flex; gap: clamp(13px, 2.5cqw, 34px); }
+#bbt-kierunki .atlas-page .download-line [data-copy] { font: inherit; }
+#bbt-kierunki .site-mast .language-control, #bbt-kierunki .site-colophon .language-control {
+  min-height: 44px; padding: 0 .15em; font: 400 16px/1.2 var(--chronicle); color: inherit;
+}
+#bbt-kierunki .language-control:hover, #bbt-kierunki .top-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+#bbt-kierunki .chapter { background: var(--paper); color: var(--ink); }
+#bbt-kierunki .chapter-inner {
+  box-sizing: border-box; width: 100%; max-width: 1220px; margin-inline: auto;
+  padding: clamp(32px, 6cqw, 82px) clamp(18px, 6cqw, 76px);
+}
+#bbt-kierunki .chapter-heading {
+  display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); align-items: end;
+  gap: clamp(12px, 6cqw, 78px); margin-bottom: clamp(19px, 3cqw, 34px);
+}
+#bbt-kierunki .chapter h2, #bbt-kierunki .download-chapter h2 {
+  margin: 0; color: inherit; font: 700 clamp(26px, 4.05cqw, 52px)/1.14 var(--inscription);
+  letter-spacing: -.022em; text-wrap: balance; overflow-wrap: break-word;
+}
+#bbt-kierunki .chapter-heading p, #bbt-kierunki .chapter-text > p, #bbt-kierunki .unit-copy, #bbt-kierunki .trial-description, #bbt-kierunki .mode-line {
+  color: var(--soft-ink); font: 400 clamp(17px, 2cqw, 21px)/1.42 var(--chronicle); text-wrap: pretty;
+}
+#bbt-kierunki .chapter-choices, #bbt-kierunki .trial-index { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(15px, 3cqw, 37px); }
+#bbt-kierunki .chapter-choices button {
+  min-height: 44px; border-bottom: 2px solid transparent; color: var(--soft-ink); font: 400 clamp(16px, 1.85cqw, 20px)/1.2 var(--chronicle);
+}
+#bbt-kierunki .chapter-choices button[aria-pressed="true"] { color: var(--accent-ink); border-bottom-color: currentColor; }
+#bbt-kierunki .chapter-choices button:hover, #bbt-kierunki .word-action:hover { color: var(--accent-ink); }
+#bbt-kierunki .game-capture { margin-top: 9px; }
+#bbt-kierunki .capture-mat { display: grid; place-items: center; background: #18151c; }
+#bbt-kierunki .capture-img { display: block; width: 100%; aspect-ratio: 2.29; height: auto; object-fit: contain; }
+#bbt-kierunki .game-capture figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; margin-top: 7px; }
+#bbt-kierunki .capture-caption, #bbt-kierunki .large-caption { color: var(--soft-ink); font: 400 clamp(15px, 1.7cqw, 18px)/1.4 var(--chronicle); }
+#bbt-kierunki .bbt-page .word-action { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font: 400 16px/1.2 var(--chronicle); color: var(--accent-ink); }
+#bbt-kierunki .word-action span:last-child, #bbt-kierunki .installer-link span:last-child, #bbt-kierunki .folio-arrow span { font-family: "Segoe UI Symbol", Arial, sans-serif; }
+#bbt-kierunki .sun-chapter { background: var(--leaf); }
+#bbt-kierunki .sun-spread { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(140px,.75fr); align-items: center; gap: 7%; }
+#bbt-kierunki .chapter-text > p { max-width: 44ch; margin-top: 12px; }
+#bbt-kierunki .phase-choices { margin-top: 11px; }
+#bbt-kierunki .chapter-text .phase-readout { min-height: 2.6em; margin-top: 5px; font-size: clamp(15px,1.65cqw,18px); color: var(--accent-ink); }
+#bbt-kierunki .sun-diagram { min-width: 0; justify-self: center; width: min(100%, clamp(154px, 23cqw, 260px)); }
+#bbt-kierunki .sun-grid { display: grid; grid-template: repeat(9,1fr) / repeat(9,1fr); width: 100%; aspect-ratio: 1; }
+#bbt-kierunki .sun-grid span { position: relative; background: #e9dabc; }
+#bbt-kierunki .sun-grid [data-tone="D"] { background: #514757; }
+#bbt-kierunki .sun-grid [data-tone="S"] { background: var(--shifting, #bc9c84); transition: background-color .36s; }
+#bbt-kierunki .sun-chapter[data-phase="day"] { --shifting: #e7c99a; }
+#bbt-kierunki .sun-chapter[data-phase="dusk"] { --shifting: #986f78; }
+#bbt-kierunki .sun-chapter[data-phase="night"] { --shifting: #604d69; }
+#bbt-kierunki .sun-grid [data-power]::before { content: ""; position: absolute; inset: 30%; background: #ffdfa0; border: 1px solid #704c31; transform: rotate(45deg); }
+#bbt-kierunki .sun-diagram figcaption { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; color: var(--soft-ink); font: 400 15px/1.2 var(--chronicle); }
+#bbt-kierunki .sun-diagram figcaption i { width: 8px; height: 8px; background: #edc176; transform: rotate(45deg); border: 1px solid #755037; }
+#bbt-kierunki .unit-profile { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(19px,6cqw,76px); align-items: center; }
+#bbt-kierunki .unit-portrait { background: var(--leaf); min-width: 0; }
+#bbt-kierunki .unit-illustration { display: block; width: 100%; height: auto; aspect-ratio: 1.08; object-fit: cover; object-position: 50% 32%; }
+#bbt-kierunki .unit-origin, #bbt-kierunki .unit-count, #bbt-kierunki .trial-location {
+  color: var(--accent-ink); font: 400 clamp(15px,1.8cqw,19px)/1.3 var(--chronicle);
+}
+#bbt-kierunki .unit-name { margin: .15em 0 .32em; color: var(--ink); font: 700 clamp(27px,4.2cqw,53px)/1.12 var(--inscription); letter-spacing: -.02em; text-wrap: balance; }
+#bbt-kierunki .unit-profile[data-side="dark"] .unit-name { font-family: var(--gothic); font-size: clamp(34px,5.4cqw,64px); }
+#bbt-kierunki .unit-copy { max-width: 38ch; }
+#bbt-kierunki .folio-index { min-width: 0; margin-top: clamp(15px,2.8cqw,33px); }
+#bbt-kierunki .folio-controls { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+#bbt-kierunki .folio-controls > div { display: flex; gap: 5px; }
+#bbt-kierunki .bbt-page .folio-arrow { display: grid; place-items: center; width: 46px; height: 44px; font-size: 26px; line-height: 1; color: var(--accent-ink); }
+#bbt-kierunki .folio-arrow:hover span { transform: scale(1.12); }
+#bbt-kierunki .portrait-track {
+  display: flex; gap: clamp(9px,1.65cqw,18px); width: 100%; padding: 4px 2px 9px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+}
+#bbt-kierunki .bbt-page .portrait-tab { flex: 0 0 clamp(76px,10.7cqw,122px); min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: stretch; gap: 5px; padding-bottom: 4px; border-bottom: 2px solid transparent; color: var(--soft-ink); }
+#bbt-kierunki .portrait-tab img { width: 100%; height: auto; aspect-ratio: 1.4; object-fit: cover; object-position: 50% 32%; }
+#bbt-kierunki .portrait-tab span { font: 400 clamp(13px,1.5cqw,16px)/1.12 var(--chronicle); text-align: left; overflow-wrap: break-word; }
+#bbt-kierunki .bbt-page .portrait-tab[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: currentColor; }
+#bbt-kierunki .portrait-tab:hover span { text-decoration: underline; text-underline-offset: 3px; }
+#bbt-kierunki .trials-chapter { background: var(--leaf); }
+#bbt-kierunki .trial-layout { display: grid; grid-template-columns: minmax(0,.63fr) minmax(0,1.37fr); align-items: start; gap: clamp(18px,4cqw,50px); }
+#bbt-kierunki .trial-index { display: grid; gap: 0; }
+#bbt-kierunki .bbt-page .trial-choice { display: block; min-height: 46px; padding: 10px 0; border-top: 1px solid var(--rule); text-align: left; color: var(--soft-ink); font: 400 clamp(18px,2.1cqw,24px)/1.25 var(--chronicle); }
+#bbt-kierunki .bbt-page .trial-choice[aria-pressed="true"] { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 5px; }
+#bbt-kierunki .trial-illustration { width: 100%; height: auto; aspect-ratio: 2.2; object-fit: cover; object-position: center; }
+#bbt-kierunki .trial-orders { padding-top: 13px; }
+#bbt-kierunki .trial-name { margin: 4px 0; color: var(--ink); font: 700 clamp(21px,2.8cqw,34px)/1.18 var(--inscription); }
+#bbt-kierunki .trial-description { max-width: 57ch; }
+#bbt-kierunki .duel-page .unit-profile { grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); }
+#bbt-kierunki .duel-page .unit-portrait { grid-column: 2; grid-row: 1; }
+#bbt-kierunki .duel-page .unit-biography { grid-column: 1; grid-row: 1; }
+#bbt-kierunki .duel-page .trials-chapter { background: #261c27; }
+#bbt-kierunki .download-chapter { position: relative; isolation: isolate; overflow: hidden; color: #fff0d3; background: #201923; }
+#bbt-kierunki .download-scenery, #bbt-kierunki .download-wash { position: absolute; inset: 0; width: 100%; height: 100%; }
+#bbt-kierunki .download-scenery { object-fit: cover; object-position: 75% 52%; z-index: -2; }
+#bbt-kierunki .download-wash { z-index: -1; background: linear-gradient(90deg,#21191aef 3%,#22171adc 35%,#20171e9c 62%,#20182020 100%); }
+#bbt-kierunki .download-body { min-height: clamp(310px,41cqw,510px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+#bbt-kierunki .download-body h2 { max-width: 16ch; }
+#bbt-kierunki .mode-line { color: #f2e4d5; max-width: 34ch; margin: 12px 0 9px; }
+#bbt-kierunki .bbt-page .installer-link { display: inline-flex; align-items: center; gap: clamp(12px,2.5cqw,30px); min-height: 46px; margin: 6px 0 12px; border-bottom: 2px solid currentColor; color: #ffdd9d; font: 700 clamp(14px,1.8cqw,20px)/1.3 var(--inscription); }
+#bbt-kierunki .bbt-page .build-line, #bbt-kierunki .bbt-page .checksum-link { color: #f2e5d9; font: 400 clamp(15px,1.65cqw,18px)/1.4 var(--chronicle); }
+#bbt-kierunki .bbt-page .checksum-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+#bbt-kierunki .site-colophon { padding: 8px clamp(18px,6cqw,76px); display: flex; align-items: center; justify-content: space-between; color: var(--ink); background: var(--paper); }
+#bbt-kierunki .top-link { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; color: var(--ink); font: 400 17px/1.2 var(--chronicle); }
+#bbt-kierunki .still-dialog { box-sizing: border-box; width: min(96%, 1180px); max-width: 96%; max-height: 90vh; padding: 12px; margin: auto; border: 0; color: #fff1db; background: #211a22; }
+#bbt-kierunki .still-dialog::backdrop { background: #171118e8; }
+#bbt-kierunki .still-dialog > div { display: flex; justify-content: end; }
+#bbt-kierunki .still-dialog .close-capture, #bbt-kierunki .still-dialog .large-caption { color: #fff1db; }
+#bbt-kierunki .large-still { width: 100%; height: auto; max-height: 68vh; object-fit: contain; }
+#bbt-kierunki .still-dialog .large-caption { margin: 8px 2px 2px; }
+@media (min-width: 800px) {
+  #bbt-kierunki.bbt-standalone .site-mast { position: sticky; top: 0; z-index: 6; }
+  #bbt-kierunki.bbt-standalone .story-main section[id] { scroll-margin-top: 75px; }
+}
+@container (min-width: 1100px) {
+  #bbt-kierunki .feature { height: clamp(445px,38cqw,570px); }
+  #bbt-kierunki .atlas-lead { padding-left: max(6%, calc((100% - 1070px) / 2)); width: 53%; }
+}
+@container (max-width: 680px) {
+  #bbt-kierunki .site-mast { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 9px; height: auto; padding-block: 4px 0; }
+  #bbt-kierunki .site-mast > :first-child { grid-column: 1; grid-row: 1; }
+  #bbt-kierunki .site-mast .language-control { grid-column: 2; grid-row: 1; }
+  #bbt-kierunki .site-mast .edition-nav { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: space-between; gap: 8px; }
+  #bbt-kierunki .site-mast .game-logo { width: 94px; height: auto; max-height: none; }
+  #bbt-kierunki .site-mast .edition-nav a { font-size: 16px; min-height: 44px; }
+  #bbt-kierunki .chapter-heading { grid-template-columns: 1fr; gap: 8px; }
+  #bbt-kierunki .sun-spread { grid-template-columns: minmax(0,1fr) minmax(104px,.55fr); gap: 5%; }
+  #bbt-kierunki .sun-diagram { width: min(100%,180px); }
+  #bbt-kierunki .phase-choices { gap: 0 14px; }
+  #bbt-kierunki .trial-layout { grid-template-columns: 1fr; }
+  #bbt-kierunki .trial-index { display: flex; gap: 2px 16px; }
+  #bbt-kierunki .bbt-page .trial-choice { border: 0; padding: 3px 0; }
+}
+@container (max-width: 440px) {
+  #bbt-kierunki .chapter-inner { padding-block: 33px; }
+  #bbt-kierunki .game-capture figcaption { display: grid; gap: 2px; }
+  #bbt-kierunki .game-capture .word-action { justify-self: start; }
+  #bbt-kierunki .sun-spread { grid-template-columns: 1fr; gap: 13px; }
+  #bbt-kierunki .chapter-text .phase-readout { min-height: auto; }
+  #bbt-kierunki .sun-diagram { width: 150px; }
+  #bbt-kierunki .unit-profile, #bbt-kierunki .duel-page .unit-profile { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  #bbt-kierunki .unit-portrait, #bbt-kierunki .duel-page .unit-portrait, #bbt-kierunki .duel-page .unit-biography { grid-area: auto; }
+  #bbt-kierunki .unit-illustration { aspect-ratio: 1.45; }
+  #bbt-kierunki .unit-name { margin: 3px 0 6px; }
+  #bbt-kierunki .download-wash { background: linear-gradient(90deg,#21191af7,#21191adb 53%,#22192582); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bbt-kierunki .sun-grid [data-tone="S"] { transition: none; }
+}
+
+/* The coat of arms follows the reader through both editions. */
+#bbt-kierunki .realm-switch { display: flex; align-items: center; gap: clamp(9px,1.25cqw,19px); }
+#bbt-kierunki .crest { display: inline-block; aspect-ratio: 1; background: var(--crest-sheet) 0 50% / 300% 100% no-repeat; }
+#bbt-kierunki .crest-dark { background-position-x: 50%; }
+#bbt-kierunki .crest-book { background-position-x: 100%; }
+#bbt-kierunki .realm-switch button {
+  display: inline-flex; min-height: 44px; gap: 5px; align-items: center; white-space: nowrap;
+  font: 400 clamp(15px,1.7cqw,18px)/1.1 var(--chronicle); color: var(--soft-ink);
+}
+#bbt-kierunki .realm-switch button i { width: clamp(20px,2.4cqw,28px); }
+#bbt-kierunki .realm-switch button[aria-pressed="true"] { color: var(--ink); }
+#bbt-kierunki .realm-switch button[aria-pressed="true"] span,
+#bbt-kierunki .realm-switch button:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+#bbt-kierunki .bbt-page[data-side="dark"] {
+  --paper: #211d2b; --leaf: #2d2638; --ink: #f6eaf1; --soft-ink: #e1d3e2;
+  --accent-ink: #e7bddc; --rule: #61505f; color-scheme: dark; color: var(--ink); background-color: var(--paper);
+}
+#bbt-kierunki .bbt-page[data-side="dark"] .site-mast { background: #1c1822; border-color: #483d4c; }
+#bbt-kierunki .atlas-page[data-side="dark"] .genre,
+#bbt-kierunki .atlas-page[data-side="dark"] :is(.figure-caption,.subheading,.move-link,.download-line) { color: #ebc7de; }
+#bbt-kierunki .atlas-page[data-side="dark"] :is(.atlas-intro,.move-note) { color: #ecdfec; }
+#bbt-kierunki .atlas-page[data-side="dark"] .field-inscription { color: #dfc6de88; }
+#bbt-kierunki .atlas-page[data-side="dark"] .atlas-hero { background: #282330; }
+#bbt-kierunki .atlas-page[data-side="dark"] .map-art {
+  background-image: var(--night-map); background-position: 65% 42%; mix-blend-mode: normal; filter: none; opacity: var(--map-opacity,.74);
+}
+#bbt-kierunki .atlas-page[data-side="dark"] .atlas-hero::after { background: linear-gradient(0deg,#24202b9c,transparent 24%); }
+#bbt-kierunki .atlas-page[data-side="dark"] .atlas-lesson { background: #27222d; }
+#bbt-kierunki .atlas-page[data-side="dark"] :is(.file-labels,.rank-labels) { color: #dfc9db; }
+#bbt-kierunki .atlas-page[data-side="dark"] .route-line { left: 61.111%; border-color: #701347; }
+#bbt-kierunki .atlas-page[data-side="dark"] .destination { left: 55.556%; border-color: #701347; }
+#bbt-kierunki .atlas-page[data-side="dark"] .lesson-copy h2 { font-family: var(--gothic); font-size: clamp(29px,4cqw,45px); }
+#bbt-kierunki .sculpture { aspect-ratio: 1; background-image: var(--figure-sheet); background-repeat: no-repeat; background-size: 400% 400%; }
+#bbt-kierunki .hero-miniature.sculpture { height: auto; width: min(40%,495px); right: 7%; bottom: 3%; }
+#bbt-kierunki .duel-page[data-side="light"] {
+  --paper: #f7f0e0; --leaf: #eae0c9; --ink: #36251e; --soft-ink: #564432; --accent-ink: #84432b; --rule: #c6b39c;
+  color-scheme: light; background: var(--paper);
+}
+#bbt-kierunki .duel-page[data-side="light"] .site-mast { background: #f0e8d7; color: var(--ink); }
+#bbt-kierunki .duel-page[data-side="light"] .trials-chapter,
+#bbt-kierunki .duel-page[data-side="dark"] .trials-chapter { background: var(--leaf); }
+#bbt-kierunki .duel-page[data-side="light"] .duel-lower { color: #fff1dd; background: linear-gradient(112deg,#37251d,#2a2020 80%); }
+body.concept-site[data-side="dark"] { background: #1c1822; }
+body.concept-site[data-side="light"] { background: #f2ebdb; }
+
+/* The archive hall, paintings and painted game pieces belong to the game. */
+#bbt-kierunki .hall-heading {
+  position: relative; display: grid; align-items: end; isolation: isolate; overflow: hidden;
+  background: #28221c; color: #fff2da; min-height: clamp(210px,25cqw,355px);
+}
+#bbt-kierunki .hall-art { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -2; object-fit: cover; object-position: 50% 54%; }
+#bbt-kierunki .hall-heading::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#1d1615ec,#241c1894 52%,#231e130d 83%),linear-gradient(0deg,#17141994,transparent 64%); }
+#bbt-kierunki [data-side="dark"] .hall-heading::before { background: linear-gradient(90deg,#1a1621f2,#241d2b9e 52%,#1b152124 83%),linear-gradient(0deg,#17131e9c,transparent 67%); }
+#bbt-kierunki .hall-type {
+  width: 100%; max-width: 1220px; margin: 0 auto; padding: clamp(27px,4.8cqw,60px) clamp(18px,6cqw,76px);
+}
+#bbt-kierunki .hall-type h2 { font-size: clamp(44px,7.2cqw,91px); font-weight: 700; line-height: 1.05; color: #fff2d5; }
+#bbt-kierunki [data-side="dark"] .hall-type h2 { font: 700 clamp(52px,8.5cqw,107px)/.95 var(--gothic); color: #fff0f1; }
+#bbt-kierunki .hall-type p { max-width: 42ch; margin: 11px 0 0; font: 400 clamp(17px,1.85cqw,22px)/1.3 var(--chronicle); color: #f5e9df; text-wrap: pretty; }
+#bbt-kierunki .bestiary-chapter > .chapter-inner { padding-top: clamp(12px,2.4cqw,30px); }
+#bbt-kierunki .army-index {
+  display: flex; flex-wrap: wrap; gap: 0 clamp(13px,3.4cqw,46px); border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(20px,3cqw,40px);
+}
+#bbt-kierunki .army-index button, #bbt-kierunki .study-bar button {
+  display: inline-flex; align-items: baseline; justify-content: center; gap: 5px; min-height: 44px; padding: 10px 0 9px;
+  color: var(--soft-ink); font: 400 clamp(16px,2.05cqw,23px)/1.12 var(--chronicle); border-bottom: 2px solid transparent;
+}
+#bbt-kierunki .army-index small { font: 400 .74em/1 var(--chronicle); font-variant-numeric: lining-nums tabular-nums; }
+#bbt-kierunki .army-index button[aria-pressed="true"], #bbt-kierunki .study-bar button[aria-pressed="true"] { color: var(--accent-ink); border-bottom-color: currentColor; }
+#bbt-kierunki .army-index button:hover, #bbt-kierunki .study-bar button:hover { color: var(--accent-ink); }
+#bbt-kierunki .unit-profile { grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); align-items: center; gap: clamp(22px,4.4cqw,64px); }
+#bbt-kierunki .duel-page .unit-profile { grid-template-columns: minmax(0,1fr) minmax(0,1.17fr); }
+#bbt-kierunki .unit-portrait { align-self: center; background: transparent; }
+#bbt-kierunki .plate-stage { position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 1.18; background: #272127; }
+#bbt-kierunki .plate-stage .unit-illustration { width: 100%; height: 100%; object-fit: cover; object-position: 49% 33%; }
+#bbt-kierunki .plate-stage::after {
+  content: ""; pointer-events: none; position: absolute; bottom: 0; right: 0; width: 43%; height: 42%;
+  background: radial-gradient(ellipse at 88% 98%,#17121bd9 0%,#21192185 34%,transparent 72%); z-index: 1;
+}
+#bbt-kierunki .study-figure, #bbt-kierunki .study-book {
+  position: absolute; width: 29%; right: 1.75%; bottom: 2%; z-index: 2; filter: drop-shadow(0 3px 4px #18131aad);
+}
+#bbt-kierunki .study-book { width: 17%; }
+#bbt-kierunki .study-ground, #bbt-kierunki .full-ground { position: absolute; inset: 0; background: var(--plate-ground) center 44% / cover no-repeat; }
+#bbt-kierunki .study-ground { display: none; }
+#bbt-kierunki .study-ground::after, #bbt-kierunki .full-ground::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%,#231d2514,#1c1723a8 77%),linear-gradient(0deg,#1f1928a8,transparent 66%); }
+#bbt-kierunki [data-study="study"] .study-ground { display: block; }
+#bbt-kierunki [data-study="study"] .study-figure { width: 84%; height: auto; max-height: 96%; inset: auto auto 2% 50%; transform: translateX(-50%); }
+#bbt-kierunki [data-study="study"] .study-book { width: 19%; left: 6%; right: auto; bottom: 10%; }
+#bbt-kierunki .spell-inscription, #bbt-kierunki .full-spell {
+  position: absolute; left: 6%; right: 8%; bottom: 4%; z-index: 2; color: #fff0d5; text-shadow: 0 2px 3px #1c121a;
+  font: 700 clamp(20px,3cqw,36px)/1.1 var(--inscription);
+}
+#bbt-kierunki .plate-stage .art-enlarge {
+  display: grid; place-items: center; position: absolute; z-index: 3; top: 8px; right: 8px;
+  width: 44px; height: 44px; color: #fff6e6; background: #211923bd; font: 400 25px/1 Arial,sans-serif;
+}
+#bbt-kierunki .study-bar { display: flex; align-items: center; gap: 22px; }
+#bbt-kierunki .study-bar button { font-size: clamp(16px,1.6cqw,19px); }
+#bbt-kierunki .unit-name { font-size: clamp(30px,4.7cqw,62px); line-height: 1.04; margin: .1em 0 .26em; }
+#bbt-kierunki .unit-lore { max-width: 49ch; color: var(--ink); font: 400 clamp(18px,2.04cqw,24px)/1.38 var(--chronicle); text-wrap: pretty; }
+#bbt-kierunki .unit-weapon { margin: 1em 0 .22em; color: var(--accent-ink); font: 700 clamp(17px,1.85cqw,23px)/1.2 var(--inscription); }
+#bbt-kierunki .unit-copy { max-width: 54ch; font-size: clamp(16px,1.78cqw,20px); }
+#bbt-kierunki .unit-vitals { display: flex; flex-wrap: wrap; gap: 12px clamp(16px,2.4cqw,32px); margin: 1.1em 0 0; padding: .65em 0 0; border-top: 1px solid var(--rule); }
+#bbt-kierunki .unit-vitals dt { color: var(--soft-ink); font: 400 clamp(14px,1.4cqw,17px)/1.18 var(--chronicle); }
+#bbt-kierunki .unit-vitals dd { margin: .12em 0 0; color: var(--ink); font: 400 clamp(18px,2cqw,26px)/1 var(--chronicle); font-variant-numeric: lining-nums; }
+#bbt-kierunki .art-dialog { width: min(94%,1040px); max-width: 96%; max-height: 95vh; padding: 0; border: 0; margin: auto; color: #fff0da; background: #221e25; }
+#bbt-kierunki .art-dialog::backdrop { background: #16131bee; }
+#bbt-kierunki .art-tools { display: flex; justify-content: flex-end; padding: 0 12px; }
+#bbt-kierunki .close-art { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 4px; color: #ffefdd; font: 400 17px/1.2 var(--chronicle); }
+#bbt-kierunki .close-art span:last-child { font: 400 25px/1 Arial,sans-serif; }
+#bbt-kierunki .enlarged-plate { position: relative; height: min(70vh,690px); display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+#bbt-kierunki .folio-full { width: 100%; height: 100%; object-fit: contain; }
+#bbt-kierunki .full-figure { height: 96%; max-width: 100%; width: auto; z-index: 1; }
+#bbt-kierunki .full-book { position: absolute; bottom: 12%; left: 7%; width: min(21%,170px); }
+#bbt-kierunki .art-caption { padding: 9px 16px 13px; font: 400 18px/1.2 var(--chronicle); }
+@container (max-width: 835px) {
+  #bbt-kierunki .site-mast { display: grid; grid-template-columns: minmax(0,1fr) auto auto; height: auto; gap: 0 12px; padding-block: 4px 0; }
+  #bbt-kierunki .site-mast > :first-child { grid-area: 1 / 1; }
+  #bbt-kierunki .realm-switch { grid-area: 1 / 2; }
+  #bbt-kierunki .site-mast .language-control { grid-area: 1 / 3; }
+  #bbt-kierunki .site-mast .edition-nav { grid-area: 2 / 1 / 3 / 4; width: 100%; justify-content: space-between; }
+}
+@container (max-width: 750px) {
+  #bbt-kierunki .unit-profile, #bbt-kierunki .duel-page .unit-profile { grid-template-columns: 1fr; gap: 12px; }
+  #bbt-kierunki .duel-page .unit-portrait, #bbt-kierunki .duel-page .unit-biography { grid-area: auto; }
+  #bbt-kierunki .plate-stage { aspect-ratio: 1.6; }
+  #bbt-kierunki [data-study="study"] .study-figure { width: auto; height: 95%; }
+  #bbt-kierunki .unit-lore, #bbt-kierunki .unit-copy { max-width: 64ch; }
+}
+@container (max-width: 460px) {
+  #bbt-kierunki .realm-switch { gap: 8px; }
+  #bbt-kierunki .realm-switch button { font-size: 15px; gap: 3px; }
+  #bbt-kierunki .realm-switch button i { width: 19px; }
+  #bbt-kierunki .atlas-mast .genre { font-size: 11px; letter-spacing: .05em; }
+  #bbt-kierunki .hero-miniature.sculpture { position: relative; place-self: end; inset: auto; width: min(56%,226px); height: auto; padding: 0; margin: 0 4% 0 0; }
+  #bbt-kierunki .atlas-page[data-side="dark"] .atlas-lead { background: linear-gradient(0deg,#282330 76%,#28233000); }
+  #bbt-kierunki .army-index { gap: 0 13px; }
+  #bbt-kierunki .army-index button { font-size: 16px; gap: 3px; }
+  #bbt-kierunki .unit-vitals { column-gap: 16px; }
+}
+@container (max-width: 380px) {
+  #bbt-kierunki .army-index { display: grid; grid-template-columns: repeat(4,auto); justify-content: space-between; gap: 0; }
+  #bbt-kierunki .army-index button { align-items: center; flex-direction: column; gap: 3px; padding: 6px 0; }
+  #bbt-kierunki .army-index small { font-size: 12px; }
+}
+@media (min-width: 800px) and (max-width: 835px) {
+  #bbt-kierunki.bbt-standalone .story-main section[id] { scroll-margin-top: 98px; }
+}
+#bbt-kierunki .site-colophon { flex-wrap: wrap; column-gap: 16px; }
+#bbt-kierunki .site-colophon .edition-link,
+#bbt-kierunki .site-colophon .language-control { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+#bbt-kierunki .site-colophon .edition-link:hover { text-decoration: underline; text-underline-offset: 4px; }

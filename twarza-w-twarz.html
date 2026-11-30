@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blades Between Turns</title>
+<meta name="description" content="Blades Between Turns łączy strategię turową z pojedynkami w czasie rzeczywistym. Pobierz grę na Windows i poznaj figury, areny i próby.">
+<link rel="icon" href="assets/blades-between-turns.png">
+<link rel="stylesheet" href="assets/kronika/strona.css">
+<meta name="theme-color" content="#1c1822"><link rel="alternate" hreflang="pl" href="twarza-w-twarz.html"><link rel="alternate" hreflang="en" href="en/face-to-face.html"><link rel="canonical" href="https://zeichmann.github.io/archon-www/twarza-w-twarz.html"></head>
+<body class="concept-site duel-edition" data-side="dark">
+<div id="bbt-kierunki" class="bbt-standalone">
+<div id="bbt-duel" class="bbt-page duel-page" aria-label="Strona gry z pojedynkiem" data-side="dark" data-view="portraits" data-label="duelPage" lang="pl">
+      <a href="#blades-main" class="skip-story" data-copy="skip">Przejdź do treści</a><header class="site-mast duel-mast" id="blades-landing">
+        <h1 lang="en"><img class="game-logo" width="252" height="90" alt="Blades Between Turns" lang="en" data-art="logo-small" src="assets/kronika/media/logo-small.avif">
+        </h1><nav class="edition-nav" data-label="nav" aria-label="Nawigacja strony gry">
+  <a href="#blades-roster" data-copy="navRoster">Bestiariusz</a>
+  <a href="#blades-gameplay" data-copy="navGameplay">Rozgrywka</a>
+  <a href="#blades-trials" data-copy="navTrials">Próby</a>
+  <a href="#blades-download" data-copy="navDownload">Pobierz</a>
+</nav><div class="realm-switch" role="group" data-label="chooseRealm" aria-label="Wybierz stronę królestwa">
+    <button type="button" data-realm="light" aria-pressed="false"><i class="crest crest-light" aria-hidden="true"></i><span data-copy="light">Światłość</span></button>
+    <button type="button" data-realm="dark" aria-pressed="true"><i class="crest crest-dark" aria-hidden="true"></i><span data-copy="dark">Ciemność</span></button>
+  </div>
+  <a class="language-control" lang="en" aria-label="English" href="en/face-to-face.html" hreflang="en">EN</a></header>
+      <main class="story-main" id="blades-main" tabindex="-1"><div class="duel-feature feature" data-label="pickSide" aria-label="Wybierz stronę pojedynku">
+        <div class="duel-poster">
+          <div class="portrait portrait-light"><img alt="Walkiria w złotej zbroi spogląda w prawo" data-art="valkyrie" data-alt="faceLight" src="assets/kronika/media/valkyrie.webp"></div>
+          <div class="portrait portrait-dark"><img alt="Mantykora z lwią grzywą i ogonem skorpiona spogląda w lewo" data-art="manticore" data-alt="faceDark" src="assets/kronika/media/manticore.webp"></div>
+          <div class="poster-tone" aria-hidden="true"></div>
+          <h2 class="duel-invitation" data-copy="pickSide">Wybierz stronę pojedynku</h2>
+          <div class="side-picks" role="group" aria-label="Wybierz stronę pojedynku" data-label="pickSide">
+            <button class="side-pick light-pick cursor-interaction" type="button" data-pick="light" aria-pressed="false"><span class="faction"><i aria-hidden="true"></i><span data-copy="light">Światłość</span></span><strong>Walkiria</strong></button>
+            <span class="versus" aria-hidden="true">×</span>
+            <button class="side-pick dark-pick cursor-interaction" type="button" data-pick="dark" aria-pressed="true"><span class="faction"><i aria-hidden="true"></i><span data-copy="dark">Ciemność</span></span><strong>Mantykora</strong></button>
+          </div>
+        </div>
+        <figure class="arena-still" hidden="">
+          <img alt="Walkiria i Mantykora po przeciwnych stronach kamiennej areny z fioletowymi kryształami" data-art="arena" data-alt="arenaAlt" src="assets/kronika/media/arena.webp">
+          <figcaption data-copy="fromGame">Kadr z gry</figcaption>
+        </figure>
+      </div>
+      <section class="duel-lower lower-section" aria-labelledby="bbt-duel-title">
+        <div class="fighter-copy" aria-live="polite" aria-atomic="true">
+          <p class="subheading duel-credit">Mantykora / Ciemność</p>
+          <h2 id="bbt-duel-title">Strzał zza kryształu</h2>
+          <p class="fighter-description">Zasłoń się kryształem, gdy leci włócznia. Wychyl się i odpowiedz strzałem z żądła Mantykory.</p>
+        </div>
+        <button class="arena-link cursor-interaction" type="button" aria-pressed="false"><span class="arena-thumb" aria-hidden="true"></span><span class="arena-link-line"><span class="arena-action">Zobacz arenę</span><span class="arena-arrow" aria-hidden="true">↗</span></span></button>
+      </section>
+    <section class="chapter bestiary-chapter" id="blades-roster" aria-labelledby="blades-roster-title">
+    <header class="hall-heading">
+    <img class="hall-art" data-art="hall" alt="" width="1450" height="816" loading="lazy" src="assets/kronika/media/sala-bestiariusza.avif">
+    <div class="hall-type">
+      <h2 id="blades-roster-title" data-copy="rosterTitle">Bestiariusz</h2>
+      <p data-copy="rosterIntro">Obejrzyj figury obu królestw i poznaj cztery żywiołaki, które magowie mogą wezwać na jeden pojedynek.</p>
+    </div>
+  </header>
+  <div class="chapter-inner">
+      <div class="army-index" role="group" data-label="armies" aria-label="Wybierz armię w bestiariuszu">
+    <button type="button" data-group="all" aria-pressed="false"><span data-copy="every">Wszystkie</span><small>20</small></button>
+    <button type="button" data-group="light" aria-pressed="false"><span data-copy="light">Światłość</span><small>8</small></button>
+    <button type="button" data-group="dark" aria-pressed="true"><span data-copy="dark">Ciemność</span><small>8</small></button>
+    <button type="button" data-group="elemental" aria-pressed="false"><span data-copy="elementals">Żywiołaki</span><small>4</small></button>
+  </div>
+  <div class="folio-layout">
+        <article class="unit-profile" id="duel-unit-profile" role="tabpanel" data-side="dark" aria-labelledby="blades-tab-sorceress">
+          <div class="unit-portrait">
+    <div class="plate-stage" data-study="portrait">
+      <img class="unit-illustration" width="1160" height="870" loading="lazy" alt="Czarodziejka w granatowym stroju z berłem" data-art="sorceress" src="assets/kronika/media/sorceress.avif">
+      <div class="study-ground" aria-hidden="true"></div>
+      <div class="study-figure sculpture" aria-hidden="true" style="background-position: 0% 66.6667%;"></div>
+      <div class="study-book crest crest-book" aria-hidden="true" hidden=""></div>
+      <div class="spell-inscription" aria-hidden="true" hidden="">Widmowy węzeł</div>
+      <button class="art-enlarge" type="button" data-label="expandArt" aria-haspopup="dialog" aria-label="Powiększ ilustrację · Czarodziejka · Portret"><span aria-hidden="true">⤢</span></button>
+    </div>
+    <div class="study-bar" role="group" data-label="chooseArt" aria-label="Ilustracje wybranej postaci">
+      <button type="button" data-study="portrait" data-copy="painting" aria-pressed="true">Portret</button>
+      <button type="button" data-study="study" aria-pressed="false">Figurka</button>
+    </div>
+  </div>
+  <div class="unit-biography">
+    <p class="unit-origin">Ciemność · Teleportacja</p>
+    <h3 class="unit-name">Czarodziejka</h3>
+    <p class="unit-lore">Pod sierpem księżyca srebrne okucia jej laski wyglądają jak strony otwartej księgi. Czarodziejka waży los rannej figury i własny następny pojedynek. Między jednym a drugim mieści się dokładnie tyle czasu, ile zajmuje wypowiedzenie czaru.</p>
+    <h4 class="unit-weapon">Widmowy węzeł</h4>
+    <p class="unit-copy">Uzdrowienie może ocalić sojusznika, a Teleportacja odmienić układ figur. Każde zużyte zaklęcie oznacza jednak mniej zdrowia dla samej Czarodziejki. Na arenie trzymaj wolną linię dla Widmowego węzła.</p>
+    <dl class="unit-vitals">
+      <div><dt data-copy="baseHealth">Zdrowie bazowe</dt><dd class="fact-health">10</dd></div>
+      <div><dt data-copy="hitForce">Siła ataku</dt><dd class="fact-force">8</dd></div>
+      <div><dt class="fact-travel-label">Zasięg ruchu</dt><dd class="fact-travel">3 pola</dd></div>
+    </dl>
+  </div>
+  </article>
+        <div class="folio-index">
+          <div class="folio-controls">
+            <span class="unit-count" aria-live="polite">Czarodziejka · 1 / 8</span>
+            <div role="group" data-label="turnPages" aria-label="Przewijanie bestiariusza">
+              <button class="folio-arrow" type="button" data-step="-1" data-label="previousUnit" aria-label="Poprzednia postać"><span aria-hidden="true">←</span></button>
+              <button class="folio-arrow" type="button" data-step="1" data-label="nextUnit" aria-label="Następna postać"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="portrait-track" role="tablist" data-label="allUnits" aria-label="Bestiariusz · Ciemność">
+  <button type="button" role="tab" id="blades-tab-valkyrie" data-unit="valkyrie" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-valkyrie" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/valkyrie.avif"><span>Walkiria</span></button>
+  <button type="button" role="tab" id="blades-tab-knight" data-unit="knight" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-knight" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/knight.avif"><span>Rycerz</span></button>
+  <button type="button" role="tab" id="blades-tab-archer" data-unit="archer" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-archer" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/archer.avif"><span>Łuczniczka</span></button>
+  <button type="button" role="tab" id="blades-tab-wizard" data-unit="wizard" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-wizard" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/wizard.avif"><span>Czarodziej</span></button>
+  <button type="button" role="tab" id="blades-tab-golem" data-unit="golem" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-golem" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/golem.avif"><span>Golem</span></button>
+  <button type="button" role="tab" id="blades-tab-unicorn" data-unit="unicorn" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-unicorn" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/unicorn.avif"><span>Jednorożec</span></button>
+  <button type="button" role="tab" id="blades-tab-djinni" data-unit="djinni" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-djinni" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/djinni.avif"><span>Dżinn</span></button>
+  <button type="button" role="tab" id="blades-tab-phoenix" data-unit="phoenix" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-phoenix" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/phoenix.avif"><span>Feniks</span></button>
+  <button type="button" role="tab" id="blades-tab-sorceress" data-unit="sorceress" aria-selected="true" aria-controls="duel-unit-profile" tabindex="0" class="portrait-tab"><img data-art="thumb-sorceress" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/sorceress.avif"><span>Czarodziejka</span></button>
+  <button type="button" role="tab" id="blades-tab-dragon" data-unit="dragon" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab"><img data-art="thumb-dragon" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/dragon.avif"><span>Smok</span></button>
+  <button type="button" role="tab" id="blades-tab-goblin" data-unit="goblin" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab"><img data-art="thumb-goblin" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/goblin.avif"><span>Goblin</span></button>
+  <button type="button" role="tab" id="blades-tab-manticore" data-unit="manticore" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab"><img data-art="thumb-manticore" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/manticore.avif"><span>Mantykora</span></button>
+  <button type="button" role="tab" id="blades-tab-banshee" data-unit="banshee" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab"><img data-art="thumb-banshee" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/banshee.avif"><span>Banshee</span></button>
+  <button type="button" role="tab" id="blades-tab-troll" data-unit="troll" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab"><img data-art="thumb-troll" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/troll.avif"><span>Troll</span></button>
+  <button type="button" role="tab" id="blades-tab-basilisk" data-unit="basilisk" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab"><img data-art="thumb-basilisk" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/basilisk.avif"><span>Bazyliszek</span></button>
+  <button type="button" role="tab" id="blades-tab-shapeshifter" data-unit="shapeshifter" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab"><img data-art="thumb-shapeshifter" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/shapeshifter.avif"><span>Zmiennokształtny</span></button>
+  <button type="button" role="tab" id="blades-tab-elemental-air" data-unit="elemental-air" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-elemental-air" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/elemental-air.avif"><span>Żywiołak powietrza</span></button>
+  <button type="button" role="tab" id="blades-tab-elemental-fire" data-unit="elemental-fire" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-elemental-fire" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/elemental-fire.avif"><span>Żywiołak ognia</span></button>
+  <button type="button" role="tab" id="blades-tab-elemental-earth" data-unit="elemental-earth" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-elemental-earth" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/elemental-earth.avif"><span>Żywiołak ziemi</span></button>
+  <button type="button" role="tab" id="blades-tab-elemental-water" data-unit="elemental-water" aria-selected="false" aria-controls="duel-unit-profile" tabindex="-1" class="portrait-tab" hidden=""><img data-art="thumb-elemental-water" alt="" width="144" height="108" loading="lazy" src="assets/kronika/media/winiety/elemental-water.avif"><span>Żywiołak wody</span></button>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter gallery-chapter" id="blades-gameplay" aria-labelledby="blades-gameplay-title">
+    <div class="chapter-inner">
+      <header class="chapter-heading">
+        <h2 id="blades-gameplay-title" data-copy="duelGallery">Arena i plansza</h2>
+        <p data-copy="galleryIntro">Na planszy 9 × 9 dowodzisz osiemnastoma figurami. Zajmij wszystkie pięć punktów mocy albo pokonaj armię przeciwnika.</p>
+      </header>
+      <div class="chapter-choices" role="group" data-label="views" aria-label="Kadry z gry">
+        <button type="button" data-scene="arena" data-copy="sceneArena" aria-pressed="true">Arena</button>
+      <button type="button" data-scene="board3d" data-copy="scene3d" aria-pressed="false">Plansza 3D</button>
+        <button type="button" data-scene="board2d" data-copy="scene2d" aria-pressed="false">Plansza 2D</button>
+        </div>
+      <figure class="game-capture">
+        <div class="capture-mat"><img class="capture-img" data-art="arena" data-alt="arenaAlt" width="846" height="368" loading="lazy" alt="Walkiria i Mantykora po przeciwnych stronach kamiennej areny z fioletowymi kryształami" src="assets/kronika/media/arena.webp"></div>
+        <figcaption>
+          <span class="capture-caption" aria-live="polite">Po ataku sam celujesz i unikasz pocisków. Zwycięzca pojedynku zajmuje sporne pole.</span>
+          <button class="enlarge-capture word-action" type="button"><span data-copy="enlarge">Powiększ kadr</span><span aria-hidden="true">⤢</span></button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="chapter sun-chapter" id="blades-cycle" data-phase="night" aria-labelledby="blades-cycle-title">
+    <div class="chapter-inner sun-spread">
+      <div class="chapter-text">
+        <h2 id="blades-cycle-title" data-copy="cycleTitle">Cykl światła</h2>
+        <p data-copy="cycleIntro">W trakcie partii 31 pól zmienia jasność. Na jasnym polu Światłość zaczyna pojedynek z premią do zdrowia. Na ciemnym przewagę zyskuje Ciemność.</p>
+        <div class="chapter-choices phase-choices" role="group" data-label="phaseChoice" aria-label="Wybierz porę dnia">
+          <button type="button" data-phase="dawn" data-copy="dawn" aria-pressed="false">Świt</button>
+          <button type="button" data-phase="day" data-copy="day" aria-pressed="false">Dzień</button>
+          <button type="button" data-phase="dusk" data-copy="dusk" aria-pressed="false">Zmierzch</button>
+          <button type="button" data-phase="night" data-copy="night" aria-pressed="true">Noc</button>
+        </div>
+        <p class="phase-readout" aria-live="polite">Zmienne pola osiągają najciemniejszy odcień.</p>
+      </div>
+      <figure class="sun-diagram">
+        <div class="sun-grid" role="img" aria-label="Rozstawienie obu armii na planszy 9 na 9. Noc. Pięć punktów mocy"><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="S" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="L" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="S" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="D" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="S" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span></div>
+        <figcaption><i aria-hidden="true"></i><span data-copy="powerPoints">Pięć punktów mocy</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="chapter trials-chapter" id="blades-trials" aria-labelledby="blades-trials-title">
+    <div class="chapter-inner">
+      <header class="chapter-heading">
+        <h2 id="blades-trials-title" data-copy="trialsTitle">Próby</h2>
+        <p data-copy="trialsIntro">Trzy scenariusze przeciw komputerowi. Każdy zaczyna się od gotowej pozycji i daje tylko kilka ruchów na osiągnięcie celu.</p>
+      </header>
+      <div class="trial-layout">
+        <div class="trial-index" role="group" data-label="chooseTrial" aria-label="Wybierz scenariusz">
+  <button type="button" data-trial="return" aria-pressed="true" class="trial-choice">Powrót czarodziejki</button>
+  <button type="button" data-trial="gates" aria-pressed="false" class="trial-choice">Dwie bramy</button>
+  <button type="button" data-trial="solstice" aria-pressed="false" class="trial-choice">Przesilenie</button>
+</div>
+        <figure class="trial-brief">
+          <img class="trial-illustration" alt="" width="1000" height="500" loading="lazy" data-art="return" src="assets/kronika/media/return.avif">
+          <figcaption class="trial-orders" aria-live="polite" aria-atomic="true">
+            <p class="trial-location">Cel na planszy · I5</p>
+            <h3 class="trial-name">Powrót czarodziejki</h3>
+            <p class="trial-description">Doprowadź ranną Czarodziejkę na I5 w pięciu ruchach. Ciemność może raz użyć Uzdrowienia.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="download-chapter" id="blades-download" aria-labelledby="blades-download-title">
+    <img class="download-scenery" data-art="gate" alt="" width="1400" height="788" loading="lazy" src="assets/kronika/media/gate.avif">
+    <div class="download-wash" aria-hidden="true"></div>
+    <div class="chapter-inner download-body">
+      <h2 id="blades-download-title" data-copy="downloadTitle">Pobierz grę</h2>
+      <p class="mode-line" data-copy="modes">Zagraj przeciw komputerowi albo we dwoje przy jednym komputerze.</p>
+      <a class="installer-link" data-installer="" href="https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.2/BladesBetweenTurns-Setup-Windows-x64.exe" id="windows-installer"><span data-copy="installer">Pobierz instalator Windows</span><span aria-hidden="true">↓</span></a>
+      <p class="build-line" data-copy="requirements">Windows 10 22H2 lub Windows 11 (x64) · EXE · 912 MiB</p>
+      <p class="build-line" data-copy="version">Wersja 0.1.0-preview.2 · 2,16 GiB po instalacji</p>
+      <a class="checksum-link" data-checksum="" data-copy="checksum" href="https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.2/BladesBetweenTurns-Setup-Windows-x64.exe.sha256">Suma kontrolna SHA-256</a>
+    </div>
+  </section>
+  </main><footer class="site-colophon">
+    <a class="top-link" href="#blades-landing"><span data-copy="top">Wróć na początek</span><span aria-hidden="true">↑</span></a>
+    <a class="edition-link" href="index.html">Atlas dowódcy <span aria-hidden="true">→</span></a><a class="language-control" lang="en" aria-label="English" href="en/face-to-face.html" hreflang="en">English</a>
+  </footer>
+  <dialog class="still-dialog" data-label="fullCapture" aria-label="Powiększony kadr z gry">
+    <div><button type="button" class="close-capture word-action"><span data-copy="close">Zamknij</span><span aria-hidden="true">×</span></button></div>
+    <img class="large-still" alt="">
+    <p class="large-caption"></p>
+  </dialog>
+<dialog class="art-dialog" aria-labelledby="duel-art-caption">
+    <div class="art-lightbox">
+      <div class="art-tools"><button type="button" class="close-art"><span data-copy="close">Zamknij</span><span aria-hidden="true">×</span></button></div>
+      <div class="enlarged-plate">
+        <img class="folio-full" alt="">
+        <div class="full-ground" aria-hidden="true" hidden=""></div>
+        <div class="full-figure sculpture" aria-hidden="true" hidden=""></div>
+        <div class="full-book crest crest-book" aria-hidden="true" hidden=""></div>
+        <span class="full-spell" aria-hidden="true" hidden=""></span>
+      </div>
+      <p class="art-caption" id="duel-art-caption"></p>
+    </div>
+  </dialog>
+</div>
+</div>
+<script src="assets/kronika/katalog.js"></script><script src="assets/kronika/strona.js"></script>
+
+</body></html>

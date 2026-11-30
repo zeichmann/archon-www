@@ -1,0 +1,463 @@
+(() => {
+  const root = document.getElementById("bbt-kierunki");
+  const book = bladesBetweenTurnsCatalogue;
+  const assetBase = new URL(".", document.currentScript.src);
+  const art = Object.fromEntries(Object.entries(book.art).map(([key, path]) => [key, new URL(path, assetBase).href]));
+  const files = "ABCDEFGHI";
+  const phases = ["dawn", "day", "dusk", "night"];
+  const scenes = ["board3d", "board2d", "arena"];
+  const armies = ["light", "dark"];
+  const groups = ["all", ...armies, "elemental"];
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const paintingFor = id => book.art["folio-" + id] ? "folio-" + id : id;
+
+  function artBackground(element, property, key) {
+    element.style.setProperty(property, 'url("' + art[key] + '")');
+  }
+
+  function pose(element, number) {
+    element.style.backgroundPosition = (number % 4) * 100 / 3 + "% " + Math.floor(number / 4) * 100 / 3 + "%";
+  }
+
+  function imageFor(image, key, alt) {
+    if (image.src !== art[key]) image.src = art[key];
+    if (alt !== undefined) image.alt = alt;
+  }
+
+  function marker(parent, className, text) {
+    const span = document.createElement("span");
+    if (className) span.className = className;
+    if (text !== undefined) span.textContent = text;
+    parent.append(span);
+    return span;
+  }
+
+  function drawSquares(grid, squareClass) {
+    grid.replaceChildren();
+    book.layout.rows.forEach((row, rank) => {
+      [...row].forEach((tone, file) => {
+        const square = marker(grid, squareClass);
+        square.dataset.tone = tone;
+        square.setAttribute("aria-hidden", "true");
+        if (book.layout.powerPoints.includes(files[file] + (rank + 1))) {
+          square.dataset.power = "";
+          square.classList.add("power-point");
+        }
+      });
+    });
+  }
+
+  function prepareArmy(page) {
+    const paper = page.querySelector(".board-paper");
+    const board = paper.querySelector(".board-marks");
+    const fileLabels = paper.querySelector(".file-labels");
+    const rankLabels = paper.querySelector(".rank-labels");
+    fileLabels.replaceChildren();
+    rankLabels.replaceChildren();
+    [...files].forEach((file, index) => {
+      marker(fileLabels, "", file);
+      marker(rankLabels, "", index + 1);
+    });
+    drawSquares(board, "square");
+    marker(board, "route-line");
+    marker(board, "destination");
+    const moving = {};
+    book.layout.pieces.forEach(([position, slot]) => {
+      const piece = marker(board, "unit");
+      piece.style.setProperty("--file", files.indexOf(position[0]));
+      piece.style.setProperty("--rank", Number(position[1]) - 1);
+      pose(piece, slot);
+      if (position === "A1" || position === "I1") {
+        piece.classList.add("moving-unit");
+        moving[position === "A1" ? "light" : "dark"] = piece;
+      }
+    });
+    return moving;
+  }
+
+  function createPage(page) {
+    const key = page.id === "bbt-atlas" ? "atlas" : "duel";
+    const isAtlas = key === "atlas";
+    const defaultSide = isAtlas ? "light" : "dark";
+    const defaults = { light: "valkyrie", dark: "sorceress", elemental: "elemental-air" };
+    const query = new URLSearchParams(location.search);
+    const firstSide = armies.includes(query.get("side")) ? query.get("side") : defaultSide;
+    const lang = document.documentElement.lang;
+    const otherLanguage = lang === "en" ? "pl" : "en";
+    const alternatePage = document.querySelector('link[rel="alternate"][hreflang="' + otherLanguage + '"]').href;
+    const languageVisit = "bbt:language:" + key;
+    if (query.get("lang") === otherLanguage) {
+      const target = new URL(alternatePage);
+      query.delete("lang");
+      target.search = query.toString();
+      target.hash = location.hash;
+      location.replace(target.href);
+      return;
+    }
+    const defaultScene = isAtlas ? "board3d" : "arena";
+    const defaultPhase = isAtlas ? "dawn" : "night";
+    const defaultTrial = isAtlas ? "solstice" : "return";
+    const state = {
+      lang,
+      moved: false, side: firstSide, arena: false, group: firstSide, unit: defaults[firstSide],
+      study: "portrait", selections: {},
+      scene: defaultScene, phase: defaultPhase, trial: defaultTrial
+    };
+    const find = selector => page.querySelector(selector);
+    const all = selector => [...page.querySelectorAll(selector)];
+    const word = name => book.words[name][state.lang === "en" ? 1 : 0];
+    const track = find(".portrait-track");
+    const unitTabs = all(".portrait-tab");
+    const byUnitId = new Map(book.units.map(unit => [unit.id, unit]));
+    const trials = new Map(book.trials.map(trial => [trial.id, trial]));
+    const sun = find(".sun-chapter");
+    const dialog = find(".still-dialog");
+    const artDialog = find(".art-dialog");
+    const collection = group => group === "all" ? book.units : book.units.filter(unit => unit.side === group);
+    const unitButton = id => unitTabs.find(button => button.dataset.unit === id);
+    const mover = isAtlas ? prepareArmy(page) : null;
+    drawSquares(find(".sun-grid"), "sun-square");
+    all("img[data-art]").forEach(im => imageFor(im, im.dataset.art));
+
+    function showChoice(buttons, dataName, selection) {
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset[dataName] === selection)));
+    }
+
+    function renderHero() {
+      const dark = state.side === "dark";
+      page.dataset.side = state.side;
+      showChoice(all("[data-realm]"), "realm", state.side);
+      document.body.dataset.side = state.side;
+      if (isAtlas) {
+        const note = word(dark ? (state.moved ? "nightEnd" : "nightStart") : (state.moved ? "moveEnd" : "moveStart"));
+        const start = dark ? "I1" : "A1", end = dark ? "F1" : "D1";
+        const unit = byUnitId.get(dark ? "banshee" : "valkyrie");
+        const artist = find(".hero-miniature");
+        pose(artist, unit.plate);
+        artist.setAttribute("aria-label", word(dark ? "darkArtAlt" : "atlasArtAlt"));
+        find(".atlas-hero").setAttribute("aria-label", word(dark ? "nightScene" : "atlasSceneLabel"));
+        find(".lesson-copy h2").textContent = word(dark ? "nightFlight" : "flight");
+        mover.light.style.setProperty("--file", !dark && state.moved ? 3 : 0);
+        mover.dark.style.setProperty("--file", dark && state.moved ? 5 : 8);
+        find(".move-link").setAttribute("aria-pressed", String(state.moved));
+        find(".move-label").textContent = word(state.moved ? "undo" : dark ? "nightMove" : "move");
+        find(".move-coords").textContent = state.moved ? end + " → " + start : start + " → " + end;
+        find(".move-note").textContent = note;
+        find(".field-inscription").textContent = state.moved ? end : start;
+        find(".board-paper").setAttribute("aria-label", word("boardLabel") + ". " + note);
+        find(".figure-caption").textContent = unit[state.lang].name + " / " + word(state.side);
+        return;
+      }
+      page.dataset.view = state.arena ? "arena" : "portraits";
+      find(".duel-poster").hidden = state.arena;
+      find(".arena-still").hidden = !state.arena;
+      all("[data-pick]").forEach(button => {
+        const army = button.dataset.pick;
+        const unit = army === "light" ? "valkyrie" : "manticore";
+        button.setAttribute("aria-pressed", String(army === state.side));
+        button.querySelector("strong").textContent = byUnitId.get(unit)[state.lang].name;
+      });
+      const fighter = byUnitId.get(state.side === "light" ? "valkyrie" : "manticore")[state.lang];
+      find(".duel-credit").textContent = fighter.name + " / " + word(state.side);
+      find(".fighter-copy h2").textContent = word(state.side + "Title");
+      find(".fighter-description").textContent = word(state.side + "Tip");
+      find(".arena-link").setAttribute("aria-pressed", String(state.arena));
+      find(".arena-action").textContent = word(state.arena ? "backFighters" : "showArena");
+      find(".arena-arrow").textContent = state.arena ? "↶" : "↗";
+      const face = find(".portrait-" + state.side + " img");
+      find(".arena-thumb").style.backgroundImage = state.arena ? 'url("' + face.src + '")' : "";
+    }
+
+    function renderScene() {
+      showChoice(all("[data-scene]"), "scene", state.scene);
+      imageFor(find(".capture-img"), state.scene, word(state.scene + "Alt"));
+      find(".capture-caption").textContent = word(state.scene + "Caption");
+    }
+
+    function renderPhase() {
+      sun.dataset.phase = state.phase;
+      showChoice(all("button[data-phase]"), "phase", state.phase);
+      find(".phase-readout").textContent = word(state.phase + "Note");
+      find(".sun-grid").setAttribute("aria-label", word("boardLabel") + ". " + word(state.phase) + ". " + word("powerPoints"));
+    }
+
+    function revealUnit(smooth = false) {
+      if (!track.clientWidth) return;
+      const button = unitTabs.find(b => b.dataset.unit === state.unit);
+      const box = track.getBoundingClientRect();
+      const tile = button.getBoundingClientRect();
+      const distance = Math.min(0, tile.left - box.left - 3) + Math.max(0, tile.right - box.right + 3);
+      if (distance) track.scrollBy({ left: distance, behavior: smooth && !reducedMotion.matches ? "smooth" : "instant" });
+    }
+
+    function renderStudy(unit) {
+      const summoned = unit.side === "elemental";
+      const study = state.study === "study";
+      const stage = find(".plate-stage");
+      const sheet = find(".study-figure");
+      const bookIcon = find(".study-book");
+      const name = unit[state.lang].name;
+      const view = word(summoned ? "summoning" : "figurine");
+      stage.dataset.study = state.study;
+      const sprite = summoned ? bookIcon : sheet;
+      sheet.hidden = summoned;
+      bookIcon.hidden = !summoned;
+      [sheet, bookIcon].forEach(el => el.setAttribute("aria-hidden", "true"));
+      if (study) {
+        sprite.setAttribute("role", "img");
+        sprite.setAttribute("aria-hidden", "false");
+        sprite.setAttribute("aria-label", view + " · " + name);
+      }
+      if (!summoned) pose(sheet, unit.plate);
+      artBackground(stage, "--plate-ground", summoned ? paintingFor(unit.id) : unit.side === "light" ? "solstice" : "return");
+      const inscription = find(".spell-inscription");
+      inscription.hidden = !(summoned && study);
+      inscription.textContent = unit[state.lang].weapon;
+      find('button[data-study="study"]').textContent = view;
+      showChoice(all("button[data-study]"), "study", state.study);
+      const painting = find(".unit-illustration");
+      imageFor(painting, paintingFor(unit.id), study ? "" : unit[state.lang].alt);
+      painting.hidden = study;
+      find(".art-enlarge").setAttribute("aria-label", word("expandArt") + " · " + name + " · " + (study ? view : word("painting")));
+    }
+
+    function renderUnit(smooth = false) {
+      const unit = byUnitId.get(state.unit);
+      const pool = collection(state.group);
+      const index = pool.indexOf(unit);
+      const details = unit[state.lang];
+      showChoice(all("[data-group]"), "group", state.group);
+      track.setAttribute("aria-label", word("rosterTitle") + " · " + word(state.group === "all" ? "every" : state.group === "elemental" ? "elementals" : state.group));
+      unitTabs.forEach(button => {
+        const selected = button.dataset.unit === state.unit;
+        button.hidden = state.group !== "all" && byUnitId.get(button.dataset.unit).side !== state.group;
+        button.setAttribute("aria-selected", String(selected));
+        button.tabIndex = selected ? 0 : -1;
+      });
+      const profile = find(".unit-profile");
+      profile.dataset.side = unit.side;
+      profile.setAttribute("aria-labelledby", unitButton(unit.id).id);
+      find(".unit-origin").textContent = details.tag;
+      find(".unit-name").textContent = details.name;
+      find(".unit-lore").textContent = details.lore;
+      find(".unit-weapon").textContent = details.weapon;
+      find(".unit-copy").textContent = details.text;
+      const copied = unit.id === "shapeshifter";
+      find(".fact-health").textContent = copied ? word("copied") : unit.health;
+      find(".fact-force").textContent = copied ? word("copied") : unit.force;
+      const summoned = unit.side === "elemental";
+      find(".fact-travel-label").textContent = word(summoned ? "duration" : "boardRange");
+      find(".fact-travel").textContent = summoned ? word("oneDuel") : unit.range + " " + word(unit.range === 5 ? "fiveSquares" : "squares");
+      find(".unit-count").textContent = details.name + " · " + (index + 1) + " / " + pool.length;
+      renderStudy(unit);
+      revealUnit(smooth);
+    }
+
+    function enlargeArt() {
+      const unit = byUnitId.get(state.unit);
+      const study = state.study === "study", summoned = unit.side === "elemental";
+      const painting = find(".folio-full"), model = find(".full-figure"), ground = find(".full-ground");
+      const grimoire = find(".full-book"), spell = find(".full-spell");
+      imageFor(painting, paintingFor(unit.id), unit[state.lang].alt);
+      painting.hidden = study;
+      ground.hidden = !study;
+      model.hidden = !study || summoned;
+      grimoire.hidden = !study || !summoned;
+      spell.hidden = grimoire.hidden;
+      if (study) {
+        artBackground(ground, "--plate-ground", summoned ? paintingFor(unit.id) : unit.side === "light" ? "solstice" : "return");
+        if (summoned) spell.textContent = unit[state.lang].weapon;
+        else pose(model, unit.plate);
+      }
+      const view = study ? (summoned ? "summoning" : "figurine") : "painting";
+      find(".art-caption").textContent = unit[state.lang].name + " · " + word(view);
+      artDialog.showModal();
+    }
+
+    function renderTrial() {
+      const trial = trials.get(state.trial);
+      showChoice(all("[data-trial]"), "trial", trial.id);
+      imageFor(find(".trial-illustration"), trial.id);
+      find(".trial-location").textContent = word("objective") + " · " + trial.target.join(" / ");
+      find(".trial-name").textContent = trial[state.lang].name;
+      find(".trial-description").textContent = trial[state.lang].text;
+    }
+
+    function renderLanguage() {
+      page.lang = state.lang;
+      page.setAttribute("aria-label", word(page.dataset.label));
+      all("[data-copy]").forEach(el => { el.textContent = word(el.dataset.copy); });
+      all("[data-label]").forEach(el => el.setAttribute("aria-label", word(el.dataset.label)));
+      all("[data-alt]").forEach(el => { el.alt = word(el.dataset.alt); });
+      all(".language-control").forEach(el => {
+        const language = state.lang === "pl" ? "English" : "Polski";
+        const alternate = state.lang === "pl" ? "en" : "pl";
+        el.textContent = el.closest("footer") ? language : alternate.toUpperCase();
+        el.lang = alternate;
+        el.setAttribute("aria-label", language);
+      });
+      unitTabs.forEach(button => { button.querySelector("span").textContent = byUnitId.get(button.dataset.unit)[state.lang].name; });
+      all("[data-trial]").forEach(button => { button.textContent = trials.get(button.dataset.trial)[state.lang].name; });
+      renderHero();
+      renderScene();
+      renderPhase();
+      renderUnit();
+      renderTrial();
+    }
+
+    function changeUnit(id, smooth) {
+      state.unit = id;
+      state.selections[state.group] = id;
+      renderUnit(smooth);
+    }
+
+    function updateLanguageLinks() {
+      const target = new URL(alternatePage);
+      if (state.side !== defaultSide || new URL(location.href).searchParams.has("side")) {
+        target.searchParams.set("side", state.side);
+      }
+      target.hash = location.hash;
+      all(".language-control").forEach(link => { link.href = target.href; });
+    }
+
+    function writeLocation() {
+      const url = new URL(location.href);
+      url.searchParams.set("side", state.side);
+      url.searchParams.delete("lang");
+      try { history.replaceState(null, "", url); } catch { /* Embedded file viewers may restrict URL changes. */ }
+      updateLanguageLinks();
+    }
+
+    function selectCollection(group) {
+      state.selections[state.group] = state.unit;
+      const pool = collection(group);
+      const previous = state.selections[group];
+      const eligible = id => pool.some(unit => unit.id === id);
+      if (armies.includes(group) && state.side !== group) {
+        state.side = group;
+        state.moved = false;
+        renderHero();
+        writeLocation();
+      }
+      state.group = group;
+      if (eligible(previous)) state.unit = previous;
+      else if (!eligible(state.unit)) state.unit = defaults[group] || pool[0].id;
+      renderUnit();
+    }
+
+    page.addEventListener("click", event => {
+      const languageLink = event.target.closest("a.language-control");
+      if (languageLink) {
+        if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
+          try {
+            sessionStorage.setItem(languageVisit, JSON.stringify({ destination: languageLink.href, state, scroll: window.scrollY }));
+          } catch { /* The regular language link works when storage is disabled. */ }
+        }
+        return;
+      }
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.realm || button.dataset.pick || button.dataset.group) {
+        selectCollection(button.dataset.realm || button.dataset.pick || button.dataset.group);
+      } else if (button.matches(".move-link")) {
+        state.moved = !state.moved; renderHero();
+      } else if (button.matches(".arena-link")) {
+        state.arena = !state.arena; renderHero();
+      } else if (button.dataset.scene) {
+        state.scene = button.dataset.scene; renderScene();
+      } else if (button.dataset.phase) {
+        state.phase = button.dataset.phase; renderPhase();
+      } else if (button.dataset.unit) {
+        changeUnit(button.dataset.unit, true); return;
+      } else if (button.dataset.step) {
+        const pool = collection(state.group);
+        const index = pool.findIndex(unit => unit.id === state.unit);
+        const next = (index + Number(button.dataset.step) + pool.length) % pool.length;
+        changeUnit(pool[next].id, Math.abs(next - index) === 1); return;
+      } else if (button.dataset.study) {
+        state.study = button.dataset.study;
+        renderStudy(byUnitId.get(state.unit));
+      } else if (button.matches(".art-enlarge")) {
+        enlargeArt(); return;
+      } else if (button.matches(".close-art")) {
+        artDialog.close(); return;
+      } else if (button.dataset.trial) {
+        state.trial = button.dataset.trial; renderTrial();
+      } else if (button.matches(".enlarge-capture")) {
+        imageFor(find(".large-still"), state.scene, word(state.scene + "Alt"));
+        find(".large-caption").textContent = word(state.scene + "Caption");
+        dialog.showModal(); return;
+      } else if (button.matches(".close-capture")) {
+        dialog.close(); return;
+      } else { return; }
+    });
+
+    track.addEventListener("keydown", event => {
+      const button = event.target.closest("[data-unit]");
+      if (!button) return;
+      const tabs = unitTabs.filter(item => !item.hidden);
+      const last = tabs.length - 1;
+      const index = tabs.indexOf(button);
+      const next = { Home: 0, End: last, ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + last) % tabs.length }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      changeUnit(tabs[next].dataset.unit, false);
+      tabs[next].focus({ preventScroll: true });
+    });
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    artDialog.addEventListener("click", event => { if (event.target === artDialog) artDialog.close(); });
+    if (window.ResizeObserver) new ResizeObserver(() => revealUnit()).observe(track);
+    function restoreLanguageVisit(value) {
+      if (!value || typeof value !== "object") return;
+      state.moved = value.moved === true;
+      state.arena = value.arena === true;
+      state.side = armies.includes(value.side) ? value.side : defaultSide;
+      const pastUnit = byUnitId.get(value.unit);
+      state.group = groups.includes(value.group) ? value.group : pastUnit?.side || state.side;
+      if (armies.includes(state.group)) state.side = state.group;
+      const pool = collection(state.group);
+      state.unit = pool.some(unit => unit.id === value.unit) ? value.unit : defaults[state.group] || pool[0].id;
+      state.selections = {};
+      for (const group of groups) {
+        const previous = value.selections?.[group];
+        if (collection(group).some(unit => unit.id === previous)) state.selections[group] = previous;
+      }
+      state.study = value.study === "study" ? "study" : "portrait";
+      state.trial = trials.has(value.trial) ? value.trial : defaultTrial;
+      state.scene = scenes.includes(value.scene) ? value.scene : defaultScene;
+      state.phase = phases.includes(value.phase) ? value.phase : defaultPhase;
+    }
+
+    function openLinkedEntry() {
+      const fragment = location.hash.slice(1);
+      const unitId = fragment.replace(/^blades-(?:unit|tab)-/, "");
+      const trialId = fragment.replace(/^blades-trial-(?:tab-)?/, "");
+      if (unitId !== fragment && byUnitId.has(unitId)) {
+        selectCollection(byUnitId.get(unitId).side);
+        changeUnit(unitId, false);
+        find(".bestiary-chapter").scrollIntoView();
+      } else if (trialId !== fragment && trials.has(trialId)) {
+        state.trial = trialId;
+        renderTrial();
+        find(".trials-chapter").scrollIntoView();
+      }
+    }
+
+    let visit;
+    try {
+      visit = JSON.parse(sessionStorage.getItem(languageVisit));
+      sessionStorage.removeItem(languageVisit);
+    } catch { /* An explicit locale and faction are also available from the URL. */ }
+    const switchedLanguage = visit?.destination === location.href;
+    if (switchedLanguage) restoreLanguageVisit(visit.state);
+    renderLanguage();
+    updateLanguageLinks();
+    if (switchedLanguage && !location.hash && Number.isFinite(visit.scroll)) {
+      requestAnimationFrame(() => window.scrollTo(0, visit.scroll));
+    } else if (!switchedLanguage) {
+      openLinkedEntry();
+    }
+    window.addEventListener("hashchange", () => { openLinkedEntry(); updateLanguageLinks(); });
+  }
+  createPage(root.querySelector(".bbt-page"));
+})();
