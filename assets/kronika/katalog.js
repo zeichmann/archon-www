@@ -684,8 +684,8 @@ const bladesBetweenTurnsCatalogue = {
       }
     }
   ],
-  "exe": "https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.2/BladesBetweenTurns-Setup-Windows-x64.exe",
-  "sum": "https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.2/BladesBetweenTurns-Setup-Windows-x64.exe.sha256",
+  "exe": "https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.3/BladesBetweenTurns-Setup-Windows-x64.exe",
+  "sum": "https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.3/BladesBetweenTurns-Setup-Windows-x64.exe.sha256",
   "words": {
     "nav": [
       "Nawigacja strony gry",
@@ -964,12 +964,12 @@ const bladesBetweenTurnsCatalogue = {
       "Download the Windows installer"
     ],
     "requirements": [
-      "Windows 10 22H2 lub Windows 11 (x64) · EXE · 912 MiB",
-      "Windows 10 22H2 or Windows 11 (x64) · EXE · 912 MiB"
+      "Windows 10 22H2 lub Windows 11 (x64) · EXE · 960 MiB",
+      "Windows 10 22H2 or Windows 11 (x64) · EXE · 960 MiB"
     ],
     "version": [
-      "Wersja 0.1.0-preview.2 · 2,16 GiB po instalacji",
-      "Version 0.1.0-preview.2 · 2.16 GiB installed"
+      "Wersja 0.1.0-preview.3 · 2,23 GiB po instalacji",
+      "Version 0.1.0-preview.3 · 2.23 GiB installed"
     ],
     "checksum": [
       "Suma kontrolna SHA-256",
