@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 36" fill="none">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="#dfae61" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#e9b66c"/>
+      <stop offset="1" stop-color="#ffe3a2"/>
+    </linearGradient>
+    <g id="half">
+      <path fill="url(#fade)" d="m0 18 174-1 23-3 17 4-17 4-23-3Zm177 0 20 2 11-2-11-2Z" fill-rule="evenodd"/>
+      <path fill="#edc378" d="m213 18 4-2.5 4 2.5-4 2.5Zm-66 0 6-2 5 2-5 2Z"/>
+      <path stroke="#deb26c" d="m222 18 18-11m-18 11 18 11"/>
+    </g>
+    <radialGradient id="shine">
+      <stop stop-color="#fff5c3"/>
+      <stop offset=".48" stop-color="#f8c46b"/>
+      <stop offset="1" stop-color="#e59b41"/>
+    </radialGradient>
+  </defs>
+  <use href="#half"/>
+  <use href="#half" transform="translate(480 0) scale(-1 1)"/>
+  <path fill="url(#shine)" d="m240 0 3 14 14 4-14 3-3 15-3-15-14-3 14-4Z"/>
+  <path fill="#fff3c3" d="m240 8 1 9 7 1-7 1-1 9-1-9-7-1 7-1Z"/>
+</svg>

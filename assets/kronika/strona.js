@@ -75,6 +75,179 @@
     return moving;
   }
 
+  function prepareHome(page) {
+    const menu = page.querySelector(".menu-toggle");
+    const nav = page.querySelector(".edition-nav");
+    const locale = page.querySelector(".locale");
+    const sections = [...nav.children].map(link => ({
+      link, target: document.querySelector(link.hash)
+    })).reverse();
+
+    // Load the decorative backgrounds and figure sheet just before they scroll into view.
+    const deferred = page.querySelectorAll("[data-defer-art]");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.removeAttribute("data-defer-art");
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: "600px 0px" });
+      deferred.forEach(section => observer.observe(section));
+    } else {
+      deferred.forEach(section => section.removeAttribute("data-defer-art"));
+    }
+
+    function setMenu(open) {
+      menu.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+      if (open) nav.querySelector("a").focus({ preventScroll: true });
+    }
+
+    menu.addEventListener("click", () => {
+      locale.open = false;
+      setMenu(!nav.classList.contains("is-open"));
+    });
+    document.addEventListener("click", event => {
+      if (!locale.contains(event.target)) locale.open = false;
+      if (nav.classList.contains("is-open") && !menu.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (locale.open) {
+        locale.open = false;
+        locale.querySelector("summary").focus();
+      } else if (nav.classList.contains("is-open")) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener("focusin", event => {
+      if (!locale.contains(event.target)) locale.open = false;
+      if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+    });
+
+    let active;
+    function highlightSection() {
+      const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = bottom ? sections[0] : sections.find(item =>
+        item.target.getBoundingClientRect().top <= innerHeight * .32
+      );
+      if (current && current !== active) {
+        active?.link.removeAttribute("aria-current");
+        current.link.setAttribute("aria-current", "location");
+        active = current;
+      }
+    }
+    window.addEventListener("scroll", highlightSection, { passive: true });
+    window.addEventListener("resize", highlightSection);
+    highlightSection();
+
+    if (!reducedMotion.matches) {
+      const embers = page.querySelector(".embers");
+      for (let i = 0; i < 29; i++) {
+        const spark = document.createElement("i");
+        spark.style.left = (i * 13 % 61) + "%";
+        spark.style.bottom = (i * 19 % 28) + "%";
+        spark.style.animationDelay = -(i * 1.53) + "s";
+        embers.append(spark);
+      }
+    }
+  }
+
+  function prepareZoom(dialog, onZoom) {
+    const area = dialog.querySelector(".zoom-area");
+    const toggle = dialog.querySelector(".zoom-toggle");
+
+    function setZoom(enabled, pointer) {
+      area.classList.toggle("zoomed", enabled);
+      toggle.setAttribute("aria-pressed", String(enabled));
+      if (!enabled) {
+        area.removeAttribute("tabindex");
+        return;
+      }
+      onZoom?.();
+      const bounds = area.getBoundingClientRect();
+      const x = pointer ? (pointer.clientX - bounds.left) / bounds.width : .5;
+      const portrait = area.querySelector(".folio-full:not([hidden])");
+      const y = pointer ? (pointer.clientY - bounds.top) / bounds.height : portrait ? .37 : .5;
+      area.scrollLeft = area.scrollWidth * x - area.clientWidth / 2;
+      area.scrollTop = area.scrollHeight * y - area.clientHeight / 2;
+      area.tabIndex = 0;
+      area.focus({ preventScroll: true });
+    }
+
+    toggle.addEventListener("click", () => setZoom(!area.classList.contains("zoomed")));
+    // Touch uses native scrolling. A mouse can drag the enlarged image as well.
+    let drag;
+    area.addEventListener("pointerdown", event => {
+      drag = null;
+      if (event.pointerType !== "mouse" || event.button !== 0 || !area.classList.contains("zoomed")) return;
+      drag = { x: event.clientX, y: event.clientY, left: area.scrollLeft, top: area.scrollTop };
+      area.setPointerCapture(event.pointerId);
+    });
+    area.addEventListener("pointermove", event => {
+      if (!drag || !area.hasPointerCapture(event.pointerId)) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (Math.hypot(dx, dy) > 4) drag.moved = true;
+      area.scrollLeft = drag.left - dx;
+      area.scrollTop = drag.top - dy;
+    });
+    area.addEventListener("click", event => {
+      if (!drag?.moved) setZoom(!area.classList.contains("zoomed"), event);
+    });
+    dialog.addEventListener("close", () => setZoom(false));
+    return () => setZoom(false);
+  }
+
+  function prepareSlideshow(dialog, word) {
+    const play = dialog.querySelector(".autoplay");
+    const still = dialog.querySelector(".large-still");
+    const titles = ["scene3d", "scene2d", "sceneArena"];
+    let frame = 0;
+    let timer;
+    const resetZoom = prepareZoom(dialog, () => autoplay(false));
+
+    function display(index) {
+      resetZoom();
+      frame = (index + scenes.length) % scenes.length;
+      const key = scenes[frame];
+      imageFor(still, key, word(key + "Alt"));
+      dialog.querySelector(".scene-name").textContent = word(titles[frame]);
+      dialog.querySelector(".large-caption").textContent = word(key + "Caption");
+    }
+
+    function autoplay(enabled) {
+      if (enabled) resetZoom();
+      clearInterval(timer);
+      timer = enabled ? setInterval(() => display(frame + 1), 5500) : null;
+      play.textContent = enabled ? play.dataset.stop : play.dataset.start;
+    }
+
+    function step(direction) {
+      autoplay(false);
+      display(frame + direction);
+    }
+
+    play.addEventListener("click", () => autoplay(!timer));
+    dialog.querySelectorAll("[data-frame]").forEach(button => {
+      button.addEventListener("click", () => step(Number(button.dataset.frame)));
+    });
+    dialog.addEventListener("keydown", event => {
+      if (event.target.closest(".zoomed")) return;
+      if (event.key === "ArrowRight") step(1);
+      if (event.key === "ArrowLeft") step(-1);
+    });
+    dialog.addEventListener("close", () => autoplay(false));
+
+    return function open(scene, startPlaying = false) {
+      display(scenes.indexOf(scene));
+      autoplay(startPlaying && !reducedMotion.matches);
+      dialog.showModal();
+    };
+  }
+
   function createPage(page) {
     const key = page.id === "bbt-atlas" ? "atlas" : "duel";
     const isAtlas = key === "atlas";
@@ -84,7 +257,7 @@
     const firstSide = armies.includes(query.get("side")) ? query.get("side") : defaultSide;
     const lang = document.documentElement.lang;
     const otherLanguage = lang === "en" ? "pl" : "en";
-    const alternatePage = document.querySelector('link[rel="alternate"][hreflang="' + otherLanguage + '"]').href;
+    const alternatePage = page.querySelector("a.language-control").href;
     const languageVisit = "bbt:language:" + key;
     if (query.get("lang") === otherLanguage) {
       const target = new URL(alternatePage);
@@ -116,7 +289,13 @@
     const collection = group => group === "all" ? book.units : book.units.filter(unit => unit.side === group);
     const unitButton = id => unitTabs.find(button => button.dataset.unit === id);
     const mover = isAtlas ? prepareArmy(page) : null;
-    drawSquares(find(".sun-grid"), "sun-square");
+    const showSlides = isAtlas ? prepareSlideshow(dialog, word) : null;
+    if (isAtlas) {
+      prepareHome(page);
+      prepareZoom(artDialog);
+    } else {
+      drawSquares(find(".sun-grid"), "sun-square");
+    }
     all("img[data-art]").forEach(im => imageFor(im, im.dataset.art));
 
     function showChoice(buttons, dataName, selection) {
@@ -131,11 +310,6 @@
       if (isAtlas) {
         const note = word(dark ? (state.moved ? "nightEnd" : "nightStart") : (state.moved ? "moveEnd" : "moveStart"));
         const start = dark ? "I1" : "A1", end = dark ? "F1" : "D1";
-        const unit = byUnitId.get(dark ? "banshee" : "valkyrie");
-        const artist = find(".hero-miniature");
-        pose(artist, unit.plate);
-        artist.setAttribute("aria-label", word(dark ? "darkArtAlt" : "atlasArtAlt"));
-        find(".atlas-hero").setAttribute("aria-label", word(dark ? "nightScene" : "atlasSceneLabel"));
         find(".lesson-copy h2").textContent = word(dark ? "nightFlight" : "flight");
         mover.light.style.setProperty("--file", !dark && state.moved ? 3 : 0);
         mover.dark.style.setProperty("--file", dark && state.moved ? 5 : 8);
@@ -143,9 +317,7 @@
         find(".move-label").textContent = word(state.moved ? "undo" : dark ? "nightMove" : "move");
         find(".move-coords").textContent = state.moved ? end + " → " + start : start + " → " + end;
         find(".move-note").textContent = note;
-        find(".field-inscription").textContent = state.moved ? end : start;
         find(".board-paper").setAttribute("aria-label", word("boardLabel") + ". " + note);
-        find(".figure-caption").textContent = unit[state.lang].name + " / " + word(state.side);
         return;
       }
       page.dataset.view = state.arena ? "arena" : "portraits";
@@ -178,7 +350,9 @@
       sun.dataset.phase = state.phase;
       showChoice(all("button[data-phase]"), "phase", state.phase);
       find(".phase-readout").textContent = word(state.phase + "Note");
-      find(".sun-grid").setAttribute("aria-label", word("boardLabel") + ". " + word(state.phase) + ". " + word("powerPoints"));
+      if (!isAtlas) {
+        find(".sun-grid").setAttribute("aria-label", word("boardLabel") + ". " + word(state.phase) + ". " + word("powerPoints"));
+      }
     }
 
     function revealUnit(smooth = false) {
@@ -285,14 +459,14 @@
 
     function renderLanguage() {
       page.lang = state.lang;
-      page.setAttribute("aria-label", word(page.dataset.label));
+      if (page.dataset.label) page.setAttribute("aria-label", word(page.dataset.label));
       all("[data-copy]").forEach(el => { el.textContent = word(el.dataset.copy); });
       all("[data-label]").forEach(el => el.setAttribute("aria-label", word(el.dataset.label)));
       all("[data-alt]").forEach(el => { el.alt = word(el.dataset.alt); });
       all(".language-control").forEach(el => {
         const language = state.lang === "pl" ? "English" : "Polski";
         const alternate = state.lang === "pl" ? "en" : "pl";
-        el.textContent = el.closest("footer") ? language : alternate.toUpperCase();
+        el.textContent = el.closest("footer, .language-list") ? language : alternate.toUpperCase();
         el.lang = alternate;
         el.setAttribute("aria-label", language);
       });
@@ -346,6 +520,10 @@
     }
 
     page.addEventListener("click", event => {
+      if (event.target.closest(".feature-duel")) {
+        state.scene = "arena";
+        renderScene();
+      }
       const languageLink = event.target.closest("a.language-control");
       if (languageLink) {
         if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
@@ -383,7 +561,10 @@
         artDialog.close(); return;
       } else if (button.dataset.trial) {
         state.trial = button.dataset.trial; renderTrial();
+      } else if (button.matches(".show-game")) {
+        showSlides("board3d", true);
       } else if (button.matches(".enlarge-capture")) {
+        if (showSlides) return showSlides(state.scene);
         imageFor(find(".large-still"), state.scene, word(state.scene + "Alt"));
         find(".large-caption").textContent = word(state.scene + "Caption");
         dialog.showModal(); return;
@@ -452,8 +633,8 @@
     if (switchedLanguage) restoreLanguageVisit(visit.state);
     renderLanguage();
     updateLanguageLinks();
-    if (switchedLanguage && !location.hash && Number.isFinite(visit.scroll)) {
-      requestAnimationFrame(() => window.scrollTo(0, visit.scroll));
+    if (switchedLanguage && Number.isFinite(visit.scroll)) {
+      requestAnimationFrame(() => window.scrollTo({ top: visit.scroll, behavior: "instant" }));
     } else if (!switchedLanguage) {
       openLinkedEntry();
     }
