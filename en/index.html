@@ -6,7 +6,7 @@
   <title>Blades Between Turns</title>
   <meta name="description" content="Blades Between Turns combines turn-based strategy with real-time duels. Download the game for Windows and explore the characters, arenas and trials.">
   <link rel="icon" type="image/svg+xml" href="../assets/kronika/insignia.svg">
-  <link rel="stylesheet" href="../assets/kronika/home.css?v=3">
+  <link rel="stylesheet" href="../assets/kronika/home.css?v=4">
   <meta name="theme-color" content="#090b13">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -38,7 +38,8 @@
             <a href="#blades-gameplay">Gameplay</a>
             <a href="#blades-roster">Bestiary</a>
             <a href="#blades-trials">Trials</a>
-            <a href="wiki.html">Wiki</a>
+            <a href="#blades-guide">What’s next</a>
+            <a class="nav-wiki" href="wiki.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>Wiki</a>
             <a class="mobile-download" href="#blades-download">Download</a>
           </nav>
           <div class="mast-actions">
@@ -97,7 +98,7 @@
               <i aria-hidden="true"></i><span><strong>20 characters</strong>Including 4 elementals</span>
             </a></li>
             <li><a href="#blades-download" class="feature-players">
-              <i aria-hidden="true"></i><span><strong>1–2 players</strong>Solo or local multiplayer</span>
+              <i aria-hidden="true"></i><span><strong>1–2 players</strong>Local and online</span>
             </a></li>
           </ul>
         </div>
@@ -106,7 +107,8 @@
             <header class="chapter-heading">
               <p class="eyebrow">Gameplay</p>
               <h2 id="blades-gameplay-title" data-copy="galleryTitle">Board and arena</h2>
-              <p data-copy="galleryIntro">Command eighteen pieces on a 9-by-9 board. Hold all five power points or defeat the opposing army.</p>
+              <p data-copy="galleryIntro">Each army starts with 18 pieces. Move onto an enemy square to fight a real-time duel. Win by holding all five power points, defeating the opposing army or imprisoning all remaining enemies.</p>
+              <div class="rule-links"><a class="guide-link" href="wiki.html#victory">How to win <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#spells">Spellbook <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#controls">Controls <span aria-hidden="true">→</span></a></div>
               <div class="chapter-choices" role="group" data-label="views" aria-label="Game screenshots">
                 <button type="button" data-scene="board3d" data-copy="scene3d" aria-pressed="true">3D board</button>
                 <button type="button" data-scene="board2d" data-copy="scene2d" aria-pressed="false">2D board</button>
@@ -122,7 +124,7 @@
             </figure>
           </div>
         </section>
-        <section class="sun-chapter" data-defer-art id="blades-cycle" data-phase="dawn" aria-labelledby="blades-lesson-title">
+        <section class="sun-chapter" data-defer-art id="blades-cycle" data-phase="3" aria-labelledby="blades-lesson-title">
           <div class="chapter-inner lesson-copy">
             <div class="opening-demo">
               <p class="eyebrow">Opening move</p>
@@ -144,14 +146,20 @@
             </figure>
             <div class="phases">
               <h3 id="blades-cycle-title">The light cycle</h3>
-              <p>Thirty-one squares shift in brightness during a match. Light gains extra health when a duel begins on a bright square. Dark has the advantage on dark squares.</p>
-              <div class="chapter-choices phase-choices" role="group" data-label="phaseChoice" aria-label="Choose a phase">
-                <button type="button" data-phase="dawn" data-copy="dawn" aria-pressed="true">Dawn</button>
-                <button type="button" data-phase="day" data-copy="day" aria-pressed="false">Day</button>
-                <button type="button" data-phase="dusk" data-copy="dusk" aria-pressed="false">Dusk</button>
-                <button type="button" data-phase="night" data-copy="night" aria-pressed="false">Night</button>
+              <p data-copy="cycleIntro">After each full round, 31 squares change colour. Choose a phase from night (I) to day (VI) to compare the health bonuses on shifting squares.</p>
+<div class="phase-choices" role="group" data-label="phaseChoice" aria-label="Light phase on shifting squares">
+                <button type="button" data-phase="0" aria-label="Phase I · Night" aria-pressed="false">I</button>
+                <button type="button" data-phase="1" aria-label="Phase II" aria-pressed="false">II</button>
+                <button type="button" data-phase="2" aria-label="Phase III" aria-pressed="false">III</button>
+                <button type="button" data-phase="3" aria-label="Phase IV" aria-pressed="true">IV</button>
+                <button type="button" data-phase="4" aria-label="Phase V" aria-pressed="false">V</button>
+                <button type="button" data-phase="5" aria-label="Phase VI · Day" aria-pressed="false">VI</button>
               </div>
-              <p class="phase-readout" id="cycle-status" aria-live="polite">The shifting squares are growing brighter.</p>
+              <div class="phase-readout" id="cycle-status" aria-live="polite" aria-atomic="true">
+                <span class="phase-light">Light <b>+4 HP</b></span>
+                <span class="phase-dark">Dark <b>+3 HP</b></span>
+              </div>
+              <a class="guide-link" href="wiki.html#light/cycle">Light cycle rules <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </section>
@@ -160,7 +168,7 @@
             <div class="hall-type">
               <p class="eyebrow">Armies of the realms</p>
               <h2 id="blades-roster-title" data-copy="rosterTitle">Bestiary</h2>
-              <p data-copy="rosterIntro">See the pieces of both realms and meet the four elementals their spellcasters can summon for a single duel.</p>
+              <p data-copy="rosterIntro">Eight Light fighters, eight Dark fighters and four elementals. A mage’s spell summons a random elemental for one duel.</p>
             </div>
           </header>
           <div class="chapter-inner">
@@ -171,35 +179,6 @@
               <button type="button" data-group="elemental" aria-pressed="false"><span data-copy="elementals">Elementals</span><small>4</small></button>
             </div>
             <div class="folio-layout">
-              <article class="unit-profile" id="atlas-unit-profile" role="tabpanel" data-side="light" aria-labelledby="blades-tab-valkyrie">
-                <div class="unit-portrait">
-                  <div class="plate-stage" data-study="portrait">
-                    <img class="unit-illustration" width="1160" height="870" loading="lazy" alt="A Valkyrie in gold armor with a winged diadem and spear" data-art="folio-valkyrie" src="../assets/kronika/media/valkyrie-folio.avif">
-                    <div class="study-ground" aria-hidden="true"></div>
-                    <div class="study-figure sculpture" aria-hidden="true" style="background-position: 0% 0%;"></div>
-                    <div class="study-book crest crest-book" aria-hidden="true" hidden></div>
-                    <div class="spell-inscription" aria-hidden="true" hidden>Golden Spear</div>
-                    <button class="art-enlarge" type="button" data-label="expandArt" aria-haspopup="dialog" aria-label="Enlarge artwork · Valkyrie · Portrait"><span aria-hidden="true">⤢</span></button>
-                  </div>
-                  <div class="study-bar" role="group" data-label="chooseArt" aria-label="Artwork for the selected character">
-                    <button type="button" data-study="portrait" data-copy="painting" aria-pressed="true">Portrait</button>
-                    <button type="button" data-study="study" aria-pressed="false">Board piece</button>
-                  </div>
-                </div>
-                <div class="unit-biography">
-                  <p class="unit-origin">Light · Flying</p>
-                  <h3 class="unit-name">Valkyrie</h3>
-                  <p class="unit-lore">Before the spear leaves her hand, the Valkyrie is already watching her landing place. Her own infantry lift their shields as she passes overhead. From this height she can see a gap between the crystals that nobody on the ground has spotted.</p>
-                  <h4 class="unit-weapon">Golden Spear</h4>
-                  <p class="unit-copy">Fly over occupied squares to reach an open landing. In the arena, leave a clear lane between you and your opponent. Aim the spear at the opening they are about to step through.</p>
-                  <dl class="unit-vitals">
-                    <div><dt data-copy="baseHealth">Base health</dt><dd class="fact-health">8</dd></div>
-                    <div><dt data-copy="hitForce">Attack power</dt><dd class="fact-force">7</dd></div>
-                    <div><dt class="fact-travel-label">Move range</dt><dd class="fact-travel">3 squares</dd></div>
-                  </dl>
-                  <a class="wiki-profile" href="wiki.html#valkyrie">Full wiki profile <span aria-hidden="true">→</span></a>
-                </div>
-              </article>
               <div class="folio-index">
                 <div class="folio-controls">
                   <span class="unit-count" aria-live="polite">Valkyrie · 1 / 8</span>
@@ -271,6 +250,35 @@
                   </button>
                 </div>
               </div>
+              <article class="unit-profile" id="atlas-unit-profile" role="tabpanel" data-side="light" aria-labelledby="blades-tab-valkyrie">
+                <div class="unit-portrait">
+                  <div class="plate-stage" data-study="portrait">
+                    <img class="unit-illustration" width="1160" height="870" loading="lazy" alt="A Valkyrie in gold armor with a winged diadem and spear" data-art="folio-valkyrie" src="../assets/kronika/media/valkyrie-folio.avif">
+                    <div class="study-ground" aria-hidden="true"></div>
+                    <div class="study-figure sculpture" aria-hidden="true" style="background-position: 0% 0%;"></div>
+                    <div class="study-book crest crest-book" aria-hidden="true" hidden></div>
+                    <div class="spell-inscription" aria-hidden="true" hidden>Golden Spear</div>
+                    <button class="art-enlarge" type="button" data-label="expandArt" aria-haspopup="dialog" aria-label="Enlarge artwork · Valkyrie · Portrait"><span aria-hidden="true">⤢</span></button>
+                  </div>
+                  <div class="study-bar" role="group" data-label="chooseArt" aria-label="Artwork for the selected character">
+                    <button type="button" data-study="portrait" data-copy="painting" aria-pressed="true">Portrait</button>
+                    <button type="button" data-study="study" aria-pressed="false">Board piece</button>
+                  </div>
+                </div>
+                <div class="unit-biography">
+                  <p class="unit-origin">Light · Flying</p>
+                  <h3 class="unit-name">Valkyrie</h3>
+                  <p class="unit-lore">Before the spear leaves her hand, the Valkyrie is already watching her landing place. Her own infantry lift their shields as she passes overhead. From this height she can see a gap between the crystals that nobody on the ground has spotted.</p>
+                  <h4 class="unit-weapon">Golden Spear</h4>
+                  <p class="unit-copy">Fly over occupied squares to reach an open landing. In the arena, leave a clear lane between you and your opponent. Aim the spear at the opening they are about to step through.</p>
+                  <dl class="unit-vitals">
+                    <div><dt data-copy="baseHealth">Base HP</dt><dd class="fact-health">8</dd></div>
+                    <div><dt data-copy="hitForce">Damage</dt><dd class="fact-force">7</dd></div>
+                    <div><dt class="fact-travel-label">Move range</dt><dd class="fact-travel">3 squares</dd></div>
+                  </dl>
+                  <div class="rule-links"><a class="wiki-profile" href="wiki.html#valkyrie">Full wiki profile <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#characters">Compare fighters <span aria-hidden="true">→</span></a></div>
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -279,22 +287,41 @@
             <header class="chapter-heading">
               <p class="eyebrow">Single player</p>
               <h2 id="blades-trials-title" data-copy="trialsTitle">Trials</h2>
-              <p data-copy="trialsIntro">Three scenarios against the computer. Each opens with a set position and only a few moves to reach the objective.</p>
+              <p data-copy="trialsIntro">Four trials against the computer. Each starts with a different position, objective and move limit. Casting a spell also uses a move.</p>
             </header>
             <div class="trial-layout">
               <div class="trial-index" role="group" data-label="chooseTrial" aria-label="Choose a scenario">
                 <button type="button" data-trial="solstice" aria-pressed="true" class="trial-choice">Solstice</button>
                 <button type="button" data-trial="gates" aria-pressed="false" class="trial-choice">Two Gates</button>
                 <button type="button" data-trial="return" aria-pressed="false" class="trial-choice">The Sorceress Returns</button>
+                <button type="button" data-trial="seal" aria-pressed="false" class="trial-choice">Duel’s Trace</button>
               </div>
               <figure class="trial-brief">
                 <img class="trial-illustration" alt="" width="1000" height="500" loading="lazy" data-art="solstice" src="../assets/kronika/media/solstice.avif">
                 <figcaption class="trial-orders" aria-live="polite" aria-atomic="true">
-                  <p class="trial-location">Board objective · E5</p>
+                  <p class="trial-location">Light · 3 moves · E5</p>
                   <h3 class="trial-name">Solstice</h3>
-                  <p class="trial-description">Retake E5 within three of your turns and hold it for the next four turns across both sides. Light can cast Reverse Time once.</p>
+                  <p class="trial-description">Retake E5 within three of your moves. Then hold it for four more turns, counting both sides. You can cast Reverse Time once.</p>
+                  <a class="guide-link trial-link" href="wiki.html#trials/solstice">Starting position and rules <span aria-hidden="true">→</span></a>
                 </figcaption>
               </figure>
+            </div>
+          </div>
+        </section>
+        <section class="next-edition" id="blades-guide" aria-labelledby="guide-title">
+          <div class="chapter-inner">
+            <div class="next-heading"><p class="eyebrow">Development build</p>
+              <h2 id="guide-title">New modes and board visuals</h2>
+              <p>Explore these updates in the wiki. They are not yet available in Preview 3.</p>
+            </div>
+            <div class="guide-panels">
+              <a href="wiki.html#epic"><img width="480" height="360" loading="lazy" src="../assets/kronika/media/dragon.avif" alt=""><span><strong>Epic duels <span aria-hidden="true">→</span></strong>Dodges, parries and power selection</span></a>
+              <a href="wiki.html#legendary"><img width="480" height="360" loading="lazy" src="../assets/kronika/media/sorceress.avif" alt=""><span><strong>Legendary duels <span aria-hidden="true">→</span></strong>Forms, talents and shifting arenas</span></a>
+              <a href="wiki.html#pantheon"><img width="480" height="360" loading="lazy" src="../assets/kronika/media/golem.avif" alt=""><span><strong>Duel Pantheon <span aria-hidden="true">→</span></strong>Teams, tournaments and Legend Road</span></a>
+            </div>
+            <div class="board-settings">
+              <p>Choose from six settings for the 2D or 3D board. Adjust the visual detail independently of the duel rules.</p>
+              <a class="guide-link" href="wiki.html#modes/appearance">Board settings <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </section>
@@ -302,12 +329,14 @@
           <img class="download-scenery" data-art="gate" alt="" width="1400" height="788" loading="lazy" src="../assets/kronika/media/gate.avif">
           <div class="download-wash" aria-hidden="true"></div>
           <div class="chapter-inner download-body">
+            <p class="eyebrow" lang="en">Windows · Preview 3</p>
             <h2 id="blades-download-title" data-copy="downloadTitle">Download the game</h2>
-            <p class="mode-line" data-copy="modes">Challenge the computer or play head-to-head with someone on the same PC.</p>
+            <p class="mode-line" data-copy="modes">Play against the computer, share a keyboard with a friend or meet online in a private room.</p>
             <a class="action action-gold" id="windows-installer" data-installer href="https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.3/BladesBetweenTurns-Setup-Windows-x64.exe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></svg> Download for Windows</a>
             <p class="build-line" data-copy="requirements">Windows 10 22H2 or Windows 11 (x64) · EXE · 960 MiB</p>
             <p class="build-line" data-copy="version">Version 0.1.0-preview.3 · 2.23 GiB installed</p>
             <a class="checksum-link" data-checksum data-copy="checksum" href="https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.3/BladesBetweenTurns-Setup-Windows-x64.exe.sha256">SHA-256 checksum</a>
+            <div class="rule-links"><a class="guide-link" href="wiki.html#modes/online">Online play <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#modes/versions">Compare versions <span aria-hidden="true">→</span></a></div>
           </div>
         </section>
       </main>
@@ -367,8 +396,8 @@
       </dialog>
     </div>
   </div>
-  <script src="../assets/kronika/katalog.js?v=2"></script>
-  <script src="../assets/kronika/strona.js?v=3"></script>
+  <script src="../assets/kronika/katalog.js?v=3"></script>
+  <script src="../assets/kronika/strona.js?v=4"></script>
 
 </body>
 </html>

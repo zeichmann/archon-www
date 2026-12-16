@@ -17,9 +17,7 @@
     squares: book.layout.pieces.filter(([,i]) => book.units[i] === unit).map(([field]) => field)}));
   const unitById = new Map(units.map(u => [u.id, u]));
   const unitAt = new Map(book.layout.pieces.map(([field, i]) => [field, units[i]]));
-  const roman = ["I","II","III","IV","V","VI"];
-  const bonus = [0,1,3,4,6,7];
-  const phaseColours = ["#392d4f","#574568","#83738a","#a09090","#c7b292","#e4cca1"];
+  const {roman, bonus, phaseColours} = book.layout.cycle;
   const hp = t("PŻ","HP");
   const number = n => n.toLocaleString(lang, {maximumFractionDigits:2});
   const time = s => number(s) + " s";
@@ -217,6 +215,7 @@
   }
   function isNew(a, section) {
     return a.group===3 || (a.id==="controls" && section==="extra") ||
+      (a.id==="modes" && section==="appearance") ||
       (a.unit && ["skills","legend","mastery"].includes(section));
   }
   function edition(a, section) {

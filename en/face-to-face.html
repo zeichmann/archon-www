@@ -5,7 +5,7 @@
 <title>Face to Face · Blades Between Turns</title>
 <meta name="description" content="Blades Between Turns combines turn-based strategy with real-time duels. Download the game for Windows and explore the characters, arenas and trials.">
 <link rel="icon" href="../assets/blades-between-turns.png">
-<link rel="stylesheet" href="../assets/kronika/strona.css">
+<link rel="stylesheet" href="../assets/kronika/strona.css?v=2">
 <meta name="theme-color" content="#1c1822"><link rel="alternate" hreflang="pl" href="../twarza-w-twarz.html"><link rel="alternate" hreflang="en" href="face-to-face.html"><link rel="canonical" href="https://zeichmann.github.io/archon-www/en/face-to-face.html"></head>
 <body class="concept-site duel-edition" data-side="dark">
 <div id="bbt-kierunki" class="bbt-standalone">
@@ -52,7 +52,7 @@
     <img class="hall-art" data-art="hall" alt="" width="1450" height="816" loading="lazy" src="../assets/kronika/media/sala-bestiariusza.avif">
     <div class="hall-type">
       <h2 id="blades-roster-title" data-copy="rosterTitle">Bestiary</h2>
-      <p data-copy="rosterIntro">See the pieces of both realms and meet the four elementals their spellcasters can summon for a single duel.</p>
+      <p data-copy="rosterIntro">Eight Light fighters, eight Dark fighters and four elementals. A mage’s spell summons a random elemental for one duel.</p>
     </div>
   </header>
   <div class="chapter-inner">
@@ -85,10 +85,11 @@
     <h4 class="unit-weapon">Spectral Knot</h4>
     <p class="unit-copy">Heal can save an ally and Teleport can rearrange the board. Every spell spent leaves the Sorceress with less health of her own. In a duel, keep an open lane for the Spectral Knot.</p>
     <dl class="unit-vitals">
-      <div><dt data-copy="baseHealth">Base health</dt><dd class="fact-health">10</dd></div>
-      <div><dt data-copy="hitForce">Attack power</dt><dd class="fact-force">8</dd></div>
+      <div><dt data-copy="baseHealth">Base HP</dt><dd class="fact-health">10</dd></div>
+      <div><dt data-copy="hitForce">Damage</dt><dd class="fact-force">8</dd></div>
       <div><dt class="fact-travel-label">Move range</dt><dd class="fact-travel">3 squares</dd></div>
     </dl>
+    <a class="wiki-profile" href="wiki.html#sorceress">Full wiki profile <span aria-hidden="true">→</span></a>
   </div>
   </article>
         <div class="folio-index">
@@ -129,7 +130,7 @@
     <div class="chapter-inner">
       <header class="chapter-heading">
         <h2 id="blades-gameplay-title" data-copy="duelGallery">Arena and board</h2>
-        <p data-copy="galleryIntro">Command eighteen pieces on a 9-by-9 board. Hold all five power points or defeat the opposing army.</p>
+        <p data-copy="galleryIntro">Each army starts with 18 pieces. Move onto an enemy square to fight a real-time duel. Win by holding all five power points, defeating the opposing army or imprisoning all remaining enemies.</p>
       </header>
       <div class="chapter-choices" role="group" data-label="views" aria-label="Game screenshots">
         <button type="button" data-scene="arena" data-copy="sceneArena" aria-pressed="true">Arena</button>
@@ -139,24 +140,30 @@
       <figure class="game-capture">
         <div class="capture-mat"><img class="capture-img" data-art="arena" data-alt="arenaAlt" width="846" height="368" loading="lazy" alt="The Valkyrie and the Manticore face each other across a stone arena dotted with violet crystals" src="../assets/kronika/media/arena.webp"></div>
         <figcaption>
-          <span class="capture-caption" aria-live="polite">After an attack, you aim and dodge in real time. The winner takes the contested square.</span>
+          <span class="capture-caption" aria-live="polite">Control your fighter in real time. A winning attacker takes the square. A winning defender holds it.</span>
           <button class="enlarge-capture word-action" type="button"><span data-copy="enlarge">Enlarge screenshot</span><span aria-hidden="true">⤢</span></button>
         </figcaption>
       </figure>
     </div>
   </section>
-  <section class="chapter sun-chapter" id="blades-cycle" data-phase="night" aria-labelledby="blades-cycle-title">
+  <section class="chapter sun-chapter" id="blades-cycle" data-phase="0" aria-labelledby="blades-cycle-title">
     <div class="chapter-inner sun-spread">
       <div class="chapter-text">
         <h2 id="blades-cycle-title" data-copy="cycleTitle">The light cycle</h2>
-        <p data-copy="cycleIntro">Thirty-one squares shift in brightness during a match. Light gains extra health when a duel begins on a bright square. Dark has the advantage on dark squares.</p>
-        <div class="chapter-choices phase-choices" role="group" data-label="phaseChoice" aria-label="Choose a phase">
-          <button type="button" data-phase="dawn" data-copy="dawn" aria-pressed="false">Dawn</button>
-          <button type="button" data-phase="day" data-copy="day" aria-pressed="false">Day</button>
-          <button type="button" data-phase="dusk" data-copy="dusk" aria-pressed="false">Dusk</button>
-          <button type="button" data-phase="night" data-copy="night" aria-pressed="true">Night</button>
+        <p data-copy="cycleIntro">After each full round, 31 squares change colour. Choose a phase from night (I) to day (VI) to compare the health bonuses on shifting squares.</p>
+<div class="phase-choices" role="group" data-label="phaseChoice" aria-label="Light phase on shifting squares">
+          <button type="button" data-phase="0" aria-label="Phase I · Night" aria-pressed="true">I</button>
+          <button type="button" data-phase="1" aria-label="Phase II" aria-pressed="false">II</button>
+          <button type="button" data-phase="2" aria-label="Phase III" aria-pressed="false">III</button>
+          <button type="button" data-phase="3" aria-label="Phase IV" aria-pressed="false">IV</button>
+          <button type="button" data-phase="4" aria-label="Phase V" aria-pressed="false">V</button>
+          <button type="button" data-phase="5" aria-label="Phase VI · Day" aria-pressed="false">VI</button>
         </div>
-        <p class="phase-readout" aria-live="polite">The shifting squares are at their darkest.</p>
+        <div class="phase-readout" id="cycle-status" aria-live="polite" aria-atomic="true">
+          <span class="phase-light">Light <b>+0 HP</b></span>
+          <span class="phase-dark">Dark <b>+7 HP</b></span>
+        </div>
+        <a class="guide-link" href="wiki.html#light/cycle">Light cycle rules <span aria-hidden="true">→</span></a>
       </div>
       <figure class="sun-diagram">
         <div class="sun-grid" role="img" aria-label="Both armies on the 9-by-9 board. Night. Five power points"><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="S" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="L" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="S" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="D" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square power-point" data-tone="S" aria-hidden="true" data-power=""></span><span class="sun-square" data-tone="S" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span><span class="sun-square" data-tone="D" aria-hidden="true"></span><span class="sun-square" data-tone="L" aria-hidden="true"></span></div>
@@ -168,20 +175,22 @@
     <div class="chapter-inner">
       <header class="chapter-heading">
         <h2 id="blades-trials-title" data-copy="trialsTitle">Trials</h2>
-        <p data-copy="trialsIntro">Three scenarios against the computer. Each opens with a set position and only a few moves to reach the objective.</p>
+        <p data-copy="trialsIntro">Four trials against the computer. Each starts with a different position, objective and move limit. Casting a spell also uses a move.</p>
       </header>
       <div class="trial-layout">
         <div class="trial-index" role="group" data-label="chooseTrial" aria-label="Choose a scenario">
   <button type="button" data-trial="return" aria-pressed="true" class="trial-choice">The Sorceress Returns</button>
   <button type="button" data-trial="gates" aria-pressed="false" class="trial-choice">Two Gates</button>
   <button type="button" data-trial="solstice" aria-pressed="false" class="trial-choice">Solstice</button>
+  <button type="button" data-trial="seal" aria-pressed="false" class="trial-choice">Duel’s Trace</button>
 </div>
         <figure class="trial-brief">
           <img class="trial-illustration" alt="" width="1000" height="500" loading="lazy" data-art="return" src="../assets/kronika/media/return.avif">
           <figcaption class="trial-orders" aria-live="polite" aria-atomic="true">
-            <p class="trial-location">Board objective · I5</p>
+            <p class="trial-location">Dark · 5 moves · I5</p>
             <h3 class="trial-name">The Sorceress Returns</h3>
-            <p class="trial-description">Get the wounded Sorceress to I5 within five moves. Dark can cast Heal once.</p>
+            <p class="trial-description">Guide the wounded Sorceress from B5 to I5 within five moves. She starts with 3 HP and can cast Heal once. If she falls, the trial ends.</p>
+            <a class="guide-link trial-link" href="wiki.html#trials/return">Starting position and rules <span aria-hidden="true">→</span></a>
           </figcaption>
         </figure>
       </div>
@@ -192,7 +201,7 @@
     <div class="download-wash" aria-hidden="true"></div>
     <div class="chapter-inner download-body">
       <h2 id="blades-download-title" data-copy="downloadTitle">Download the game</h2>
-      <p class="mode-line" data-copy="modes">Challenge the computer or play head-to-head with someone on the same PC.</p>
+      <p class="mode-line" data-copy="modes">Play against the computer, share a keyboard with a friend or meet online in a private room.</p>
       <a class="installer-link" data-installer="" href="https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.3/BladesBetweenTurns-Setup-Windows-x64.exe" id="windows-installer"><span data-copy="installer">Download the Windows installer</span><span aria-hidden="true">↓</span></a>
       <p class="build-line" data-copy="requirements">Windows 10 22H2 or Windows 11 (x64) · EXE · 960 MiB</p>
       <p class="build-line" data-copy="version">Version 0.1.0-preview.3 · 2.23 GiB installed</p>
@@ -201,6 +210,7 @@
   </section>
   </main><footer class="site-colophon">
     <a class="top-link" href="#blades-landing"><span data-copy="top">Back to top</span><span aria-hidden="true">↑</span></a>
+    <a href="wiki.html">Wiki</a>
     <a class="edition-link" href="index.html">Home <span aria-hidden="true">→</span></a><a class="language-control" lang="pl" aria-label="Polski" href="../twarza-w-twarz.html" hreflang="pl">Polski</a>
   </footer>
   <dialog class="still-dialog" data-label="fullCapture" aria-label="Enlarged game screenshot">
@@ -223,6 +233,6 @@
   </dialog>
 </div>
 </div>
-<script src="../assets/kronika/katalog.js"></script><script src="../assets/kronika/strona.js"></script>
+<script src="../assets/kronika/katalog.js?v=3"></script><script src="../assets/kronika/strona.js?v=4"></script>
 
 </body></html>

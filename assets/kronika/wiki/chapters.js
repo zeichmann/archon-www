@@ -49,8 +49,8 @@ function wikiChapters(t) {
     t("W grze solo korzystasz z klawiszy pierwszego gracza po obu stronach konfliktu. W grze lokalnej Światłość ma pierwszy zestaw, Ciemność drugi.",
       "In solo play use the first set of controls for either side. In local multiplayer Light uses the first set and Dark the second."));
   section("map", t("Menu i plansza", "Menu and board"),
-    t([["Czynność","Sterowanie"],["Pomiń wstęp","Kliknięcie, Spacja lub Esc"],["Wybierz stronę","Strzałki albo 1 (Światłość) i 2 (Ciemność), potem Enter"],["Figura i cel","Kliknięcie lub strzałki i Enter"],["Księga czarów","Kliknij ponownie maga lub wybierz Magia"],["Przybliż / oddal","Kółko myszy"],["Obróć w 3D","Przeciągnij lewym przyciskiem"],["Przesuń","W 3D przeciągnij prawym lub środkowym przyciskiem, w 2D przeciągnij planszę"],["Pokaż figurę / całą planszę","F / R"],["Pomiń najazd na arenę","Spacja"],["Menu lub pauza","Esc"],["Pełny ekran","F11"]],
-      [["Action","Input"],["Skip intro","Click, Space or Esc"],["Choose a side","Arrows or 1 (Light) and 2 (Dark), then Enter"],["Piece and target","Click or use arrows and Enter"],["Spellbook","Select your mage again or choose Magic"],["Zoom","Mouse wheel"],["Rotate in 3D","Drag with the left button"],["Pan","Right or middle drag in 3D, drag the board in 2D"],["Focus piece / entire board","F / R"],["Skip arena transition","Space"],["Menu or pause","Esc"],["Full screen","F11"]]));
+    t([["Czynność","Sterowanie"],["Pomiń wstęp","Kliknięcie, Spacja lub Esc"],["Wybierz stronę","Strzałki albo 1 (Światłość) i 2 (Ciemność), potem Enter"],["Figura i cel","Kliknięcie lub strzałki i Enter"],["Księga czarów","Kliknij ponownie maga lub wybierz Magia"],["Przybliż / oddal","Kółko myszy"],["Obróć w 3D","Przeciągnij lewym przyciskiem"],["Przesuń","W 3D przeciągnij prawym lub środkowym przyciskiem, w 2D przeciągnij planszę"],["Pokaż figurę / całą planszę","F / R"],["Pomiń zbliżenie przed walką","Spacja · [modes/appearance|wersja rozwojowa]"],["Menu lub pauza","Esc"],["Pełny ekran","F11"]],
+      [["Action","Input"],["Skip intro","Click, Space or Esc"],["Choose a side","Arrows or 1 (Light) and 2 (Dark), then Enter"],["Piece and target","Click or use arrows and Enter"],["Spellbook","Select your mage again or choose Magic"],["Zoom","Mouse wheel"],["Rotate in 3D","Drag with the left button"],["Pan","Right or middle drag in 3D, drag the board in 2D"],["Focus piece / entire board","F / R"],["Skip the camera close-up","Space · [modes/appearance|development build]"],["Menu or pause","Esc"],["Full screen","F11"]]));
   section("arena", t("Pojedynek", "Duel"),
     t([["Czynność","Gracz 1","Gracz 2"],["Ruch i kierunek ataku","W A S D","Strzałki"],["Atak","Spacja lub lewy przycisk myszy na arenie","Enter lub prawy Ctrl"]],
       [["Action","Player 1","Player 2"],["Move and aim","W A S D","Arrows"],["Attack","Space or left click in arena","Enter or right Ctrl"]]),
@@ -77,8 +77,8 @@ function wikiChapters(t) {
     t("Mag w zwykłym ruchu przemieszcza się do 3 pól, także na punkt mocy. Ten ruch nie zużywa [spells/teleport|czaru Teleportacja]. Zasięg lotu zależy od [characters|typu figury].",
       "A mage can move up to 3 squares as a normal move, even onto a power point. This leaves the [spells/teleport|Teleport spell] available. Flight range depends on [characters|piece type]."));
   section("points", t("Pięć punktów mocy", "Five power points"),
-    t("Kryształ jest srebrny na wolnym polu, złoty pod figurą Światłości i ametystowy pod figurą Ciemności. Liczy się bieżąca obsada. Kiedy zejdziesz z punktu, przestajesz go kontrolować.",
-      "Crystals are silver when vacant, gold under Light and amethyst under Dark. Occupation determines control. Leave the point and you lose it immediately."),
+    t("Kontrolujesz punkt, dopóki zajmuje go twoja figura. W [modes/appearance|wersji rozwojowej] kryształ jest srebrny na wolnym polu, złoty pod figurą Światłości i ametystowy pod figurą Ciemności.",
+      "Control lasts only while your piece occupies the point. In the [modes/appearance|development build], crystals are silver when vacant, gold under Light and amethyst under Dark."),
     t([["Pole","Kolor","Arena"],["A5","Jasne","Dziedziniec"],["I5","Ciemne","Dziedziniec"],["E1, E9","Zmienne","Dziedziniec"],["E5","Zmienne","Arkady"]],
       [["Square","Colour","Arena"],["A5","Light","Courtyard"],["I5","Dark","Courtyard"],["E1, E9","Shifting","Courtyard"],["E5","Shifting","Arcades"]]),
     t("Punkt zapewnia **1 PŻ po rundzie** i chroni przed bezpośrednimi czarami obu stron. Mag na punkcie nadal może czarować. Figurę na punkcie można zaatakować zwykłym ruchem. Mag chroniony przez punkt nie może użyć na sobie Uzdrowienia ani Teleportacji. Zajęcie wszystkich pięciu daje [victory|zwycięstwo].",
@@ -235,8 +235,8 @@ function wikiChapters(t) {
   section("local", t("Gra lokalna", "Local play"),
     t("Zagraj przeciw komputerowi, we dwoje na jednym urządzeniu albo uruchom pokaz dwóch armii AI. W lokalnym pojedynku dwóch graczy obie osoby korzystają jednocześnie z [controls|osobnych klawiszy].",
       "Play the computer, share one device with a friend or watch two AI armies. During local duels both players use [controls|separate keys] simultaneously."),
-    t("Przełączenie 2D i 3D zachowuje fazę, wybraną figurę i celowanie czarem. W ustawieniach planszy zmienisz też otoczenie i poziom oprawy. Ustawienia grafiki nie zmieniają reguł pojedynków.",
-      "Switching 2D and 3D preserves phase, selection and spell targeting. Board settings also change the environment and visual quality. Graphics settings leave duel rules intact."));
+    t("Przełączenie 2D i 3D zachowuje fazę, wybraną figurę i celowanie czarem. W wersji rozwojowej możesz też wybrać [modes/appearance|otoczenie i poziom oprawy].",
+      "Switching 2D and 3D preserves phase, selection and spell targeting. The development build also lets you select the [modes/appearance|board environment and detail level]."));
   section("computer", t("Poziomy komputera", "Computer difficulty"),
     t("Komputer porównuje dostępne ruchy i czary. Ocenia zdrowie na docelowym polu, wartość figur, zagrożenia i kontrolę punktów mocy. Na arenie obowiązują go te same przeszkody i czasy odnowienia co gracza.",
       "The computer compares legal moves and spells. It weighs health at the destination, piece value, threats and power point control. Arena obstacles and cooldowns apply to both players alike."),
@@ -252,6 +252,15 @@ function wikiChapters(t) {
       "Computer matches and local two-player games save completed turns. **Continue** shows round and side to move. Closing during combat returns to the last resolved turn. Trials, demos and online rooms use separate sessions."),
     t("Profil lokalny może zapisywać tylko jedno uruchomione okno. Jeśli kolejne działa bez zapisu, zamknij okno korzystające z profilu i uruchom grę ponownie.",
       "Only one running instance can save to the local profile. If another window opens without saving, close the instance holding the profile and restart the game."));
+  section("appearance", t("Oprawa planszy 2D i 3D", "2D and 3D board visuals"),
+    t("W menu **Ustawienia → Plansza** możesz podczas partii zmienić otoczenie i poziom oprawy. Wybór grafiki jest niezależny od zasad pojedynków. Możesz więc grać na zasadach klasycznych z legendarną oprawą.",
+      "Open **Settings → Board** during a match to change the environment and visual detail. These settings are independent of the duel rules. For instance, you can play Classic duels with Legendary visuals."),
+    t([["Poziom","Co widać na planszy"],["Klasyczny","Animacja wybranej figury."],["Epicki","Animacje armii, czarów i pór dnia oraz ślady po pojedynkach."],["Legendarny","Dodatkowe detale obrzeża planszy i rozbudowane zbliżenie kamery."]],
+      [["Detail level","Board effects"],["Classic","The selected piece animates."],["Epic","Armies, spells and changes of light animate. Duels leave marks on the board."],["Legendary","Extra detail around the board and a more elaborate camera approach."]]),
+    t("**Otoczenie** · Stół kartografa, Sala tronowa, Wieża czarodzieja, Świątynia zaćmienia, Niebiańska cytadela i Smocza forteca.",
+      "**Environments** · Cartographer’s Table, Throne Room, Wizard’s Tower, Eclipse Temple, Celestial Citadel and Dragon Fortress."),
+    t("Złote narożniki oznaczają cel ruchu, rubinowy znak zapowiada pojedynek, a łańcuch oznacza więźnia. Aby zobaczyć najazd kamery, wybierz oprawę epicką lub legendarną, włącz **Najazd kamery** oraz przejścia do areny w zakładce **Dźwięk**. Spacja pomija zbliżenie.",
+      "Gold corners mark a move destination, a ruby symbol signals a duel and a chain marks a prisoner. For a camera close-up, choose Epic or Legendary visuals, enable the camera approach and turn on arena transitions under **Sound**. Space skips the close-up."));
   section("versions", t("Preview 3 i wersja rozwojowa", "Preview 3 and development"),
     t("Podstawowe rozdziały opisują wydanie **0.1.0-preview.3**. Rozdziały oznaczone **Wersja rozwojowa** i dodatkowe umiejętności na kartach opisują późniejsze zmiany w grze. Wersja instalacyjna ze strony nie zawiera tych dodatków.",
       "Core chapters cover **0.1.0-preview.3**. Sections marked **Development** and the additional abilities on character pages cover later game changes. The installer on this site predates these additions."),

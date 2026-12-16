@@ -163,7 +163,33 @@ const bladesBetweenTurnsCatalogue = {
         "I9",
         12
       ]
-    ]
+    ],
+    "cycle": {
+      "roman": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "bonus": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "phaseColours": [
+        "#392d4f",
+        "#574568",
+        "#83738a",
+        "#a09090",
+        "#c7b292",
+        "#e4cca1"
+      ]
+    }
   },
   "units": [
     {
@@ -532,7 +558,7 @@ const bladesBetweenTurnsCatalogue = {
       "pl": {
         "name": "Zmiennokształtny",
         "tag": "Ciemność · Lot",
-        "text": "W pojedynku przejmuje broń i bazową wytrzymałość przeciwnika. Przeciw strzelcowi przygotuj się na wymianę z dystansu, przeciw szermierzowi na zwarcie. Po wygranej Zmiennokształtny odzyskuje pełne zdrowie.",
+        "text": "Na arenie kopiuje atak, tempo ruchu i bazowe PŻ rywala. Przeciw żywiołakowi zachowuje własną podstawę 10 PŻ. Po wygranej wraca na planszę z pełnym zdrowiem.",
         "alt": "Zmiennokształtny z lustrzaną twarzą pod kapturem",
         "lore": "Spod kaptura odpowiada spojrzenie gładkie jak wypolerowany metal. Zanim przeciwnik podniesie broń, może w tym lustrze zobaczyć własny gest. Dopiero na arenie okaże się, jak trudno walczy się z kimś, kto ma dokładnie ten sam oręż.",
         "weapon": "Lustrzany błysk"
@@ -540,7 +566,7 @@ const bladesBetweenTurnsCatalogue = {
       "en": {
         "name": "Shapeshifter",
         "tag": "Dark · Flying",
-        "text": "It copies an opponent’s weapon and base health. Expect a ranged exchange against a shooter and a close fight against a swordsman. A victorious Shapeshifter returns to full health.",
+        "text": "In the arena the Shapeshifter copies the opponent’s attack, speed and base HP. Against an elemental it keeps its own 10 base HP. A win restores full health on the board.",
         "alt": "A hooded Shapeshifter with a mirrored face",
         "lore": "Beneath the hood a face as smooth as polished metal returns your gaze. Before the other fighter raises a weapon, the gesture is already visible in that mirror. The arena reveals how awkward it is to face someone armed exactly as you are.",
         "weapon": "Mirror Flash"
@@ -647,12 +673,14 @@ const bladesBetweenTurnsCatalogue = {
       ],
       "pl": {
         "name": "Przesilenie",
-        "text": "Odbij E5 w trzech swoich ruchach i utrzymaj je przez cztery kolejne tury obu stron. Światłość może raz odwrócić czas."
+        "text": "Odbij E5 w ciągu trzech swoich ruchów. Potem utrzymaj je przez cztery kolejne tury obu stron łącznie. Masz jedno Odwrócenie czasu."
       },
       "en": {
         "name": "Solstice",
-        "text": "Retake E5 within three of your turns and hold it for the next four turns across both sides. Light can cast Reverse Time once."
-      }
+        "text": "Retake E5 within three of your moves. Then hold it for four more turns, counting both sides. You can cast Reverse Time once."
+      },
+      "side": "light",
+      "limit": 3
     },
     {
       "id": "gates",
@@ -662,12 +690,14 @@ const bladesBetweenTurnsCatalogue = {
       ],
       "pl": {
         "name": "Dwie bramy",
-        "text": "Zajmij jednocześnie E1 i E9 w sześciu ruchach Ciemności."
+        "text": "Zajmij jednocześnie E1 i E9. Masz sześć ruchów i żadnych czarów. Jeśli stracisz bramę, możesz ją odbić, dopóki masz ruchy."
       },
       "en": {
         "name": "Two Gates",
-        "text": "Occupy E1 and E9 at the same time within six Dark moves."
-      }
+        "text": "Hold E1 and E9 at the same time. You have six moves and no spells. You can retake a lost gate if you have moves left."
+      },
+      "side": "dark",
+      "limit": 6
     },
     {
       "id": "return",
@@ -676,12 +706,31 @@ const bladesBetweenTurnsCatalogue = {
       ],
       "pl": {
         "name": "Powrót czarodziejki",
-        "text": "Doprowadź ranną Czarodziejkę na I5 w pięciu ruchach. Ciemność może raz użyć Uzdrowienia."
+        "text": "Doprowadź ranną Czarodziejkę z B5 na I5 w pięciu ruchach. Zaczyna z 3 PŻ i może raz użyć Uzdrowienia. Jeśli zginie, próba się kończy."
       },
       "en": {
         "name": "The Sorceress Returns",
-        "text": "Get the wounded Sorceress to I5 within five moves. Dark can cast Heal once."
-      }
+        "text": "Guide the wounded Sorceress from B5 to I5 within five moves. She starts with 3 HP and can cast Heal once. If she falls, the trial ends."
+      },
+      "side": "dark",
+      "limit": 5
+    },
+    {
+      "id": "seal",
+      "target": [
+        "E5"
+      ],
+      "pl": {
+        "name": "Ślad pojedynku",
+        "text": "Zaatakuj Walkirią pole E5. Stań na pieczęci i utrzymaj ją samodzielnie przez sekundę. Masz dwie tury, by przeprowadzić Rycerza przez otwartą bramę."
+      },
+      "en": {
+        "name": "Duel’s Trace",
+        "text": "Attack E5 with the Valkyrie. Hold a seal uncontested for one second. The gate opens for two turns. Move a Knight through it before it closes."
+      },
+      "side": "light",
+      "limit": 4,
+      "art": "folio-valkyrie"
     }
   ],
   "exe": "https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.3/BladesBetweenTurns-Setup-Windows-x64.exe",
@@ -736,7 +785,7 @@ const bladesBetweenTurnsCatalogue = {
       "Over the Archer"
     ],
     "moveStart": [
-      "Na B1 stoi sojuszniczka. Walkiria może nad nią przelecieć i wylądować na D1.",
+      "Na B1 stoi Łuczniczka. Walkiria może nad nią przelecieć i wylądować na D1.",
       "An allied Archer stands on B1. The Valkyrie can fly over her and land on D1."
     ],
     "moveEnd": [
@@ -808,8 +857,8 @@ const bladesBetweenTurnsCatalogue = {
       "Board and arena"
     ],
     "galleryIntro": [
-      "Na planszy 9 × 9 dowodzisz osiemnastoma figurami. Zajmij wszystkie pięć punktów mocy albo pokonaj armię przeciwnika.",
-      "Command eighteen pieces on a 9-by-9 board. Hold all five power points or defeat the opposing army."
+      "Dowodzisz 18 figurami. Wejdź na pole wroga, by zmierzyć się z nim na arenie. Aby wygrać, zajmij pięć punktów mocy, pokonaj wrogą armię lub uwięź wszystkie pozostałe figury rywala.",
+      "Each army starts with 18 pieces. Move onto an enemy square to fight a real-time duel. Win by holding all five power points, defeating the opposing army or imprisoning all remaining enemies."
     ],
     "views": [
       "Kadry z gry",
@@ -848,8 +897,8 @@ const bladesBetweenTurnsCatalogue = {
       "The same turn seen from above. You can switch perspectives during a match."
     ],
     "arenaCaption": [
-      "Po ataku sam celujesz i unikasz pocisków. Zwycięzca pojedynku zajmuje sporne pole.",
-      "After an attack, you aim and dodge in real time. The winner takes the contested square."
+      "Na arenie sam sterujesz postacią. Po wygranej atakujący zajmuje pole, a obrońca utrzymuje pozycję.",
+      "Control your fighter in real time. A winning attacker takes the square. A winning defender holds it."
     ],
     "enlarge": [
       "Powiększ kadr",
@@ -868,44 +917,20 @@ const bladesBetweenTurnsCatalogue = {
       "The light cycle"
     ],
     "cycleIntro": [
-      "W trakcie partii 31 pól zmienia jasność. Na jasnym polu Światłość zaczyna pojedynek z premią do zdrowia. Na ciemnym przewagę zyskuje Ciemność.",
-      "Thirty-one squares shift in brightness during a match. Light gains extra health when a duel begins on a bright square. Dark has the advantage on dark squares."
+      "Po pełnej rundzie 31 pól zmienia kolor. Wybierz fazę od nocy (I) do dnia (VI) i porównaj premie do zdrowia na zmiennych polach.",
+      "After each full round, 31 squares change colour. Choose a phase from night (I) to day (VI) to compare the health bonuses on shifting squares."
     ],
     "phaseChoice": [
-      "Wybierz porę dnia",
-      "Choose a phase"
-    ],
-    "dawn": [
-      "Świt",
-      "Dawn"
+      "Faza światła na zmiennych polach",
+      "Light phase on shifting squares"
     ],
     "day": [
       "Dzień",
       "Day"
     ],
-    "dusk": [
-      "Zmierzch",
-      "Dusk"
-    ],
     "night": [
       "Noc",
       "Night"
-    ],
-    "dawnNote": [
-      "Zmienne pola zaczynają się rozjaśniać.",
-      "The shifting squares are growing brighter."
-    ],
-    "dayNote": [
-      "Zmienne pola osiągają najwyższą jasność.",
-      "The shifting squares are at their brightest."
-    ],
-    "duskNote": [
-      "Z każdą turą zmienne pola ciemnieją.",
-      "The shifting squares darken with each turn."
-    ],
-    "nightNote": [
-      "Zmienne pola osiągają najciemniejszy odcień.",
-      "The shifting squares are at their darkest."
     ],
     "powerPoints": [
       "Pięć punktów mocy",
@@ -916,8 +941,8 @@ const bladesBetweenTurnsCatalogue = {
       "Bestiary"
     ],
     "rosterIntro": [
-      "Obejrzyj figury obu królestw i poznaj cztery żywiołaki, które magowie mogą wezwać na jeden pojedynek.",
-      "See the pieces of both realms and meet the four elementals their spellcasters can summon for a single duel."
+      "Osiem postaci Światłości, osiem Ciemności i cztery żywiołaki. Zaklęcie maga przyzywa losowego żywiołaka na jeden pojedynek.",
+      "Eight Light fighters, eight Dark fighters and four elementals. A mage’s spell summons a random elemental for one duel."
     ],
     "previousUnit": [
       "Poprzednia postać",
@@ -940,8 +965,8 @@ const bladesBetweenTurnsCatalogue = {
       "Trials"
     ],
     "trialsIntro": [
-      "Trzy scenariusze przeciw komputerowi. Każdy zaczyna się od gotowej pozycji i daje tylko kilka ruchów na osiągnięcie celu.",
-      "Three scenarios against the computer. Each opens with a set position and only a few moves to reach the objective."
+      "Cztery scenariusze przeciw komputerowi. Każdy ma własny układ figur, cel i limit ruchów. Rzucenie czaru też kosztuje ruch.",
+      "Four trials against the computer. Each starts with a different position, objective and move limit. Casting a spell also uses a move."
     ],
     "chooseTrial": [
       "Wybierz scenariusz",
@@ -956,8 +981,8 @@ const bladesBetweenTurnsCatalogue = {
       "Download the game"
     ],
     "modes": [
-      "Zagraj przeciw komputerowi albo we dwoje przy jednym komputerze.",
-      "Challenge the computer or play head-to-head with someone on the same PC."
+      "Graj solo przeciw komputerowi albo we dwoje na jednej klawiaturze lub online.",
+      "Play against the computer, share a keyboard with a friend or meet online in a private room."
     ],
     "installer": [
       "Pobierz instalator Windows",
@@ -1064,12 +1089,12 @@ const bladesBetweenTurnsCatalogue = {
       "Enlarge artwork"
     ],
     "baseHealth": [
-      "Zdrowie bazowe",
-      "Base health"
+      "Bazowe PŻ",
+      "Base HP"
     ],
     "hitForce": [
-      "Siła ataku",
-      "Attack power"
+      "Obrażenia",
+      "Damage"
     ],
     "boardRange": [
       "Zasięg ruchu",
@@ -1093,7 +1118,23 @@ const bladesBetweenTurnsCatalogue = {
     ],
     "copied": [
       "Jak u rywala",
-      "Matches opponent"
+      "Copied"
+    ],
+    "phase": [
+      "Faza",
+      "Phase"
+    ],
+    "boardHealth": [
+      "PŻ na planszy",
+      "Board HP"
+    ],
+    "trialLimit": [
+      "ruchy",
+      "moves"
+    ],
+    "trialLong": [
+      "ruchów",
+      "moves"
     ]
   },
   "art": {

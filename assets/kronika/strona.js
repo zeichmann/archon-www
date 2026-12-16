@@ -4,7 +4,7 @@
   const assetBase = new URL(".", document.currentScript.src);
   const art = Object.fromEntries(Object.entries(book.art).map(([key, path]) => [key, new URL(path, assetBase).href]));
   const files = "ABCDEFGHI";
-  const phases = ["dawn", "day", "dusk", "night"];
+  const {roman, bonus, phaseColours} = book.layout.cycle;
   const scenes = ["board3d", "board2d", "arena"];
   const armies = ["light", "dark"];
   const groups = ["all", ...armies, "elemental"];
@@ -66,7 +66,7 @@
       const piece = marker(board, "unit");
       piece.style.setProperty("--file", files.indexOf(position[0]));
       piece.style.setProperty("--rank", Number(position[1]) - 1);
-      pose(piece, slot);
+      pose(piece, book.units[slot].plate);
       if (position === "A1" || position === "I1") {
         piece.classList.add("moving-unit");
         moving[position === "A1" ? "light" : "dark"] = piece;
@@ -268,7 +268,8 @@
       return;
     }
     const defaultScene = isAtlas ? "board3d" : "arena";
-    const defaultPhase = isAtlas ? "dawn" : "night";
+    const openingPhase = side => side === "light" ? 3 : 2;
+    const defaultPhase = isAtlas ? openingPhase(firstSide) : 0;
     const defaultTrial = isAtlas ? "solstice" : "return";
     const state = {
       lang,
@@ -289,6 +290,8 @@
     const collection = group => group === "all" ? book.units : book.units.filter(unit => unit.side === group);
     const unitButton = id => unitTabs.find(button => button.dataset.unit === id);
     const mover = isAtlas ? prepareArmy(page) : null;
+    const phaseButtons = all("button[data-phase]");
+    phaseButtons.forEach((button, i) => button.style.setProperty("--tone", phaseColours[i]));
     const showSlides = isAtlas ? prepareSlideshow(dialog, word) : null;
     if (isAtlas) {
       prepareHome(page);
@@ -347,11 +350,18 @@
     }
 
     function renderPhase() {
+      const light = bonus[state.phase];
+      const hp = lang === "pl" ? "PŻ" : "HP";
       sun.dataset.phase = state.phase;
-      showChoice(all("button[data-phase]"), "phase", state.phase);
-      find(".phase-readout").textContent = word(state.phase + "Note");
+      sun.style.setProperty("--shift", phaseColours[state.phase]);
+      showChoice(phaseButtons, "phase", String(state.phase));
+      const readout = find(".phase-readout");
+      readout.style.setProperty("--advantage", (light / 7 * 100) + "%");
+      find(".phase-light b").textContent = "+" + light + " " + hp;
+      find(".phase-dark b").textContent = "+" + (7 - light) + " " + hp;
       if (!isAtlas) {
-        find(".sun-grid").setAttribute("aria-label", word("boardLabel") + ". " + word(state.phase) + ". " + word("powerPoints"));
+        const label = word("phase") + " " + roman[state.phase];
+        find(".sun-grid").setAttribute("aria-label", word("boardLabel") + ". " + label + ". " + word("powerPoints"));
       }
     }
 
@@ -418,8 +428,11 @@
       find(".unit-weapon").textContent = details.weapon;
       find(".unit-copy").textContent = details.text;
       const copied = unit.id === "shapeshifter";
-      find(".fact-health").textContent = copied ? word("copied") : unit.health;
-      find(".fact-force").textContent = copied ? word("copied") : unit.force;
+      find('[data-copy="baseHealth"]').textContent = word(copied ? "boardHealth" : "baseHealth");
+      find(".fact-health").textContent = unit.health;
+      // Continuous area damage is six times the base attack force per second.
+      const area = unit.id === "phoenix" || unit.id === "banshee";
+      find(".fact-force").textContent = copied ? word("copied") : area ? unit.force * 6 + "/s" : unit.force;
       const summoned = unit.side === "elemental";
       find(".fact-travel-label").textContent = word(summoned ? "duration" : "boardRange");
       find(".fact-travel").textContent = summoned ? word("oneDuel") : unit.range + " " + word(unit.range === 5 ? "fiveSquares" : "squares");
@@ -452,8 +465,10 @@
     function renderTrial() {
       const trial = trials.get(state.trial);
       showChoice(all("[data-trial]"), "trial", trial.id);
-      imageFor(find(".trial-illustration"), trial.id);
-      find(".trial-location").textContent = word("objective") + " · " + trial.target.join(" / ");
+      imageFor(find(".trial-illustration"), trial.art || trial.id);
+      find(".trial-brief").dataset.scenario = trial.id;
+      find(".trial-location").textContent = [word(trial.side), trial.limit + " " + word(trial.limit < 5 ? "trialLimit" : "trialLong"), trial.target.join(" / ")].join(" · ");
+      find(".trial-link").hash = "trials/" + trial.id;
       find(".trial-name").textContent = trial[state.lang].name;
       find(".trial-description").textContent = trial[state.lang].text;
     }
@@ -495,9 +510,10 @@
       all(".language-control").forEach(link => { link.href = target.href; });
     }
 
-    function writeLocation() {
+    function writeLocation(fragment) {
       const url = new URL(location.href);
-      url.searchParams.set("side", state.side);
+      if (fragment) url.hash = "blades-" + fragment;
+      if (state.side !== defaultSide || url.searchParams.has("side")) url.searchParams.set("side", state.side);
       url.searchParams.delete("lang");
       try { history.replaceState(null, "", url); } catch { /* Embedded file viewers may restrict URL changes. */ }
       updateLanguageLinks();
@@ -511,6 +527,10 @@
       if (armies.includes(group) && state.side !== group) {
         state.side = group;
         state.moved = false;
+        if (isAtlas) {
+          state.phase = openingPhase(group);
+          renderPhase();
+        }
         renderHero();
         writeLocation();
       }
@@ -538,21 +558,25 @@
       if (!button) return;
       if (button.dataset.realm || button.dataset.pick || button.dataset.group) {
         selectCollection(button.dataset.realm || button.dataset.pick || button.dataset.group);
+        if (button.dataset.group) writeLocation("unit-" + state.unit);
       } else if (button.matches(".move-link")) {
         state.moved = !state.moved; renderHero();
       } else if (button.matches(".arena-link")) {
         state.arena = !state.arena; renderHero();
       } else if (button.dataset.scene) {
-        state.scene = button.dataset.scene; renderScene();
+        state.scene = button.dataset.scene;
+        renderScene();
       } else if (button.dataset.phase) {
-        state.phase = button.dataset.phase; renderPhase();
+        state.phase = Number(button.dataset.phase); renderPhase();
       } else if (button.dataset.unit) {
-        changeUnit(button.dataset.unit, true); return;
+        changeUnit(button.dataset.unit, true);
+        writeLocation("unit-" + state.unit);
       } else if (button.dataset.step) {
         const pool = collection(state.group);
         const index = pool.findIndex(unit => unit.id === state.unit);
         const next = (index + Number(button.dataset.step) + pool.length) % pool.length;
-        changeUnit(pool[next].id, Math.abs(next - index) === 1); return;
+        changeUnit(pool[next].id, Math.abs(next - index) === 1);
+        writeLocation("unit-" + state.unit);
       } else if (button.dataset.study) {
         state.study = button.dataset.study;
         renderStudy(byUnitId.get(state.unit));
@@ -561,7 +585,9 @@
       } else if (button.matches(".close-art")) {
         artDialog.close(); return;
       } else if (button.dataset.trial) {
-        state.trial = button.dataset.trial; renderTrial();
+        state.trial = button.dataset.trial;
+        renderTrial();
+        writeLocation("trial-" + state.trial);
       } else if (button.matches(".show-game")) {
         showSlides("board3d", true);
       } else if (button.matches(".enlarge-capture")) {
@@ -584,6 +610,7 @@
       if (next === undefined) return;
       event.preventDefault();
       changeUnit(tabs[next].dataset.unit, false);
+      writeLocation("unit-" + state.unit);
       tabs[next].focus({ preventScroll: true });
     });
     dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
@@ -607,7 +634,7 @@
       state.study = value.study === "study" ? "study" : "portrait";
       state.trial = trials.has(value.trial) ? value.trial : defaultTrial;
       state.scene = scenes.includes(value.scene) ? value.scene : defaultScene;
-      state.phase = phases.includes(value.phase) ? value.phase : defaultPhase;
+      state.phase = Number.isInteger(value.phase) && roman[value.phase] ? value.phase : defaultPhase;
     }
 
     function openLinkedEntry() {
