@@ -1,9 +1,12 @@
+/* Keep the full fonts available for extended text. The PL/EN faces below
+   take precedence for the site's alphabet and punctuation. */
 @font-face {
   font-family: Cinzel;
   src: url("../fonts/Cinzel-SemiBold.woff2") format("woff2"),
        url("../fonts/Cinzel-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-display: swap;
+  unicode-range: U+00C0-1FFF, U+2070-218F, U+2200-25BF, U+25CA-27FF, U+F800-FBFF;
 }
 @font-face {
   font-family: Crimson;
@@ -11,6 +14,7 @@
        url("../fonts/CrimsonPro-Regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
+  unicode-range: U+00C0-1FFF, U+2070-218F, U+2200-25BF, U+25CA-27FF, U+F800-FBFF;
 }
 @font-face {
   font-family: Barlow;
@@ -18,6 +22,35 @@
        url("../fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-display: swap;
+  unicode-range: U+00C0-1FFF, U+2070-218F, U+2200-25BF, U+25CA-27FF, U+F800-FBFF;
+}
+
+@font-face {
+  font-family: Cinzel;
+  src: url("../fonts/Cinzel-SemiBold-pl-en.woff2") format("woff2"),
+       url("../fonts/Cinzel-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00BF, U+00D3, U+00D7, U+00F3, U+00F7, U+0104-0107, U+0118-0119,
+    U+0141-0144, U+015A-015B, U+0179-017C, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Crimson;
+  src: url("../fonts/CrimsonPro-Regular-pl-en.woff2") format("woff2"),
+       url("../fonts/CrimsonPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00BF, U+00D3, U+00D7, U+00F3, U+00F7, U+0104-0107, U+0118-0119,
+    U+0141-0144, U+015A-015B, U+0179-017C, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("../fonts/BarlowSemiCondensed-SemiBold-pl-en.woff2") format("woff2"),
+       url("../fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00BF, U+00D3, U+00D7, U+00F3, U+00F7, U+0104-0107, U+0118-0119,
+    U+0141-0144, U+015A-015B, U+0179-017C, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 
 :root {
