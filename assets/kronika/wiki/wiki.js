@@ -422,18 +422,20 @@
   // Search chapter headings, body text and fighter skills without accents.
   const normalize = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replaceAll("ł","l").replace(/[^a-z0-9]+/g," ").trim();
   const index=[];
-  for (const a of articles) {
-    const item = (id,label,body) => index.push({a,id,label,name:normalize(label),body:normalize(body)});
-    item(a.id,a.title,[a.lead,a.unit && [a.unit.pl.name,a.unit.en.name,sides[a.unit.side],move(a.unit),a.unit.weapon,...a.unit.squares]].flat().join(" "));
-    for (const s of a.sections) {
-      const body=s.blocks.map(b=>{
-        if (!b.infusion) return b.facts || b;
-        const [normal,first,second]=skills[b.infusion].elements;
-        return [normal,heavyElement[normal],first,second].map(key=>elements[key]);
-      });
-      if (a.id==="health" && s.id==="formula") body.push(t("kalkulator zdrowia PŻ","HP health calculator"));
-      if (a.id==="board" && s.id==="map") body.push(t("mapa planszy pola legalne ruchy","board map tiles legal moves"));
-      item(a.id+"/"+s.id,s.title,[a.title,...body].flat(Infinity).join(" "));
+  function buildSearchIndex() {
+    for (const a of articles) {
+      const item = (id,label,body) => index.push({a,id,label,name:normalize(label),body:normalize(body)});
+      item(a.id,a.title,[a.lead,a.unit && [a.unit.pl.name,a.unit.en.name,sides[a.unit.side],move(a.unit),a.unit.weapon,...a.unit.squares]].flat().join(" "));
+      for (const s of a.sections) {
+        const body=s.blocks.map(b=>{
+          if (!b.infusion) return b.facts || b;
+          const [normal,first,second]=skills[b.infusion].elements;
+          return [normal,heavyElement[normal],first,second].map(key=>elements[key]);
+        });
+        if (a.id==="health" && s.id==="formula") body.push(t("kalkulator zdrowia PŻ","HP health calculator"));
+        if (a.id==="board" && s.id==="map") body.push(t("mapa planszy pola legalne ruchy","board map tiles legal moves"));
+        item(a.id+"/"+s.id,s.title,[a.title,...body].flat(Infinity).join(" "));
+      }
     }
   }
   let cursor=-1;
@@ -456,6 +458,7 @@
     const term=normalize(query.value);
     $("#search-status").textContent="";
     if (!term) return;
+    if (!index.length) buildSearchIndex();
     const words=term.split(" ");
     const score=r=>r.name===term?0:r.name.startsWith(term)?1:r.name.includes(term)?2:r.body.includes(term)?3:4;
     const seen=new Set();
@@ -542,6 +545,7 @@
   function navigate() {
     const [id,part,choice,rival,phase]=location.hash.slice(1).split("/");
     const a=byId.get(id) || chapters[0];
+    const landing=!active && !id && !part;
     hideSearch();
     siteNavigation.close();
     for (const control of document.querySelectorAll(".language-control")) control.hash=location.hash;
@@ -559,7 +563,7 @@
         else link.removeAttribute("aria-current");
       }
       const current=$(".nav-group [aria-current]",nav);
-      if (nav.clientHeight && (current.offsetTop<nav.scrollTop || current.offsetTop+current.offsetHeight>nav.scrollTop+nav.clientHeight)) {
+      if (!landing && nav.clientHeight && (current.offsetTop<nav.scrollTop || current.offsetTop+current.offsetHeight>nav.scrollTop+nav.clientHeight)) {
         nav.scrollTop=current.offsetTop-nav.clientHeight/2;
       }
     }
@@ -573,7 +577,8 @@
       if (roman.includes(phase)) $("#field").value=String(10+roman.indexOf(phase));
       $("#fighter").dispatchEvent(new Event("change",{bubbles:true}));
     }
-    show(part);
+    // Opening the index needs neither focus transfer nor a forced scroll.
+    if (!landing) show(part);
     watchArtwork(main);
     trackSection();
   }

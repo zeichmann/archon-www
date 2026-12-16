@@ -392,6 +392,23 @@ main:focus { outline: none; }
 .features a:hover { color: white; filter: brightness(1.2); }
 .features a:hover i { transform: translateY(-4px); }
 
+/* Let the browser skip layout and painting for distant chapters. The
+   first estimate is replaced by the measured height after the first visit. */
+@media screen {
+  .bbt-page:not(.linked-view, :has(:target)) main > :where(.chapter, .sun-chapter, .next-edition, .download-chapter) {
+    content-visibility: auto;
+  }
+  .chapter, .sun-chapter, .next-edition, .download-chapter {
+    contain-intrinsic-block-size: auto 600px;
+  }
+  .bestiary-chapter { contain-intrinsic-block-size: auto 900px; }
+}
+@media screen and (max-width: 840px) {
+  .sun-chapter { contain-intrinsic-block-size: auto 1050px; }
+  .bestiary-chapter { contain-intrinsic-block-size: auto 1300px; }
+  .next-edition { contain-intrinsic-block-size: auto 800px; }
+}
+
 /* Alternating spreads */
 .chapter-inner, .hall-heading, .site-colophon {
   width: min(var(--measure), 100% - var(--gutter) * 2);
@@ -772,7 +789,16 @@ h2 + p, h3 + p { color: var(--muted); margin-top: 1em; text-wrap: pretty; }
 @media (scripting: enabled) {
   [data-defer-art], [data-defer-art] :is(.unit, .sculpture, .crest, .tile i) { background-image: none; }
   /* These frames keep their dimensions even before the image is requested. */
-  [data-defer-art] > img[loading="lazy"] { display: none; }
+  [data-defer-art] > img[loading="lazy"],
+  .bestiary-chapter[data-defer-art] .portrait-tab img { display: none; }
+  /* Native lazy loading may reach the roster even on a slow first visit.
+     Keep the tab strip at its final height until the chapter comes into view. */
+  .bestiary-chapter[data-defer-art] .portrait-tab::before {
+    content: "";
+    display: block;
+    margin-bottom: 6px;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 /* Gallery and portrait viewers */
@@ -1197,6 +1223,7 @@ dialog::backdrop { background: #05060bec; }
   .folio-controls button:last-child { right: 0; }
   .portrait-track { gap: 10px; }
   .portrait-tab { flex-basis: calc((100% - 70px) / 8); min-width: 111px; }
+  .bestiary-chapter[data-defer-art] .portrait-tab::before { aspect-ratio: 1.65; }
   .portrait-tab img { aspect-ratio: 1.65; object-fit: cover; object-position: center 26%; }
   .folio-layout { gap: 26px; }
   .unit-profile { align-items: start; gap: 5%; }

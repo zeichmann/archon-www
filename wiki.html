@@ -20,18 +20,21 @@
   <link rel="canonical" href="https://zeichmann.github.io/archon-www/wiki.html">
   <script>
     if (!location.hash || location.hash === "#wiki") {
-      const cover = new Image();
+      const cover = document.createElement("link");
+      cover.rel = "preload";
+      cover.as = "image";
       cover.fetchPriority = "high";
-      cover.src = "assets/kronika/media/sala-bestiariusza.avif";
+      cover.href = "assets/kronika/media/sala-bestiariusza.avif";
+      document.head.append(cover);
     }
   </script>
-  <link rel="stylesheet" href="assets/kronika/home.css?v=6">
+  <link rel="stylesheet" href="assets/kronika/home.css?v=7">
   <link rel="stylesheet" href="assets/kronika/wiki/wiki.css?v=4">
   <script defer src="assets/kronika/katalog.js?v=4"></script>
   <script defer src="assets/kronika/wiki/chapters.js?v=3"></script>
   <script defer src="assets/kronika/wiki/fighters.js?v=2"></script>
   <script defer src="assets/kronika/nawigacja.js?v=2"></script>
-  <script defer src="assets/kronika/wiki/wiki.js?v=5"></script>
+  <script defer src="assets/kronika/wiki/wiki.js?v=6"></script>
   <link rel="preload" href="assets/fonts/BarlowSemiCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Cinzel-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/CrimsonPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,7 +61,7 @@
         <a class="back-home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Strona gry</a>
         <a class="nav-cross" href="twarza-w-twarz.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Twarzą w twarz</a>
         <details class="locale">
-          <summary aria-label="Zmień język">
+          <summary aria-label="PL · Zmień język">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
             </svg>

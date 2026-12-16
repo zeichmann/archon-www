@@ -82,7 +82,7 @@
     })).reverse();
     const mastDownload = page.querySelector(".mast-download");
 
-    let active;
+    let active = sections.find(item => item.link.hasAttribute("aria-current"));
     function highlightSection() {
       const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       const current = bottom ? sections[0] : sections.find(item =>
@@ -99,7 +99,8 @@
     }
     window.addEventListener("scroll", highlightSection, { passive: true });
     window.addEventListener("resize", highlightSection);
-    highlightSection();
+    // The top link is selected in HTML. Scroll and resize keep it in sync.
+    if (location.hash) requestAnimationFrame(highlightSection);
 
     const embers = page.querySelector(".embers");
     if (embers && !reducedMotion.matches) {
@@ -255,7 +256,31 @@
     const artDialog = find(".art-dialog");
     const collection = group => group === "all" ? book.units : book.units.filter(unit => unit.side === group);
     const unitButton = id => unitTabs.find(button => button.dataset.unit === id);
-    const mover = prepareBoard(page, isAtlas);
+    // The square board already has an aspect ratio. Build its cells and pieces
+    // near the viewport, with the current move even after a language switch.
+    let mover;
+    function positionPieces() {
+      if (!mover) return;
+      mover.light.style.setProperty("--file", state.side === "light" && state.moved ? 3 : 0);
+      mover.dark.style.setProperty("--file", state.side === "dark" && state.moved ? 5 : 8);
+    }
+
+    function buildBoard() {
+      mover = prepareBoard(page, isAtlas);
+      positionPieces();
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        buildBoard();
+      }, { rootMargin: "600px 0px" });
+      observer.observe(sun);
+    } else {
+      buildBoard();
+    }
+
     const phaseButtons = all("button[data-phase]");
     phaseButtons.forEach((button, i) => button.style.setProperty("--tone", phaseColours[i]));
     const showSlides = prepareSlideshow(dialog, word);
@@ -275,8 +300,7 @@
         const note = word(dark ? (state.moved ? "nightEnd" : "nightStart") : (state.moved ? "moveEnd" : "moveStart"));
         const start = dark ? "I1" : "A1", end = dark ? "F1" : "D1";
         find(".lesson-copy h2").textContent = word(dark ? "nightFlight" : "flight");
-        mover.light.style.setProperty("--file", !dark && state.moved ? 3 : 0);
-        mover.dark.style.setProperty("--file", dark && state.moved ? 5 : 8);
+        positionPieces();
         find(".move-link").setAttribute("aria-pressed", String(state.moved));
         find(".move-label").textContent = word(state.moved ? "undo" : dark ? "nightMove" : "move");
         find(".move-coords").textContent = state.moved ? end + " → " + start : start + " → " + end;
@@ -401,7 +425,7 @@
       find(".art-enlarge").setAttribute("aria-label", word("expandArt") + " · " + name + " · " + (study ? view : word("painting")));
     }
 
-    function renderUnit(smooth = false) {
+    function renderUnit(smooth = false, reveal = true) {
       const unit = byUnitId.get(state.unit);
       const pool = collection(state.group);
       const index = pool.indexOf(unit);
@@ -437,7 +461,7 @@
       find(".fact-travel").textContent = summoned ? word("oneDuel") : unit.range + " " + word(unit.range === 5 ? "fiveSquares" : "squares");
       find(".unit-count").textContent = details.name + " · " + (index + 1) + " / " + pool.length;
       renderStudy(unit);
-      revealUnit(smooth);
+      if (reveal) revealUnit(smooth);
       if (!isAtlas && armies.includes(unit.side) && (unit.side !== state.side || pair[unit.side] !== unit.id)) {
         state.side = unit.side;
         pair[unit.side] = unit.id;
@@ -480,7 +504,10 @@
     function renderLanguage() {
       page.lang = state.lang;
       if (page.dataset.label) page.setAttribute("aria-label", word(page.dataset.label));
-      all("[data-copy]").forEach(el => { el.textContent = word(el.dataset.copy); });
+      all("[data-copy]").forEach(el => {
+        const copy = word(el.dataset.copy);
+        if (el.textContent !== copy) el.textContent = copy;
+      });
       all("[data-label]").forEach(el => el.setAttribute("aria-label", word(el.dataset.label)));
       all("[data-alt]").forEach(el => { el.alt = word(el.dataset.alt); });
       all(".language-control").forEach(el => {
@@ -495,7 +522,8 @@
       renderHero();
       renderScene();
       renderPhase();
-      renderUnit();
+      // ResizeObserver positions the selected tab after the first layout.
+      renderUnit(false, !window.ResizeObserver);
       renderTrial();
     }
 
@@ -693,6 +721,8 @@
       sessionStorage.removeItem(languageVisit);
     } catch { /* An explicit locale and faction are also available from the URL. */ }
     const switchedLanguage = visit?.destination === location.href;
+    // Position deep links and restored language visits using real chapter heights.
+    if (location.hash || switchedLanguage) page.classList.add("linked-view");
     if (switchedLanguage) restoreLanguageVisit(visit.state);
     renderLanguage();
     updateLanguageLinks();
@@ -709,7 +739,11 @@
     }
     prepareHome(page);
     watchArtwork(page);
-    window.addEventListener("hashchange", () => { openLinkedEntry(); updateLanguageLinks(); });
+    window.addEventListener("hashchange", () => {
+      if (location.hash && !document.getElementById(location.hash.slice(1))) page.classList.add("linked-view");
+      openLinkedEntry();
+      updateLanguageLinks();
+    });
   }
   createPage(root.querySelector(".bbt-page"));
 })();
