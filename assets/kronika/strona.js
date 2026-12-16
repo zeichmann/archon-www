@@ -79,7 +79,7 @@
     const menu = page.querySelector(".menu-toggle");
     const nav = page.querySelector(".edition-nav");
     const locale = page.querySelector(".locale");
-    const sections = [...nav.children].map(link => ({
+    const sections = [...nav.children].filter(link => link.getAttribute("href").startsWith("#")).map(link => ({
       link, target: document.querySelector(link.hash)
     })).reverse();
 
@@ -413,6 +413,7 @@
       profile.setAttribute("aria-labelledby", unitButton(unit.id).id);
       find(".unit-origin").textContent = details.tag;
       find(".unit-name").textContent = details.name;
+      find(".wiki-profile").hash = unit.id;
       find(".unit-lore").textContent = details.lore;
       find(".unit-weapon").textContent = details.weapon;
       find(".unit-copy").textContent = details.text;

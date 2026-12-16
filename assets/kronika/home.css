@@ -973,3 +973,20 @@ dialog::backdrop { background: #05060bec; }
   .action:focus-visible { outline: 2px solid Highlight; }
   .square[data-tone="D"] { background: CanvasText; forced-color-adjust: none; }
 }
+
+.wiki-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-top: 20px;
+  color: var(--gold);
+  font: 600 15px/1.35 var(--ui);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  border-bottom: 1px solid var(--line);
+  padding-block: 4px;
+}
+.wiki-profile:hover { color: var(--ivory); border-color: var(--gold); }
+@media (min-width: 981px) and (max-width: 1210px) {
+  .edition-nav { gap: clamp(16px, 2vw, 24px); }
+}

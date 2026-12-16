@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki gry · Blades Between Turns</title>
+  <meta name="description" content="Wiki Blades Between Turns. Poznaj 20 postaci, siedem czarów, planszę, próby i szczegółowe zasady pojedynków.">
+  <meta name="theme-color" content="#090b13">
+  <meta property="og:title" content="Wiki gry · Blades Between Turns">
+  <meta property="og:image" content="https://zeichmann.github.io/archon-www/assets/hero-walkiria-smok.jpg">
+  <link rel="icon" href="assets/kronika/insignia.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="pl" href="https://zeichmann.github.io/archon-www/wiki.html">
+  <link rel="alternate" hreflang="en" href="https://zeichmann.github.io/archon-www/en/wiki.html">
+  <link rel="canonical" href="https://zeichmann.github.io/archon-www/wiki.html">
+  <link rel="stylesheet" href="assets/kronika/home.css?v=3">
+  <link rel="stylesheet" href="assets/kronika/wiki/wiki.css">
+  <script defer src="assets/kronika/katalog.js"></script>
+  <script defer src="assets/kronika/wiki/chapters.js"></script>
+  <script defer src="assets/kronika/wiki/fighters.js"></script>
+  <script defer src="assets/kronika/wiki/wiki.js"></script>
+</head>
+<body class="wiki">
+  <a class="skip-story" href="#content">Przejdź do treści</a>
+  <header class="library-bar">
+    <div class="library-inner">
+      <div class="identity">
+        <button id="contents-toggle" type="button" aria-controls="contents" aria-expanded="false" aria-label="Spis treści">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+        </button>
+        <a class="brand" href="index.html">
+          <img width="58" height="55" src="assets/kronika/insignia.svg" alt="">
+          <span lang="en">Blades <small>Between Turns</small></span>
+        </a>
+        <a class="wiki-mark" href="#wiki">Wiki</a>
+      </div>
+      <div class="lookup" role="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+        <input id="query" type="search" role="combobox" aria-controls="results" aria-expanded="false" aria-autocomplete="list" aria-label="Szukaj w wiki" placeholder="Szukaj postaci, czarów i zasad…" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+        <div id="results" role="listbox" aria-label="Wyniki wyszukiwania" hidden></div>
+        <span class="read-out" id="search-status" role="status"></span>
+      </div>
+      <div class="library-links">
+        <a class="back-home" href="index.html"><span aria-hidden="true">←</span> Strona gry</a>
+        <a id="language" lang="en" hreflang="en" aria-label="English" href="en/wiki.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>EN
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="library">
+    <div class="veil" hidden></div>
+    <nav id="contents" aria-label="Spis treści"></nav>
+    <main id="content" tabindex="-1">
+      <noscript><h1>Wiki gry · Blades Between Turns</h1><p>Włącz JavaScript, aby czytać artykuły i przeszukiwać wiki.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
