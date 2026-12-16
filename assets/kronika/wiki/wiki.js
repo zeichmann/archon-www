@@ -19,6 +19,7 @@
   const unitAt = new Map(book.layout.pieces.map(([field, i]) => [field, units[i]]));
   const roman = ["I","II","III","IV","V","VI"];
   const bonus = [0,1,3,4,6,7];
+  const phaseColours = ["#392d4f","#574568","#83738a","#a09090","#c7b292","#e4cca1"];
   const hp = t("PŻ","HP");
   const number = n => n.toLocaleString(lang, {maximumFractionDigits:2});
   const time = s => number(s) + " s";
@@ -42,6 +43,9 @@
     swords:"M4 20 18 6M6 4l14 16M2 2l5 1-4 4zM22 2l-5 1 4 4zM3 13l8 8m2 0 8-8",
     seal:"M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M7 14 4 22l6-3 2-3 2 3 6 3-3-8M12 6l2 3-2 3-2-3z",
     spark:"m12 1 3 8 7 3-7 3-3 8-3-8-7-3 7-3z",
+    bolt:"M14 2 4 14h7l-1 8 10-13h-7z",
+    earth:"M2 20 9 5l4 8 3-5 6 12zM6 12l3 2 3-2m1 1 1.5 3",
+    ice:"M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3.6-1.5L7 6M20 13l-3.6 1.5L17 18M4 13l3.6 1.5L7 18M20 11l-3.6-1.5L17 6",
     flame:"M12 2c1 6-6 7-4 11l-4-3c-3 9 4 12 8 12s11-4 8-13l-2 3c0-6-4-8-6-10Z",
     columns:"M2 8l10-6 10 6H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20",
     play:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 8l6 4-6 4z",
@@ -66,6 +70,55 @@
     if (transform) return t("Wygraj po przemianie w trybie legendarnym.", "Win after transforming in Legendary mode.");
     return t("Pokonaj rywala z większą początkową pulą życia.", "Defeat a foe with more starting HP.");
   }
+  function matchupTable(u) {
+    const labels=t(["Wygrane","Remisy","Porażki"],["Wins","Draws","Losses"]);
+    return `<div class="table-wrap">
+      <table class="matchup">
+        <caption>${t("Bilans postaci","Record for")} · ${u.name}</caption>
+        <thead><tr><th scope="col">${t("Rywal","Opponent")}</th>
+          ${labels.map((label,i)=>`<th scope="col" class="result-${i}">${label}</th>`).join("")}
+        </tr></thead>
+        <tbody>${u.results.map(([id,...scores])=>`<tr>
+          <th scope="row">${nameLink(unitById.get(id))}</th>
+          ${scores.map((score,i)=>`<td class="result-${i}">${score}</td>`).join("")}
+        </tr><tr class="meter" aria-hidden="true"><td colspan="4">
+          <div>${scores.map((score,i)=>`<span class="result-${i}" style="flex:${score}"></span>`).join("")}</div>
+        </td></tr>`).join("")}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function phaseTable() {
+    return `<div class="table-wrap">
+      <table class="phases-chart">
+        <thead><tr><th scope="col">${t("Faza","Phase")}</th>
+        <th scope="col">${sides.light}</th><th scope="col">${sides.dark}</th></tr></thead>
+        <tbody>${bonus.map((n,i)=>`<tr>
+          <th scope="row"><i style="background:${phaseColours[i]}"></i>${roman[i]}${i===0?t(" · noc"," · night"):i===5?t(" · dzień"," · day"):""}</th>
+          ${[n,7-n].map(points=>`<td><span>+${points} ${hp}</span><b style="--level:${points/7*100}%" aria-hidden="true"></b></td>`).join("")}
+        </tr>`).join("")}</tbody>
+      </table>
+    </div>`;
+  }
+
+  const heavyElement={bolt:"fire",fire:"bolt",ice:"earth",earth:"ice",copy:"copy"};
+  function infusion(u) {
+    const [normal,first,second]=skills[u.id].elements;
+    const labels=t(["Atak","Ciężki atak","Po mocy I","Po mocy II"],["Attack","Heavy attack","After power I","After power II"]);
+    if (normal==="copy") return `<p>${t("Zwykły i ciężki atak mają żywioły rywala. Po każdej z dwóch mocy obowiązuje żywioł z kolumny „Po mocy I” skopiowanej postaci. W starciu dwóch Zmiennokształtnych sprawdź kartę","Normal and heavy attacks use the opponent’s elements. Both powers use the copied fighter’s “After power I” element. For two Shapeshifters, see the profile of the")} ${link("archer/skills",t("Łuczniczki","Archer"))}.</p>`;
+    return `<dl class="element-strip">${[normal,heavyElement[normal],first,second].map((e,i)=>
+      `<div class="sign-${e}"><dt>${labels[i]}</dt><dd>${icon(e==="fire" ? "flame" : e)}${elements[e]}</dd></div>`).join("")}</dl>`;
+  }
+
+  function renderShortcuts(u) {
+    const place=u.squares.length
+      ? `<a href="#board/map/${u.squares[0]}">${icon("board")}${t("Pokaż na planszy","Show on board")}</a>`
+      : `<a href="#spells/summon">${icon("magic")}${t("Przyzwanie","Summon")}</a>`;
+    return `<div class="profile-actions">${place}
+      <a href="#health/formula/${u.id}">${icon("heart")}${t("Oblicz PŻ","Calculate HP")}</a>
+    </div>`;
+  }
+
   function profile(u) {
     const s = skills[u.id], mage = u.movement === "teleport", summoned = u.side === "elemental";
     const attackName = u.attack === "copy" ? t("Broń rywala", "Opponent’s weapon") : u.weapon;
@@ -80,8 +133,8 @@
     const sections = [];
     const section = (id,title,...blocks) => sections.push({id,title,blocks});
     const boardText = summoned ?
-      t("Pojawia się losowo po użyciu czaru [spells/summon|Przyzwanie żywiołaka]. Pomija premię koloru i znika po walce. W [pantheon|Panteonie] możesz wybrać go bezpośrednio.",
-        "Appears at random through [spells/summon|Summon Elemental]. Ignores colour bonuses and vanishes after combat. You can pick it directly in [pantheon|the Pantheon].") :
+      t("Pojawia się losowo po użyciu czaru [spells/summon|Przyzwanie żywiołaka]. Pomija premię koloru i znika po walce. W wersji rozwojowej możesz wybrać go bezpośrednio w [pantheon|Panteonie].",
+        "Appears at random through [spells/summon|Summon Elemental]. Ignores colour bonuses and vanishes after combat. In the development build you can pick it directly in [pantheon|the Pantheon].") :
       t(`${u.squares.length===1?"Pole startowe":"Pola startowe"} w pełnej partii — **${u.squares.join(", ")}**. `,`${u.squares.length===1?"Starting square":"Starting squares"} in a full match — **${u.squares.join(", ")}**. `) +
       (mage ? t("Zwykły ruch omija figury i nie zużywa magii. [spells|Siedem czarów] jest dostępnych także z punktu mocy. Każdy wykorzystany czar zmniejsza pulę życia w walce o 1.",
                 "Normal movement skips blockers without using magic. [spells|Seven spells] remain available on a power point. Each spent spell reduces duel health by 1.") :
@@ -89,21 +142,22 @@
           t("[board/ground|Marsz] pozwala skręcać, ale drogę blokują inne figury.", "[board/ground|Ground movement] allows turns, but other pieces block the route."));
     section("battle",t("Na planszy i na arenie","Board and arena"),boardText,{facts:combat},u.text,
       u.attack === "copy" ? t("Do walki bierze bazowe maksimum życia rywala lub 10 PŻ przeciw żywiołakowi. Po zwycięstwie wraca z 10 PŻ. [health/exceptions|Zobacz wyjątki].","Use the opponent’s base maximum health or 10 HP against an Elemental. Return with 10 HP after victory. [health/exceptions|See exceptions].") :
-      t("Sprawdź [duel/attacks|zasady ataku] i [health/formula|oblicz zdrowie na arenie].", "See [duel/attacks|attack rules] and [health/formula|calculate arena health]."));
+      t("Zobacz [duel/attacks|zasady ataku] i [health/formula|sposób obliczania zdrowia na arenie].", "See [duel/attacks|attack rules] and the [health/formula|arena health formula]."));
     if (u.results) section("matchups",t("Starcia z rywalami","Matchups"),
-      t("Każda para rozegrała 12 symulacji AI na trzech arenach, z pełnym zdrowiem na starcie. Po 60 s bez zwycięzcy zapisywano remis. Kolejność uwzględnia wygrane, remisy i bilans zdrowia. Wynik gracza zależy też od pola, ran i taktyki.",
-        "Each pairing played 12 AI simulations across three arenas, starting at full health. Unresolved fights after 60 s counted as draws. Order reflects wins, draws and health balance. Your field, wounds and tactics can change the outcome."),
-      {matchups:u.results});
+      t("Każda para rozegrała 12 symulacji AI na trzech arenach, z pełnym zdrowiem na starcie. Po 60 s bez zwycięzcy zapisywano remis. Wygrana daje 2 punkty, remis 1. Przy równej sumie o kolejności decyduje bilans zdrowia. To wyniki symulacji, a pole, rany i taktyka zmieniają przebieg partii.",
+        "Each pairing played 12 AI simulations across three arenas, starting at full health. Unresolved fights after 60 s counted as draws. Each win scores 2 and a draw scores 1. Health balance breaks ties. Field colour, wounds and tactics can change your results."),
+      {matchups:u.id});
     section("skills",t("Moce i styl","Powers and style"),
-      t("Działa w [epic|trybie epickim] i [legendary|legendarnym]. Wybierz jedną z dwóch mocy przed rozpoczęciem walki.",
+      t("Umiejętności działają w [epic|trybie epickim] i [legendary|legendarnym]. Wybierz jedną z dwóch mocy przed rozpoczęciem walki.",
         "Available under [epic|Epic] and [legendary|Legendary] rules. Choose one power before the fight."),
       {facts:[[t("Moc I","Power I"),s.first],[t("Moc II","Power II"),s.second],[t("Styl","Style"),s.style],
         [t("Kombinacja","Combo"),openers[s.opener]+t(" → trafienie w ciągu 3 s. "," → hit within 3 s. ")+s.combo],
         [t("Wsparcie","Support"),s.support]]},
-      t("Żywioły w kolejności **atak · moc I · moc II**","Elements in order of **attack · power I · power II**")+` — ${s.elements.map(e=>elements[e]).join(" · ")}. `+t("[elements|Reakcje] · [epic/support|Duety] · [controls/extra|Klawisze]","[elements|Reactions] · [epic/support|Duets] · [controls/extra|Controls]"));
+      {infusion:u.id},
+      t("[elements|Reakcje] · [elements/heavy|Ciężki atak] · [epic/support|Duety] · [controls/extra|Sterowanie]","[elements|Reactions] · [elements/heavy|Heavy attack] · [epic/support|Duets] · [controls/extra|Controls]"));
     section("legend",t("Talent i przemiana","Talent and transformation"),
       {facts:[[t("Talent","Talent"),s.talent],[t("Przemiana","Form"),`**${s.form}**`],[t("Efekt mocy","Power bonus"),s.support]]},
-      t("W [legendary/form|trybie legendarnym] przemiana po trzech punktach przywraca pełną moc. Przez 5 s jej użycie daje powyższy dodatkowy efekt.", "In [legendary/form|Legendary mode], transforming at three points refills power. Casting during the next 5 s triggers the listed bonus."));
+      t("W [legendary/form|trybie legendarnym] przemiana po trzech punktach przywraca pełną moc. Użyj jej w ciągu 5 s, aby uzyskać dodatkowy efekt. Dar [pantheon/road|Wielkość] zmienia te wartości na 2 punkty i 8 s.", "In [legendary/form|Legendary mode], transforming at three points refills power. Cast within 5 s for the extra effect. The [pantheon/road|Ascension gift] changes these values to 2 points and 8 s."));
     section("mastery",t("Próba mistrzowska","Mastery trial"),mastery(u),t("[replays/mastery|Wszystkie cele mistrzowskie] · [replays/awards|Nagrody w Kronice]","[replays/mastery|All mastery goals] · [replays/awards|Chronicle rewards]"));
     return {id:u.id, title:u.name, lead:u.lore, art:u.id, unit:u, sections};
   }
@@ -134,11 +188,18 @@
         <img class="painting" src="${art(book.art["folio-"+u.id] ? "folio-"+u.id : u.id)}" alt="${u.alt}">
         <div><div class="eyebrow">${sides[u.side]}</div><h1>${u.name}</h1>
           <p>${u.lore}</p><dl class="principal">${[[u.attack==="copy" ? t("PŻ na planszy","Board HP") : t("Bazowe PŻ","Base HP"),u.health],[t("Ruch","Move"), move(u)],[t("Obrażenia","Damage"),damage(u)]].map(([label,v])=>`<div><dt>${label}</dt><dd>${v}</dd></div>`).join("")}</dl>
+          ${renderShortcuts(u)}
         </div></div>`;
     }
     const landing = a.id==="wiki";
-    return `<div class="banner ${landing ? "front" : ""}">
-      <img alt="" fetchpriority="high" src="${art(a.art)}">
+    const duelArt = new URL("../hero-walkiria-smok.jpg",assetBase).href;
+    const artwork = {
+      characters:"folio-valkyrie", health:"phoenix", spells:"wizard", victory:"knight",
+      epic:"dragon", elements:"elemental-fire", legendary:"sorceress", pantheon:"golem", replays:"shapeshifter"
+    };
+    const source = a.id==="duel" ? duelArt : art(artwork[a.id] || a.art);
+    return `<div class="banner ${landing ? "front" : artwork[a.id] ? "illustrated" : ""}">
+      <img alt="" fetchpriority="high" src="${source}">
       <div class="banner-text"><div class="eyebrow">${landing ? "Blades Between Turns" : a.group===3 ? edition(a) : groups[a.group]}</div>
       <h1>${a.title}</h1><p>${a.lead}</p>
       ${landing ? `<div class="quick"><a href="#start">${t("Pierwsze kroki","Getting started")} <span aria-hidden="true">→</span></a><a href="#controls">${icon("keys")}${t("Sterowanie","Controls")}</a></div>`:""}</div></div>`;
@@ -146,11 +207,11 @@
   function block(b) {
     if (Array.isArray(b)) return table(b);
     if (b.facts) return lines(b.facts);
-    if (b.matchups) return table([t(["Rywal","Wygrane","Remisy","Porażki"],["Opponent","Wins","Draws","Losses"]),
-      ...b.matchups.map(([id,...r])=>[`[${id}|${unitById.get(id).name}]`, ...r])]);
+    if (b.matchups) return matchupTable(unitById.get(b.matchups));
+    if (b.infusion) return infusion(unitById.get(b.infusion));
     if (b==="@mastery") return table([[t("Postać","Character"),t("Warunek","Requirement")],
       ...units.map(u=>[`[${u.id}|${u.name}]`,mastery(u)])]);
-    if (b==="@phases") return table([[t("Faza","Phase"), sides.light, sides.dark], ...bonus.map((n,i)=>[roman[i]+(i===0?t(" · noc"," · night"):i===5?t(" · dzień"," · day"):""),`+${n} ${hp}`,`+${7-n} ${hp}`])]);
+    if (b==="@phases") return phaseTable();
     if (b.startsWith("@")) return `<div id="${b.slice(1)}"></div>`;
     return `<p>${inline(b)}</p>`;
   }
@@ -185,13 +246,25 @@
     ];
     let side = "all", sort = -1, order = 1;
     target.innerHTML=`<div class="filters">${Object.entries({all:t("Wszystkie","All"),...sides}).map(([id,name])=>`<button data-side="${id}">${name}</button>`).join("")}</div>
+      <div class="mobile-order">
+        ${select("sort-field",t("Sortuj według","Sort by"),[[-1,t("Kolejność w grze","Game order")],...columns.map(([name],i)=>[i,name])],-1)}
+        <button type="button" class="direction" aria-label="${t("Odwróć kolejność","Reverse order")}">↑</button>
+      </div>
       <div class="table-wrap"><table><thead><tr>${columns.map(([label],i)=>`<th scope="col"><button data-sort="${i}">${label} <span aria-hidden="true"></span></button></th>`).join("")}</tr></thead><tbody></tbody></table></div>`;
     function update() {
       const shown = units.filter(u=>side==="all" || u.side===side);
       if (sort>=0) {
         const get=columns[sort][2];
-        shown.sort((a,b)=>order*(typeof get(a)==="string"? get(a).localeCompare(get(b),lang):get(a)-get(b)));
+        // Copies have no fixed damage or cooldown and summons have no board move.
+        const missing = u => sort===1 ? !u.range : [4,5].includes(sort) && !u.frames;
+        shown.sort((a,b)=>{
+          if (missing(a) || missing(b)) return Number(missing(a))-Number(missing(b));
+          return order*(typeof get(a)==="string" ? get(a).localeCompare(get(b),lang) : get(a)-get(b));
+        });
       }
+      $("#sort-field").value=String(sort);
+      $(".direction",target).disabled=sort===-1;
+      $(".direction",target).textContent=order===1 ? "↑" : "↓";
       for (const button of target.querySelectorAll("[data-side]")) button.setAttribute("aria-pressed",button.dataset.side===side);
       for (const button of target.querySelectorAll("[data-sort]")) {
         const active=Number(button.dataset.sort)===sort;
@@ -200,10 +273,16 @@
       }
       $("tbody",target).innerHTML=shown.map(u=>`<tr>${columns.map(([,display],i)=> i?`<td data-label="${columns[i][0]}">${display(u)}</td>`:`<th scope="row">${display(u)}</th>`).join("")}</tr>`).join("");
     }
+    $("#sort-field").onchange=e=>{
+      sort=Number(e.target.value);
+      order=[1,2,4].includes(sort)?-1:1;
+      update();
+    };
     target.onclick=e=>{
       const b=e.target.closest("button");
       if (!b) return;
       if (b.dataset.side) side=b.dataset.side;
+      else if (b.matches(".direction")) order*=-1;
       else {
         const column=Number(b.dataset.sort);
         order=sort===column?-order:[1,2,4].includes(column)?-1:1;
@@ -293,7 +372,7 @@
       const u=unitAt.get(current.id), allowed=u ? destinations(current,u):new Set();
       const light=current.tone==="S" ? bonus[phase] : current.tone==="L" ? 7:0;
       const tone={L:t("Jasne","Light"),D:t("Ciemne","Dark"),S:t("Zmienne","Shifting")};
-      area.style.setProperty("--shade",["#392d4f","#574568","#83738a","#a09090","#c7b292","#e4cca1"][phase]);
+      area.style.setProperty("--shade",phaseColours[phase]);
       for (const b of buttons) {
         const id=b.dataset.field;
         b.classList.toggle("allowed",allowed.has(id));
@@ -334,7 +413,16 @@
   for (const a of articles) {
     const item = (id,label,body) => index.push({a,id,label,name:normalize(label),body:normalize(body)});
     item(a.id,a.title,[a.lead,a.unit && [a.unit.pl.name,a.unit.en.name,sides[a.unit.side],move(a.unit),a.unit.weapon,...a.unit.squares]].flat().join(" "));
-    for (const s of a.sections) item(a.id+"/"+s.id,s.title,[a.title,...s.blocks.map(b=>b.facts || b.matchups || b)].flat(Infinity).join(" "));
+    for (const s of a.sections) {
+      const body=s.blocks.map(b=>{
+        if (!b.infusion) return b.facts || b;
+        const [normal,first,second]=skills[b.infusion].elements;
+        return [normal,heavyElement[normal],first,second].map(key=>elements[key]);
+      });
+      if (a.id==="health" && s.id==="formula") body.push(t("kalkulator zdrowia PŻ","HP health calculator"));
+      if (a.id==="board" && s.id==="map") body.push(t("mapa planszy pola legalne ruchy","board map tiles legal moves"));
+      item(a.id+"/"+s.id,s.title,[a.title,...body].flat(Infinity).join(" "));
+    }
   }
   let cursor=-1;
   function hideSearch() {
@@ -354,6 +442,7 @@
   function search() {
     hideSearch();
     const term=normalize(query.value);
+    $("#search-status").textContent="";
     if (!term) return;
     const words=term.split(" ");
     const score=r=>r.name===term?0:r.name.startsWith(term)?1:r.name.includes(term)?2:r.body.includes(term)?3:4;
@@ -374,7 +463,7 @@
   }
   query.oninput=search;
   query.onclick=()=>{ if (results.hidden) search(); };
-  query.onfocus=search;
+  query.onfocus=()=>{drawer(false);search();};
   query.onkeydown=e=>{
     if (e.key==="Escape") { e.preventDefault(); hideSearch(); query.blur(); return; }
     if (e.key==="Tab") hideSearch();
@@ -430,8 +519,26 @@
     else window.scrollTo({top:0,behavior:"instant"});
   }
   let active;
+  function trackSection() {
+    const list=$(".on-page");
+    if (!list) return;
+    const top=$(".library-bar").getBoundingClientRect().bottom + 65;
+    let selected=active.sections[0].id;
+    for (const entry of main.querySelectorAll(".entry")) {
+      if (entry.getBoundingClientRect().top>top) break;
+      selected=entry.dataset.part;
+    }
+    if (window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)
+      selected=active.sections.at(-1).id;
+    for (const a of list.querySelectorAll("a")) {
+      if (a.hash.endsWith("/"+selected)) a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    }
+  }
+  window.addEventListener("scroll",trackSection,{passive:true});
+  window.addEventListener("resize",trackSection);
   function navigate() {
-    const [id,part]=location.hash.slice(1).split("/");
+    const [id,part,choice]=location.hash.slice(1).split("/");
     const a=byId.get(id) || chapters[0];
     hideSearch();
     drawer(false);
@@ -454,7 +561,15 @@
         nav.scrollTop=current.offsetTop-nav.clientHeight/2;
       }
     }
+    if (a.id==="board" && part==="map" && unitAt.has(choice)) {
+      $(`[data-field="${choice}"]`,main).click();
+    }
+    if (a.id==="health" && part==="formula" && unitById.has(choice)) {
+      $("#fighter").value=choice;
+      $("#fighter").dispatchEvent(new Event("change",{bubbles:true}));
+    }
     show(part);
+    trackSection();
   }
   window.addEventListener("hashchange",navigate);
   navigate();

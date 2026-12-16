@@ -622,7 +622,7 @@ const bladesBetweenTurnsCatalogue = {
       "pl": {
         "name": "Żywiołak wody",
         "tag": "Przyzwanie · Wodna fala",
-        "text": "Przyzwij go do pojedynku, w którym spodziewasz się wymiany trafień. Zapas zdrowia daje mu czas na ustawienie kolejnej fali. Po starciu wraca do wody, bez względu na wynik.",
+        "text": "Gdy wylosujesz żywiołaka wody, możesz pozwolić sobie na wymianę trafień. Zapas zdrowia daje mu czas na ustawienie kolejnej fali. Po starciu wraca do wody, bez względu na wynik.",
         "alt": "Żywiołak wody wyłaniający się z błękitnych fal",
         "lore": "Sierp piany zastyga nad czołem jak korona. Twarz jeszcze się nie poruszyła, a woda przy jej ramieniu już zawraca. Na wezwanie maga oba nurty spotykają się w jednej fali o barwie nocnego nieba.",
         "weapon": "Wodna fala"
@@ -630,7 +630,7 @@ const bladesBetweenTurnsCatalogue = {
       "en": {
         "name": "Water Elemental",
         "tag": "Summon · Tidal wave",
-        "text": "Summon Water when you expect an exchange of hits. Its health reserve buys time to line up another wave. Once the duel ends, it returns to the water whatever the outcome.",
+        "text": "If the spell summons the Water Elemental, you can afford to trade hits. Its health reserve buys time to line up another wave. Once the duel ends, it returns to the water whatever the outcome.",
         "alt": "A Water Elemental rising from blue waves",
         "lore": "A crescent of foam hangs over its brow like a crown. The face has yet to stir, but the water at its shoulder is already turning back. At the caster’s call the two currents meet in a single wave the colour of the night sky.",
         "weapon": "Tidal Wave"
