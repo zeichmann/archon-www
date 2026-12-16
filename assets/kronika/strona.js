@@ -82,21 +82,6 @@
     })).reverse();
     const mastDownload = page.querySelector(".mast-download");
 
-    // Load the decorative backgrounds and figure sheet just before they scroll into view.
-    const deferred = page.querySelectorAll("[data-defer-art]");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.removeAttribute("data-defer-art");
-          observer.unobserve(entry.target);
-        }
-      }, { rootMargin: "600px 0px" });
-      deferred.forEach(section => observer.observe(section));
-    } else {
-      deferred.forEach(section => section.removeAttribute("data-defer-art"));
-    }
-
     let active;
     function highlightSection() {
       const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
@@ -274,7 +259,6 @@
     const phaseButtons = all("button[data-phase]");
     phaseButtons.forEach((button, i) => button.style.setProperty("--tone", phaseColours[i]));
     const showSlides = prepareSlideshow(dialog, word);
-    prepareHome(page);
     prepareZoom(artDialog);
     all("img[data-art]").forEach(im => imageFor(im, im.dataset.art));
 
@@ -412,7 +396,7 @@
       find('button[data-study="study"]').textContent = view;
       showChoice(all("button[data-study]"), "study", state.study);
       const painting = find(".unit-illustration");
-      imageFor(painting, paintingFor(unit.id), study ? "" : unit[state.lang].alt);
+      if (!study) imageFor(painting, paintingFor(unit.id), unit[state.lang].alt);
       painting.hidden = study;
       find(".art-enlarge").setAttribute("aria-label", word("expandArt") + " · " + name + " · " + (study ? view : word("painting")));
     }
@@ -466,7 +450,7 @@
       const study = state.study === "study", summoned = unit.side === "elemental";
       const painting = find(".folio-full"), model = find(".full-figure"), ground = find(".full-ground");
       const grimoire = find(".full-book"), spell = find(".full-spell");
-      imageFor(painting, paintingFor(unit.id), unit[state.lang].alt);
+      if (!study) imageFor(painting, paintingFor(unit.id), unit[state.lang].alt);
       painting.hidden = study;
       ground.hidden = !study;
       model.hidden = !study || summoned;
@@ -723,6 +707,8 @@
     } else if (!switchedLanguage) {
       openLinkedEntry();
     }
+    prepareHome(page);
+    watchArtwork(page);
     window.addEventListener("hashchange", () => { openLinkedEntry(); updateLanguageLinks(); });
   }
   createPage(root.querySelector(".bbt-page"));

@@ -63,3 +63,45 @@ const siteNavigation = (() => {
 
   return { close: () => setOpen(false), duelUrl };
 })();
+
+// A native lazy image can still be fetched several screens ahead. Only give
+// the browser the URL for nearby art, after resolving any deep link.
+const watchArtwork = (() => {
+  function reveal(element) {
+    if (element.hasAttribute("data-src")) {
+      const source = element.previousElementSibling;
+      if (source?.hasAttribute("data-srcset")) {
+        source.srcset = source.dataset.srcset;
+        source.removeAttribute("data-srcset");
+      }
+      element.src = element.dataset.src;
+      element.removeAttribute("data-src");
+    }
+    element.removeAttribute("data-defer-art");
+  }
+
+  function observeAhead(rootMargin) {
+    return new IntersectionObserver((entries, observer) => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting || !target.isConnected) continue;
+        observer.unobserve(target);
+        reveal(target);
+      }
+    }, { rootMargin });
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    return root => root.querySelectorAll("[data-defer-art], img[data-src]").forEach(reveal);
+  }
+
+  // Skip the previous chapter under the sticky header. Small portraits need
+  // less lead time than the full illustrations in the next chapter.
+  const chapters = observeAhead("-96px 0px 360px");
+  const portraits = observeAhead("-54px 0px 64px");
+  return root => {
+    chapters.disconnect();
+    portraits.disconnect();
+    root.querySelectorAll("[data-defer-art]").forEach(el => chapters.observe(el));
+    root.querySelectorAll("img[data-src]").forEach(img => portraits.observe(img));
+  };
+})();

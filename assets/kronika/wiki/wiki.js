@@ -54,8 +54,8 @@
   };
   const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`;
   const link = (id, label) => `<a href="#${id}">${escape(label)}</a>`;
-  const portrait = u => `<img alt="" src="${art("thumb-"+u.id)}">`;
-  const nameLink = u => `<a class="portrait-link" href="#${u.id}">${portrait(u)}<span>${u.name}</span></a>`;
+  const portrait = (u, defer = true) => `<img alt="" decoding="async" ${defer ? "data-src" : 'loading="lazy" src'}="${art("thumb-"+u.id)}">`;
+  const nameLink = (u, defer = true) => `<a class="portrait-link" href="#${u.id}">${portrait(u, defer)}<span>${u.name}</span></a>`;
   const caption = (id, title) => `<h2><a href="#${id}">${escape(title)}</a></h2>`;
   const row = cells => `<tr>${cells.map((s,i) => i ? `<td>${inline(s)}</td>` : `<th scope="row">${inline(s)}</th>`).join("")}</tr>`;
   function table([columns, ...rows]) {
@@ -188,11 +188,12 @@
       ${groups.slice(1).map((group,i)=>`<section><h3>${group}</h3>${chapters.filter(c=>c.group===i+1).map(c=>`<a href="#${c.id}">${icon(c.icon)}${c.title}</a>`).join("")}</section>`).join("")}</div>
       <p class="revision-note">${inline(t("Podstawy dotyczą **Preview 3**. Zaawansowane tryby są opisane osobno. [modes/versions|Porównaj wersje gry].","Core rules cover **Preview 3**. Advanced modes are documented separately. [modes/versions|Compare game versions]."))}</p>`;
   }
-  function banner(a) {
+  function banner(a, part) {
+    const sourceAttr = part ? "data-src" : "src";
     if (a.unit) {
       const u=a.unit;
       return `<div class="profile-head ${u.side}">
-        <img class="painting" src="${art(book.art["folio-"+u.id] ? "folio-"+u.id : u.id)}" alt="${u.alt}">
+        <img class="painting" fetchpriority="high" ${sourceAttr}="${art(book.art["folio-"+u.id] ? "folio-"+u.id : u.id)}" alt="${u.alt}">
         <div><div class="eyebrow">${sides[u.side]}</div><h1>${u.name}</h1>
           <p>${u.lore}</p><dl class="principal">${[[u.attack==="copy" ? t("PŻ na planszy","Board HP") : t("Bazowe PŻ","Base HP"),u.health],[t("Ruch","Move"), move(u)],[t("Obrażenia","Damage"),damage(u)]].map(([label,v])=>`<div><dt>${label}</dt><dd>${v}</dd></div>`).join("")}</dl>
           ${renderShortcuts(u)}
@@ -200,13 +201,15 @@
     }
     const landing = a.id==="wiki";
     const duelArt = new URL("../hero-walkiria-smok.jpg",assetBase).href;
+    const duelMobile = new URL("../hero-walkiria-smok-mobile.jpg",assetBase).href;
     const artwork = {
       characters:"folio-valkyrie", health:"phoenix", spells:"wizard", victory:"knight",
       epic:"dragon", elements:"elemental-fire", legendary:"sorceress", pantheon:"golem", replays:"shapeshifter"
     };
     const source = a.id==="duel" ? duelArt : art(artwork[a.id] || a.art);
+    const image = `<img alt="" fetchpriority="high" ${sourceAttr}="${source}">`;
     return `<div class="banner ${landing ? "front" : artwork[a.id] ? "illustrated" : ""}">
-      <img alt="" fetchpriority="high" src="${source}">
+      ${a.id==="duel" ? `<picture><source media="(max-width: 760px) and (max-aspect-ratio: 3/2)" ${sourceAttr}set="${duelMobile}">${image}</picture>` : image}
       <div class="banner-text"><div class="eyebrow">${landing ? "Blades Between Turns" : a.group===3 ? edition(a) : groups[a.group]}</div>
       <h1>${a.title}</h1><p>${a.lead}</p>
       ${landing ? `<div class="quick"><a href="#start">${t("Pierwsze kroki","Getting started")} <span aria-hidden="true">→</span></a><a href="#controls">${icon("keys")}${t("Sterowanie","Controls")}</a></div>`:a.id==="duel" ? `<div class="quick"><a href="${duelPage}">${icon("swords")}${duelTitle}</a></div>`:""}</div></div>`;
@@ -280,6 +283,7 @@
         $("span",button).textContent=active ? order===1 ? "↑" : "↓" : "↕";
       }
       $("tbody",target).innerHTML=shown.map(u=>`<tr>${columns.map(([,display],i)=> i?`<td data-label="${columns[i][0]}">${display(u)}</td>`:`<th scope="row">${display(u)}</th>`).join("")}</tr>`).join("");
+      watchArtwork(main);
     }
     $("#sort-field").onchange=e=>{
       sort=Number(e.target.value);
@@ -368,7 +372,7 @@
     const area=$("#board");
     let current=fields.find(f=>f.id==="B5");
     area.innerHTML=`<p>${t("Wybierz figurę, aby zobaczyć jej możliwe ruchy oznaczone złotem. Wybierz dowolne pole, aby porównać premie. Mapa pokazuje początek partii.","Select a piece to see its legal moves in gold. Choose any square to compare bonuses. This map shows the opening position.")}</p>
-      <div class="atlas"><div class="squares"><span></span>${[...letters].map(c=>`<span>${c}</span>`).join("")}
+      <div class="atlas" data-defer-art><div class="squares"><span></span>${[...letters].map(c=>`<span>${c}</span>`).join("")}
       ${fields.map(({x,y,id,tone})=>{
         const u=unitAt.get(id);
         const point=book.layout.powerPoints.includes(id);
@@ -392,7 +396,7 @@
       const point=book.layout.powerPoints.includes(current.id);
       $('[role="status"]',area).innerHTML=`<h3>${current.id} · ${tone[current.tone]}</h3>
         ${point?`<p>◇ ${link("board/points",t("Punkt mocy","Power point"))}</p>`:""}
-        ${u?`${nameLink(u)}<p>${move(u)}<br>${t("Możliwe ruchy","Legal moves")} · ${allowed.size}</p>`:`<p>${t("Wolne pole","Empty square")}</p>`}
+        ${u?`${nameLink(u, false)}<p>${move(u)}<br>${t("Możliwe ruchy","Legal moves")} · ${allowed.size}</p>`:`<p>${t("Wolne pole","Empty square")}</p>`}
         ${u && allowed.size ? `<span class="read-out">${[...allowed].join(", ")}</span>` : ""}
         <p>${sides.light} <b>+${light} ${hp}</b><br>${sides.dark} <b>+${7-light} ${hp}</b></p>`;
     }
@@ -464,7 +468,7 @@
     const message = matches.length ? t("Liczba wyników","Results")+" · "+matches.length : t("Brak wyników. Spróbuj innego hasła.","No results. Try a different term.");
     $("#search-status").textContent=message;
     results.innerHTML=matches.length ? matches.map(({a,id,label},i)=>`<a href="#${id}" id="option-${i}" role="option" tabindex="-1" aria-selected="false">
-      ${a.unit?portrait(a.unit):icon(a.icon)}<span>${a.title}${id===a.id?"":`<small>${label}</small>`}${isNew(a,id.split("/")[1])?`<small class="version-label">${groups[3]}</small>`:""}</span></a>`).join(""):`<p>${message}</p>`;
+      ${a.unit?portrait(a.unit, false):icon(a.icon)}<span>${a.title}${id===a.id?"":`<small>${label}</small>`}${isNew(a,id.split("/")[1])?`<small class="version-label">${groups[3]}</small>`:""}</span></a>`).join(""):`<p>${message}</p>`;
     results.hidden=false;
     results.scrollTop=0;
     query.setAttribute("aria-expanded","true");
@@ -545,7 +549,7 @@
       active=a;
       document.title=`${a.title} · ${a.id==="wiki"?"":"Wiki · "}Blades Between Turns`;
       const crumb=a.id==="wiki"?"":`<nav class="crumb" aria-label="${t("Ścieżka","Breadcrumbs")}">${link("wiki","Wiki")}<span>›</span>${a.unit?link("characters",t("Postacie","Characters"))+"<span>›</span>":""}${a.title}</nav>`;
-      main.innerHTML=`${crumb}<article class="${a.id}">${banner(a)}${a.id==="wiki"?home():reading(a)}</article>${a.id==="wiki"?"":pagination(a)}`;
+      main.innerHTML=`${crumb}<article class="${a.id}">${banner(a,part)}${a.id==="wiki"?home():reading(a)}</article>${a.id==="wiki"?"":pagination(a)}`;
       if (a.id==="characters") compare();
       if (a.id==="board") atlas();
       if (a.id==="health") calculator();
@@ -559,8 +563,9 @@
         nav.scrollTop=current.offsetTop-nav.clientHeight/2;
       }
     }
-    if (a.id==="board" && part==="map" && fields.some(field=>field.id===choice)) {
-      $(`[data-field="${choice}"]`,main).click();
+    if (a.id==="board" && part==="map") {
+      $(".atlas", main).removeAttribute("data-defer-art");
+      if (fields.some(field=>field.id===choice)) $(`[data-field="${choice}"]`,main).click();
     }
     if (a.id==="health" && part==="formula" && unitById.has(choice)) {
       $("#fighter").value=choice;
@@ -569,6 +574,7 @@
       $("#fighter").dispatchEvent(new Event("change",{bubbles:true}));
     }
     show(part);
+    watchArtwork(main);
     trackSection();
   }
   // Preserve the reader's place and tool settings on an explicit language switch.

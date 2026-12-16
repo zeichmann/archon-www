@@ -6,7 +6,10 @@
   <title>Blades Between Turns</title>
   <meta name="description" content="Blades Between Turns combines turn-based strategy with real-time duels. Download the game for Windows and explore the characters, arenas and trials.">
   <link rel="icon" type="image/svg+xml" href="../assets/kronika/insignia.svg">
-  <link rel="stylesheet" href="../assets/kronika/home.css?v=5">
+  <link rel="stylesheet" href="../assets/kronika/home.css?v=6">
+  <link rel="preload" href="../assets/fonts/BarlowSemiCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Cinzel-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/CrimsonPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#090b13">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -22,6 +25,9 @@
   <link rel="alternate" hreflang="en" href="https://zeichmann.github.io/archon-www/en/">
   <link rel="alternate" hreflang="x-default" href="https://zeichmann.github.io/archon-www/">
   <link rel="canonical" href="https://zeichmann.github.io/archon-www/en/">
+  <script defer src="../assets/kronika/katalog.js?v=4"></script>
+  <script defer src="../assets/kronika/nawigacja.js?v=2"></script>
+  <script defer src="../assets/kronika/strona.js?v=7"></script>
 </head>
 <body id="blades-landing">
   <div id="bbt-kierunki">
@@ -124,7 +130,7 @@
               </div>
             </header>
             <figure class="game-capture">
-              <button type="button" class="capture-mat enlarge-capture" aria-label="Enlarge screenshot" aria-haspopup="dialog"><img class="capture-img" data-art="board3d" data-alt="board3dAlt" width="846" height="368" loading="lazy" alt="The three-dimensional board with a selected Knight, legal moves and the army panels" src="../assets/kronika/media/board3d.avif"></button>
+              <button type="button" class="capture-mat enlarge-capture" data-defer-art aria-label="Enlarge screenshot" aria-haspopup="dialog"><img class="capture-img" data-art="board3d" data-alt="board3dAlt" width="846" height="368" loading="lazy" alt="The three-dimensional board with a selected Knight, legal moves and the army panels" src="../assets/kronika/media/board3d.avif"></button>
               <figcaption>
                 <span class="capture-caption" aria-live="polite">The Knight waits on B2. Highlighted squares show where he can move.</span>
                 <button class="enlarge-capture word-action" aria-haspopup="dialog" type="button"><span data-copy="enlarge">Enlarge screenshot</span><span aria-hidden="true">⤢</span></button>
@@ -146,7 +152,7 @@
                 <span class="move-label">Move the Valkyrie</span><span class="move-coords">A1 → D1</span>
               </button>
             </div>
-            <figure class="board-paper" role="img" aria-describedby="cycle-status" aria-label="Both armies on the 9-by-9 board">
+            <figure class="board-paper" data-defer-art role="img" aria-describedby="cycle-status" aria-label="Both armies on the 9-by-9 board">
               <div class="file-labels"></div>
               <div class="rank-labels"></div>
               <div class="board-marks"></div>
@@ -260,7 +266,7 @@
               </div>
               <article class="unit-profile" id="atlas-unit-profile" role="tabpanel" data-side="light" aria-labelledby="blades-tab-valkyrie">
                 <div class="unit-portrait">
-                  <div class="plate-stage" data-study="portrait">
+                  <div class="plate-stage" data-defer-art data-study="portrait">
                     <img class="unit-illustration" width="1160" height="870" loading="lazy" alt="A Valkyrie in gold armor with a winged diadem and spear" data-art="folio-valkyrie" src="../assets/kronika/media/valkyrie-folio.avif">
                     <div class="study-ground" aria-hidden="true"></div>
                     <div class="study-figure sculpture" aria-hidden="true" style="background-position: 0% 0%;"></div>
@@ -304,7 +310,7 @@
                 <button type="button" data-trial="return" aria-pressed="false" class="trial-choice">The Sorceress Returns</button>
                 <button type="button" data-trial="seal" aria-pressed="false" class="trial-choice">Duel’s Trace</button>
               </div>
-              <figure class="trial-brief">
+              <figure class="trial-brief" data-defer-art>
                 <img class="trial-illustration" alt="" width="1000" height="500" loading="lazy" data-art="solstice" src="../assets/kronika/media/solstice.avif">
                 <figcaption class="trial-orders" aria-live="polite" aria-atomic="true">
                   <p class="trial-location">Light · 3 moves · E5</p>
@@ -323,9 +329,9 @@
               <p>Explore these updates in the wiki. They are not yet available in Preview 3.</p>
             </div>
             <div class="guide-panels">
-              <a href="wiki.html#epic"><img width="480" height="360" loading="lazy" src="../assets/kronika/media/dragon.avif" alt=""><span><strong>Epic duels <span aria-hidden="true">→</span></strong>Dodges, parries and power selection</span></a>
-              <a href="wiki.html#legendary"><img width="480" height="360" loading="lazy" src="../assets/kronika/media/sorceress.avif" alt=""><span><strong>Legendary duels <span aria-hidden="true">→</span></strong>Forms, talents and shifting arenas</span></a>
-              <a href="wiki.html#pantheon"><img width="480" height="360" loading="lazy" src="../assets/kronika/media/golem.avif" alt=""><span><strong>Duel Pantheon <span aria-hidden="true">→</span></strong>Teams, tournaments and Legend Road</span></a>
+              <a href="wiki.html#epic" data-defer-art><img width="480" height="360" loading="lazy" src="../assets/kronika/media/dragon.avif" alt=""><span><strong>Epic duels <span aria-hidden="true">→</span></strong>Dodges, parries and power selection</span></a>
+              <a href="wiki.html#legendary" data-defer-art><img width="480" height="360" loading="lazy" src="../assets/kronika/media/sorceress.avif" alt=""><span><strong>Legendary duels <span aria-hidden="true">→</span></strong>Forms, talents and shifting arenas</span></a>
+              <a href="wiki.html#pantheon" data-defer-art><img width="480" height="360" loading="lazy" src="../assets/kronika/media/golem.avif" alt=""><span><strong>Duel Pantheon <span aria-hidden="true">→</span></strong>Teams, tournaments and Legend Road</span></a>
             </div>
             <div class="board-settings">
               <p>Choose from six settings for the 2D or 3D board. Adjust the visual detail independently of the duel rules.</p>
@@ -333,7 +339,7 @@
             </div>
           </div>
         </section>
-        <section class="download-chapter" id="blades-download" aria-labelledby="blades-download-title">
+        <section class="download-chapter" data-defer-art id="blades-download" aria-labelledby="blades-download-title">
           <img class="download-scenery" data-art="gate" alt="" width="1400" height="788" loading="lazy" src="../assets/kronika/media/gate.avif">
           <div class="download-wash" aria-hidden="true"></div>
           <div class="chapter-inner download-body">
@@ -404,9 +410,6 @@
       </dialog>
     </div>
   </div>
-  <script src="../assets/kronika/katalog.js?v=4"></script>
-  <script src="../assets/kronika/nawigacja.js?v=1"></script>
-  <script src="../assets/kronika/strona.js?v=6"></script>
 
 </body>
 </html>

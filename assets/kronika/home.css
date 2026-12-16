@@ -1,18 +1,21 @@
 @font-face {
   font-family: Cinzel;
-  src: url("../fonts/Cinzel-SemiBold.ttf") format("truetype");
+  src: url("../fonts/Cinzel-SemiBold.woff2") format("woff2"),
+       url("../fonts/Cinzel-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
   font-family: Crimson;
-  src: url("../fonts/CrimsonPro-Regular.ttf") format("truetype");
+  src: url("../fonts/CrimsonPro-Regular.woff2") format("woff2"),
+       url("../fonts/CrimsonPro-Regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Barlow;
-  src: url("../fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype");
+  src: url("../fonts/BarlowSemiCondensed-SemiBold.woff2") format("woff2"),
+       url("../fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-display: swap;
 }
@@ -537,7 +540,15 @@ h2 + p, h3 + p { color: var(--muted); margin-top: 1em; text-wrap: pretty; }
 }
 .board-paper figcaption { height: 52px; padding-top: 23px; text-align: center; color: #ecddcd; font-size: 17px; }
 .board-paper figcaption::before { display: inline-block; margin-right: 12px; width: 10px; height: 10px; }
-.unit, .sculpture { background: url("media/figury-kroniki.avif") 0 0 / 400% 400% no-repeat; aspect-ratio: 1; }
+/* A board cell is at most 68 CSS px. Keep at least one source pixel per
+   device pixel, including high-density phones. Enlargements use the full sheet. */
+.unit, .sculpture, .tile i { background: url("media/figury-kroniki.avif") 0 0 / 400% 400% no-repeat; }
+.unit, .sculpture { aspect-ratio: 1; }
+@media (max-resolution: 2dppx),
+       (max-width: 500px) and (max-resolution: 3dppx),
+       (max-width: 390px) and (max-resolution: 4dppx) {
+  .unit, .tile i { background-image: url("media/figury-planszy.webp"); }
+}
 .unit {
   position: absolute;
   width: calc(100% / 9);
@@ -758,7 +769,11 @@ h2 + p, h3 + p { color: var(--muted); margin-top: 1em; text-wrap: pretty; }
 .site-colophon a > span[aria-hidden] { margin-left: .4em; color: var(--gold); }
 
 /* Defer off-screen images without changing the layout of the chapters. */
-[data-defer-art], [data-defer-art] :is(.unit, .sculpture, .crest) { background-image: none; }
+@media (scripting: enabled) {
+  [data-defer-art], [data-defer-art] :is(.unit, .sculpture, .crest, .tile i) { background-image: none; }
+  /* These frames keep their dimensions even before the image is requested. */
+  [data-defer-art] > img[loading="lazy"] { display: none; }
+}
 
 /* Gallery and portrait viewers */
 body:has(dialog[open]) { overflow: hidden; }

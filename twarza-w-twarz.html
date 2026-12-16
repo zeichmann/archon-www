@@ -6,8 +6,20 @@
   <title>Twarzą w twarz · Blades Between Turns</title>
   <meta name="description" content="Porównaj postacie Światłości i Ciemności w Blades Between Turns. Sprawdź obrażenia, czas odnowienia, wyniki 64 par i wpływ cyklu światła na zdrowie.">
   <link rel="icon" type="image/svg+xml" href="assets/kronika/insignia.svg">
-  <link rel="stylesheet" href="assets/kronika/home.css?v=5">
+  <script>
+    if (!location.search) {
+      for (const id of ["valkyrie", "manticore"]) {
+        const portrait = new Image();
+        portrait.fetchPriority = "high";
+        portrait.src = "assets/kronika/media/" + id + ".webp";
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/kronika/home.css?v=6">
   <link rel="stylesheet" href="assets/kronika/strona.css?v=4">
+  <link rel="preload" href="assets/fonts/BarlowSemiCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Cinzel-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/CrimsonPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#090b13">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
@@ -23,6 +35,10 @@
   <link rel="alternate" hreflang="en" href="https://zeichmann.github.io/archon-www/en/face-to-face.html">
   <link rel="alternate" hreflang="x-default" href="https://zeichmann.github.io/archon-www/twarza-w-twarz.html">
   <link rel="canonical" href="https://zeichmann.github.io/archon-www/twarza-w-twarz.html">
+  <script defer src="assets/kronika/katalog.js?v=4"></script>
+  <script defer src="assets/kronika/wiki/fighters.js?v=2"></script>
+  <script defer src="assets/kronika/nawigacja.js?v=2"></script>
+  <script defer src="assets/kronika/strona.js?v=7"></script>
 </head>
 <body id="blades-landing">
   <div id="bbt-kierunki">
@@ -83,7 +99,8 @@
             </div>
             <div class="contender light-pick">
               <button class="side-pick" type="button" data-pick="light" aria-pressed="false" aria-controls="duel-tactics">
-                <img class="fighter-art" fetchpriority="high" src="assets/kronika/media/valkyrie.webp" alt="">
+                <img class="fighter-art" fetchpriority="high" alt="">
+                <noscript><img class="fighter-art" fetchpriority="high" src="assets/kronika/media/valkyrie.webp" alt=""></noscript>
                 <span class="fighter-nameplate">
                   <span class="faction"><i class="crest crest-light" aria-hidden="true"></i>Światłość</span>
                   <strong>Walkiria</strong>
@@ -100,7 +117,8 @@
             <div class="versus" aria-hidden="true"><i></i></div>
             <div class="contender dark-pick">
               <button class="side-pick" type="button" data-pick="dark" aria-pressed="true" aria-controls="duel-tactics">
-                <img class="fighter-art" fetchpriority="high" src="assets/kronika/media/manticore.webp" alt="">
+                <img class="fighter-art" fetchpriority="high" alt="">
+                <noscript><img class="fighter-art" fetchpriority="high" src="assets/kronika/media/manticore.webp" alt=""></noscript>
                 <span class="fighter-nameplate">
                   <span class="faction"><i class="crest crest-dark" aria-hidden="true"></i>Ciemność</span>
                   <strong>Mantykora</strong>
@@ -159,7 +177,7 @@
               </div>
             </header>
             <figure class="game-capture">
-              <button type="button" class="capture-mat enlarge-capture" aria-label="Powiększ kadr" aria-haspopup="dialog"><img class="capture-img" data-art="arena" data-alt="arenaAlt" loading="lazy" alt="Walkiria i Mantykora po przeciwnych stronach kamiennej areny z fioletowymi kryształami" src="assets/kronika/media/arena.webp"></button>
+              <button type="button" class="capture-mat enlarge-capture" data-defer-art aria-label="Powiększ kadr" aria-haspopup="dialog"><img class="capture-img" data-art="arena" data-alt="arenaAlt" loading="lazy" alt="Walkiria i Mantykora po przeciwnych stronach kamiennej areny z fioletowymi kryształami" src="assets/kronika/media/arena.webp"></button>
               <figcaption>
                 <span class="capture-caption" aria-live="polite">Na arenie sterujesz postacią w czasie rzeczywistym. Jeśli wygra atakujący, zajmie pole. Jeśli zwycięży obrońca, utrzyma pozycję.</span>
                 <button class="enlarge-capture word-action" aria-haspopup="dialog" type="button"><span data-copy="enlarge">Powiększ kadr</span><span aria-hidden="true">⤢</span></button>
@@ -292,7 +310,7 @@
               </div>
               <article class="unit-profile" id="atlas-unit-profile" role="tabpanel" data-side="dark" aria-labelledby="blades-tab-manticore">
                 <div class="unit-portrait">
-                  <div class="plate-stage" data-study="portrait">
+                  <div class="plate-stage" data-defer-art data-study="portrait">
                     <img class="unit-illustration" width="1160" height="870" loading="lazy" alt="Mantykora z lwią grzywą i ogonem skorpiona" data-art="folio-manticore" src="assets/kronika/media/manticore-folio.avif">
                     <div class="study-ground" aria-hidden="true"></div>
                     <div class="study-figure sculpture" aria-hidden="true" style="background-position: 100% 66.667%;"></div>
@@ -336,7 +354,7 @@
                 <button type="button" data-trial="return" aria-pressed="false" class="trial-choice">Powrót czarodziejki</button>
                 <button type="button" data-trial="seal" aria-pressed="false" class="trial-choice">Ślad pojedynku</button>
               </div>
-              <figure class="trial-brief">
+              <figure class="trial-brief" data-defer-art>
                 <img class="trial-illustration" alt="" width="1000" height="500" loading="lazy" data-art="solstice" src="assets/kronika/media/solstice.avif">
                 <figcaption class="trial-orders" aria-live="polite" aria-atomic="true">
                   <p class="trial-location">Światłość · 3 ruchy · E5</p>
@@ -355,9 +373,9 @@
               <p>W wiki poznasz zmiany, których nie ma jeszcze w Preview 3.</p>
             </div>
             <div class="guide-panels">
-              <a href="wiki.html#epic"><img width="480" height="360" loading="lazy" src="assets/kronika/media/dragon.avif" alt=""><span><strong>Pojedynki epickie <span aria-hidden="true">→</span></strong>Uniki, parady i wybór mocy</span></a>
-              <a href="wiki.html#legendary"><img width="480" height="360" loading="lazy" src="assets/kronika/media/sorceress.avif" alt=""><span><strong>Pojedynki legendarne <span aria-hidden="true">→</span></strong>Przemiany, talenty i zmienne areny</span></a>
-              <a href="wiki.html#pantheon"><img width="480" height="360" loading="lazy" src="assets/kronika/media/golem.avif" alt=""><span><strong>Panteon pojedynków <span aria-hidden="true">→</span></strong>Turnieje, drużyny i Droga Legendy</span></a>
+              <a href="wiki.html#epic" data-defer-art><img width="480" height="360" loading="lazy" src="assets/kronika/media/dragon.avif" alt=""><span><strong>Pojedynki epickie <span aria-hidden="true">→</span></strong>Uniki, parady i wybór mocy</span></a>
+              <a href="wiki.html#legendary" data-defer-art><img width="480" height="360" loading="lazy" src="assets/kronika/media/sorceress.avif" alt=""><span><strong>Pojedynki legendarne <span aria-hidden="true">→</span></strong>Przemiany, talenty i zmienne areny</span></a>
+              <a href="wiki.html#pantheon" data-defer-art><img width="480" height="360" loading="lazy" src="assets/kronika/media/golem.avif" alt=""><span><strong>Panteon pojedynków <span aria-hidden="true">→</span></strong>Turnieje, drużyny i Droga Legendy</span></a>
             </div>
             <div class="board-settings">
               <p>W pojedynkach epickich i legendarnych żywioły wchodzą w reakcje. Ogień i lód tworzą parę, która spowalnia postacie.</p>
@@ -365,7 +383,7 @@
             </div>
           </div>
         </section>
-        <section class="download-chapter" id="blades-download" aria-labelledby="blades-download-title">
+        <section class="download-chapter" data-defer-art id="blades-download" aria-labelledby="blades-download-title">
           <img class="download-scenery" data-art="gate" alt="" width="1400" height="788" loading="lazy" src="assets/kronika/media/gate.avif">
           <div class="download-wash" aria-hidden="true"></div>
           <div class="chapter-inner download-body">
@@ -436,10 +454,6 @@
       </dialog>
     </div>
   </div>
-  <script src="assets/kronika/katalog.js?v=4"></script>
-  <script src="assets/kronika/wiki/fighters.js?v=2"></script>
-  <script src="assets/kronika/nawigacja.js?v=1"></script>
-  <script src="assets/kronika/strona.js?v=6"></script>
 
 </body>
 </html>
