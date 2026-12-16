@@ -6,7 +6,7 @@
   <title>Blades Between Turns</title>
   <meta name="description" content="Blades Between Turns łączy strategię turową z pojedynkami w czasie rzeczywistym. Pobierz grę na Windows i poznaj figury, areny i próby.">
   <link rel="icon" type="image/svg+xml" href="assets/kronika/insignia.svg">
-  <link rel="stylesheet" href="assets/kronika/home.css?v=4">
+  <link rel="stylesheet" href="assets/kronika/home.css?v=5">
   <meta name="theme-color" content="#090b13">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
@@ -34,11 +34,18 @@
             <span lang="en">Blades <small>Between Turns</small></span>
           </a>
           <nav class="edition-nav" id="navigation" aria-label="Nawigacja strony gry">
+            <div class="page-switch" role="group" aria-label="Nawigacja witryny">
+              <a href="#blades-landing" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Strona gry</a>
+              <a href="twarza-w-twarz.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Twarzą w twarz</a>
+              <a href="wiki.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>Wiki</a>
+            </div>
             <a href="#blades-landing" aria-current="location">O grze</a>
             <a href="#blades-gameplay">Rozgrywka</a>
+            <a class="nav-cycle" href="#blades-cycle">Cykl światła</a>
             <a href="#blades-roster">Bestiariusz</a>
             <a href="#blades-trials">Próby</a>
             <a href="#blades-guide">Nowości</a>
+            <a class="nav-cross" href="twarza-w-twarz.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Twarzą w twarz</a>
             <a class="nav-wiki" href="wiki.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>Wiki</a>
             <a class="mobile-download" href="#blades-download">Pobierz grę</a>
           </nav>
@@ -55,7 +62,7 @@
                 <a class="language-control" href="en/index.html" lang="en" hreflang="en">English</a>
               </div>
             </details>
-            <a class="action mast-download" href="#blades-download">
+            <a class="action mast-download" href="#blades-download" aria-label="Pobierz grę">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
               Pobierz grę
             </a>
@@ -65,6 +72,7 @@
           </div>
         </div>
       </header>
+      <div class="veil" hidden></div>
       <main id="blades-main" tabindex="-1">
         <section class="hero" aria-labelledby="game-title">
           <picture class="key-art">
@@ -276,7 +284,7 @@
                     <div><dt data-copy="hitForce">Obrażenia</dt><dd class="fact-force">7</dd></div>
                     <div><dt class="fact-travel-label">Zasięg ruchu</dt><dd class="fact-travel">3 pola</dd></div>
                   </dl>
-                  <div class="rule-links"><a class="wiki-profile" href="wiki.html#valkyrie">Pełna karta w wiki <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#characters">Porównaj postacie <span aria-hidden="true">→</span></a></div>
+                  <div class="rule-links"><a class="wiki-profile" href="wiki.html#valkyrie">Pełna karta w wiki <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#characters">Porównaj postacie <span aria-hidden="true">→</span></a><a class="guide-link unit-versus" href="twarza-w-twarz.html?side=light"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Twarzą w twarz</a></div>
                 </div>
               </article>
             </div>
@@ -397,7 +405,8 @@
     </div>
   </div>
   <script src="assets/kronika/katalog.js?v=4"></script>
-  <script src="assets/kronika/strona.js?v=5"></script>
+  <script src="assets/kronika/nawigacja.js?v=1"></script>
+  <script src="assets/kronika/strona.js?v=6"></script>
 
 </body>
 </html>

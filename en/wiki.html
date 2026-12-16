@@ -6,28 +6,32 @@
   <title>Game wiki · Blades Between Turns</title>
   <meta name="description" content="Blades Between Turns wiki. Explore 20 characters, seven spells, the board, trials and detailed duel rules.">
   <meta name="theme-color" content="#090b13">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://zeichmann.github.io/archon-www/en/wiki.html">
+  <meta property="og:description" content="Blades Between Turns wiki. Explore 20 characters, seven spells, the board, trials and detailed duel rules.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="Game wiki · Blades Between Turns">
   <meta property="og:image" content="https://zeichmann.github.io/archon-www/assets/hero-walkiria-smok.jpg">
   <link rel="icon" href="../assets/kronika/insignia.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="pl" href="https://zeichmann.github.io/archon-www/wiki.html">
   <link rel="alternate" hreflang="en" href="https://zeichmann.github.io/archon-www/en/wiki.html">
+  <link rel="alternate" hreflang="x-default" href="https://zeichmann.github.io/archon-www/wiki.html">
   <link rel="canonical" href="https://zeichmann.github.io/archon-www/en/wiki.html">
-  <link rel="stylesheet" href="../assets/kronika/home.css?v=4">
-  <link rel="stylesheet" href="../assets/kronika/wiki/wiki.css?v=2">
-  <script defer src="../assets/kronika/katalog.js?v=3"></script>
+  <link rel="stylesheet" href="../assets/kronika/home.css?v=5">
+  <link rel="stylesheet" href="../assets/kronika/wiki/wiki.css?v=3">
+  <script defer src="../assets/kronika/katalog.js?v=4"></script>
   <script defer src="../assets/kronika/wiki/chapters.js?v=3"></script>
   <script defer src="../assets/kronika/wiki/fighters.js?v=2"></script>
-  <script defer src="../assets/kronika/wiki/wiki.js?v=3"></script>
+  <script defer src="../assets/kronika/nawigacja.js?v=1"></script>
+  <script defer src="../assets/kronika/wiki/wiki.js?v=4"></script>
 </head>
 <body class="wiki">
   <a class="skip-story" href="#content">Skip to content</a>
   <header class="library-bar">
     <div class="library-inner">
       <div class="identity">
-        <button id="contents-toggle" type="button" aria-controls="contents" aria-expanded="false" aria-label="Contents">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
-        </button>
-        <a class="brand" href="index.html">
+        <a class="brand" href="index.html" aria-label="Blades Between Turns · Game site">
           <img width="58" height="55" src="../assets/kronika/insignia.svg" alt="">
           <span lang="en">Blades <small>Between Turns</small></span>
         </a>
@@ -35,25 +39,54 @@
       </div>
       <div class="lookup" role="search">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
-        <input id="query" type="search" role="combobox" aria-controls="results" aria-expanded="false" aria-autocomplete="list" aria-label="Search the wiki" placeholder="Search characters, spells and rules…" autocomplete="off" spellcheck="false">
+        <input id="query" type="search" role="combobox" aria-controls="results" aria-expanded="false" aria-autocomplete="list" aria-label="Search the wiki" placeholder="Characters, spells, rules…" autocomplete="off" spellcheck="false">
         <kbd aria-hidden="true">/</kbd>
         <div id="results" role="listbox" aria-label="Search results" hidden></div>
         <span class="read-out" id="search-status" role="status"></span>
       </div>
       <div class="library-links">
-        <a class="back-home" href="index.html"><span aria-hidden="true">←</span> Game site</a>
-        <a id="language" lang="pl" hreflang="pl" aria-label="Polski" href="../wiki.html">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>PL
-        </a>
+        <a class="back-home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Game site</a>
+        <a class="nav-cross" href="face-to-face.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Face to Face</a>
+        <details class="locale">
+          <summary aria-label="Change language">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
+            </svg>
+            EN <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 9 7 7 7-7"/></svg>
+          </summary>
+          <div class="language-list">
+            <span aria-current="true">English</span>
+            <a id="language" class="language-control" href="../wiki.html" lang="pl" hreflang="pl">Polski</a>
+          </div>
+        </details>
+        <button id="contents-toggle" class="menu-toggle" type="button" aria-controls="contents" aria-expanded="false" aria-label="Menu and contents">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
   <div class="library">
     <div class="veil" hidden></div>
-    <nav id="contents" aria-label="Contents"></nav>
+    <nav id="contents" aria-label="Contents">
+      <div class="page-switch" role="group" aria-label="Site navigation">
+        <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Game site</a>
+        <a href="face-to-face.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Face to Face</a>
+        <a href="#wiki" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>Wiki</a>
+      </div>
+    </nav>
     <main id="content" tabindex="-1">
       <noscript><h1>Game wiki · Blades Between Turns</h1><p>Enable JavaScript to read articles and search the wiki.</p></noscript>
     </main>
   </div>
+  <footer class="site-colophon">
+    <a class="brand" href="index.html" aria-label="Blades Between Turns · Game site">
+      <img width="58" height="55" src="../assets/kronika/insignia.svg" alt="">
+      <span lang="en">Blades <small>Between Turns</small></span>
+    </a>
+    <a href="index.html">Game site</a>
+    <a class="edition-link" href="face-to-face.html">Face to Face <span aria-hidden="true">→</span></a>
+    <a class="language-control" lang="pl" aria-label="Polski" href="../wiki.html" hreflang="pl">Polski</a>
+    <a class="top-link" href="#content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
 </body>
 </html>

@@ -77,12 +77,10 @@
   }
 
   function prepareHome(page) {
-    const menu = page.querySelector(".menu-toggle");
-    const nav = page.querySelector(".edition-nav");
-    const locale = page.querySelector(".locale");
-    const sections = [...nav.children].filter(link => link.getAttribute("href").startsWith("#")).map(link => ({
+    const sections = [...page.querySelectorAll('.edition-nav > a[href^="#"]')].map(link => ({
       link, target: document.querySelector(link.hash)
     })).reverse();
+    const mastDownload = page.querySelector(".mast-download");
 
     // Load the decorative backgrounds and figure sheet just before they scroll into view.
     const deferred = page.querySelectorAll("[data-defer-art]");
@@ -99,44 +97,18 @@
       deferred.forEach(section => section.removeAttribute("data-defer-art"));
     }
 
-    function setMenu(open) {
-      menu.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("is-open", open);
-      if (open) nav.querySelector("a").focus({ preventScroll: true });
-    }
-
-    menu.addEventListener("click", () => {
-      locale.open = false;
-      setMenu(!nav.classList.contains("is-open"));
-    });
-    document.addEventListener("click", event => {
-      if (!locale.contains(event.target)) locale.open = false;
-      if (nav.classList.contains("is-open") && !menu.contains(event.target)) setMenu(false);
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key !== "Escape") return;
-      if (locale.open) {
-        locale.open = false;
-        locale.querySelector("summary").focus();
-      } else if (nav.classList.contains("is-open")) {
-        setMenu(false);
-        menu.focus();
-      }
-    });
-    document.addEventListener("focusin", event => {
-      if (!locale.contains(event.target)) locale.open = false;
-      if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
-    });
-
     let active;
     function highlightSection() {
       const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       const current = bottom ? sections[0] : sections.find(item =>
-        item.target.getBoundingClientRect().top <= innerHeight * .32
+        item.target.getBoundingClientRect().top <= innerHeight * .32 &&
+        (item.link.hash !== "#blades-cycle" || getComputedStyle(item.link).display !== "none")
       );
       if (current && current !== active) {
         active?.link.removeAttribute("aria-current");
         current.link.setAttribute("aria-current", "location");
+        if (current.link.hash === "#blades-download") mastDownload.setAttribute("aria-current", "location");
+        else mastDownload.removeAttribute("aria-current");
         active = current;
       }
     }
@@ -270,7 +242,8 @@
     }
     const defaultScene = isAtlas ? "board3d" : "arena";
     const openingPhase = side => side === "light" ? 3 : 2;
-    const defaultPhase = openingPhase(firstSide);
+    const requestedPhase = roman.indexOf(query.get("phase"));
+    const defaultPhase = requestedPhase < 0 ? openingPhase(firstSide) : requestedPhase;
     const defaultTrial = "solstice";
     const byUnitId = new Map(book.units.map(unit => [unit.id, unit]));
     const pair = {};
@@ -372,6 +345,8 @@
 
     function renderStartingHealth() {
       const light = bonus[state.phase];
+      const rival = state.side === "light" ? pair.dark : pair.light;
+      find(".hp-link").hash = ["health", "formula", pair[state.side], rival, roman[state.phase]].join("/");
       for (const side of armies) {
         const {stats, details} = combatant(side);
         const amount = side === "light" ? light : 7 - light;
@@ -461,6 +436,9 @@
       find(".unit-origin").textContent = details.tag;
       find(".unit-name").textContent = details.name;
       find(".wiki-profile").hash = unit.id;
+      const versus = find(".unit-versus");
+      versus.hidden = !armies.includes(unit.side);
+      if (isAtlas && !versus.hidden) versus.href = siteNavigation.duelUrl(unit);
       find(".unit-lore").textContent = details.lore;
       find(".unit-weapon").textContent = details.weapon;
       find(".unit-copy").textContent = details.text;
@@ -546,6 +524,8 @@
     function setSelectionParams(url) {
       if (state.side !== defaultSide || query.has("side")) url.searchParams.set("side", state.side);
       else url.searchParams.delete("side");
+      if (state.phase !== openingPhase(state.side)) url.searchParams.set("phase", roman[state.phase]);
+      else url.searchParams.delete("phase");
       if (isAtlas) return;
       for (const side of armies) {
         if (pair[side] !== defaults[side]) url.searchParams.set(side, pair[side]);
@@ -598,6 +578,18 @@
       writeLocation(location.hash ? "landing" : "");
     }
 
+    // The translation can wrap differently above the reader's current section.
+    const readingPoints = all("main > section, .duel-lower, .phases, .unit-biography, .trial-brief, .site-colophon");
+    function readingPosition() {
+      const bar = find(".site-mast").getBoundingClientRect().bottom;
+      let point = -1, offset = Infinity;
+      readingPoints.forEach((element, index) => {
+        const distance = bar - element.getBoundingClientRect().top;
+        if (distance >= -12 && distance < offset) { point = index; offset = distance; }
+      });
+      return {point, offset, scroll: window.scrollY};
+    }
+
     page.addEventListener("click", event => {
       if (event.target.closest(".feature-duel")) {
         state.scene = "arena";
@@ -607,7 +599,7 @@
       if (languageLink) {
         if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
           try {
-            sessionStorage.setItem(languageVisit, JSON.stringify({ destination: languageLink.href, state, scroll: window.scrollY }));
+            sessionStorage.setItem(languageVisit, JSON.stringify({ destination: languageLink.href, state, ...readingPosition() }));
           } catch { /* The regular language link works when storage is disabled. */ }
         }
         return;
@@ -627,7 +619,9 @@
         state.scene = button.dataset.scene;
         renderScene();
       } else if (button.dataset.phase) {
-        state.phase = Number(button.dataset.phase); renderPhase();
+        state.phase = Number(button.dataset.phase);
+        renderPhase();
+        writeLocation();
       } else if (button.dataset.unit) {
         changeUnit(button.dataset.unit, true);
         writeLocation("unit-" + state.unit);
@@ -701,11 +695,11 @@
         selectCollection(byUnitId.get(unitId).side);
         changeUnit(unitId, false);
         if (!isAtlas) writeLocation();
-        find(".bestiary-chapter").scrollIntoView();
+        find(".bestiary-chapter").scrollIntoView({ behavior: "instant" });
       } else if (trialId !== fragment && trials.has(trialId)) {
         state.trial = trialId;
         renderTrial();
-        find(".trials-chapter").scrollIntoView();
+        find(".trials-chapter").scrollIntoView({ behavior: "instant" });
       }
     }
 
@@ -719,7 +713,13 @@
     renderLanguage();
     updateLanguageLinks();
     if (switchedLanguage && Number.isFinite(visit.scroll)) {
-      requestAnimationFrame(() => window.scrollTo({ top: visit.scroll, behavior: "instant" }));
+      document.fonts.ready.then(() => {
+        const point = readingPoints[visit.point];
+        const bar = find(".site-mast").getBoundingClientRect().bottom;
+        const top = point && Number.isFinite(visit.offset)
+          ? window.scrollY + point.getBoundingClientRect().top + visit.offset - bar : visit.scroll;
+        window.scrollTo({ top, behavior: "instant" });
+      });
     } else if (!switchedLanguage) {
       openLinkedEntry();
     }

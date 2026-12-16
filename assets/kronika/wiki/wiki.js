@@ -3,6 +3,8 @@
   const lang = document.documentElement.lang;
   const t = (pl, en) => lang === "pl" ? pl : en;
   const book = bladesBetweenTurnsCatalogue;
+  const duelTitle = t("Twarzą w twarz", "Face to Face");
+  const duelPage = $(".library-links .nav-cross").getAttribute("href");
   const assetBase = new URL("../", document.currentScript.src);
   const art = id => new URL(book.art[id], assetBase).href;
   const chapters = wikiChapters(t);
@@ -24,7 +26,7 @@
   const damage = u => u.attack === "copy" ? attacks.copy : u.attack === "area" ? `${u.force*6}/s` : u.force;
   const move = u => travel[u.movement] + (u.range ? ` · ${u.range}` : "");
   const cooldown = u => u.frames ? time(u.frames / 60) : attacks.copy;
-  const main = $("#content"), nav = $("#contents"), toggle = $("#contents-toggle");
+  const main = $("#content"), nav = $("#contents");
   const query = $("#query"), results = $("#results");
   const escape = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   const inline = s => escape(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\[([a-z0-9/-]+)\|([^\]]+)\]/g,'<a href="#$1">$2</a>');
@@ -70,16 +72,22 @@
   }
   function matchupTable(u) {
     const labels=t(["Wygrane","Remisy","Porażki"],["Wins","Draws","Losses"]);
+    function openPair(rival) {
+      const title = duelTitle + " · " + u.name + " / " + rival.name;
+      return `<a class="pair-link" href="${escape(siteNavigation.duelUrl(u, rival))}" aria-label="${title}" title="${title}">${icon("swords")}</a>`;
+    }
     return `<div class="table-wrap">
-      <table class="matchup">
+      <table class="matchup ${u.side}">
         <caption>${t("Bilans postaci","Record for")} · ${u.name}</caption>
         <thead><tr><th scope="col">${t("Rywal","Opponent")}</th>
           ${labels.map((label,i)=>`<th scope="col" class="result-${i}">${label}</th>`).join("")}
+          <th scope="col"><span class="read-out">${duelTitle}</span>${icon("swords")}</th>
         </tr></thead>
         <tbody>${u.results.map(([id,...scores])=>`<tr>
           <th scope="row">${nameLink(unitById.get(id))}</th>
           ${scores.map((score,i)=>`<td class="result-${i}">${score}</td>`).join("")}
-        </tr><tr class="meter" aria-hidden="true"><td colspan="4">
+          <td class="pair-cell">${openPair(unitById.get(id))}</td>
+        </tr><tr class="meter" aria-hidden="true"><td colspan="5">
           <div>${scores.map((score,i)=>`<span class="result-${i}" style="flex:${score}"></span>`).join("")}</div>
         </td></tr>`).join("")}</tbody>
       </table>
@@ -114,6 +122,7 @@
       : `<a href="#spells/summon">${icon("magic")}${t("Przyzwanie","Summon")}</a>`;
     return `<div class="profile-actions">${place}
       <a href="#health/formula/${u.id}">${icon("heart")}${t("Oblicz PŻ","Calculate HP")}</a>
+      ${u.results ? `<a href="${escape(siteNavigation.duelUrl(u))}">${icon("swords")}${duelTitle}</a>` : ""}
     </div>`;
   }
 
@@ -163,9 +172,9 @@
   const profiles = units.map(profile);
   const articles = [...chapters, ...profiles];
   const byId = new Map(articles.map(a => [a.id, a]));
-  nav.innerHTML = groups.map((group,i) => `<div class="nav-group${i===3?" upcoming":""}"><h2>${group}</h2>${chapters.filter(a => a.group === i).map(a =>
-    `<a href="#${a.id}">${icon(a.icon)}${a.id==="wiki" ? t("Strona główna","Wiki home") : a.title}</a>`).join("")}</div>`).join("") +
-    `<a class="revision" href="#modes/versions">Preview 3 · ${t("Wersje gry","Game versions")} ↗</a>`;
+  nav.insertAdjacentHTML("beforeend", groups.map((group,i) => `<div class="nav-group${i===3?" upcoming":""}"><h2>${group}</h2>${chapters.filter(a => a.group === i).map(a =>
+    `<a href="#${a.id}">${icon(a.icon)}${a.id==="wiki" ? t("Start wiki","Wiki home") : a.title}</a>`).join("")}</div>`).join("") +
+    `<a class="revision" href="#modes/versions">Preview 3 · ${t("Wersje gry","Game versions")} →</a>`);
   function gallery() {
     return `<div class="section-title">${caption("wiki/roster",t("Postacie","Characters"))}<a class="compare" href="#characters">${icon("compare")}${t("Porównaj statystyki","Compare stats")}</a></div>
       ${Object.entries(sides).map(([side,label],i)=>`<section class="faction ${side}">
@@ -200,7 +209,7 @@
       <img alt="" fetchpriority="high" src="${source}">
       <div class="banner-text"><div class="eyebrow">${landing ? "Blades Between Turns" : a.group===3 ? edition(a) : groups[a.group]}</div>
       <h1>${a.title}</h1><p>${a.lead}</p>
-      ${landing ? `<div class="quick"><a href="#start">${t("Pierwsze kroki","Getting started")} <span aria-hidden="true">→</span></a><a href="#controls">${icon("keys")}${t("Sterowanie","Controls")}</a></div>`:""}</div></div>`;
+      ${landing ? `<div class="quick"><a href="#start">${t("Pierwsze kroki","Getting started")} <span aria-hidden="true">→</span></a><a href="#controls">${icon("keys")}${t("Sterowanie","Controls")}</a></div>`:a.id==="duel" ? `<div class="quick"><a href="${duelPage}">${icon("swords")}${duelTitle}</a></div>`:""}</div></div>`;
   }
   function block(b) {
     if (Array.isArray(b)) return table(b);
@@ -462,7 +471,7 @@
   }
   query.oninput=search;
   query.onclick=()=>{ if (results.hidden) search(); };
-  query.onfocus=()=>{drawer(false);search();};
+  query.onfocus=()=>{siteNavigation.close();search();};
   query.onkeydown=e=>{
     if (e.key==="Escape") { e.preventDefault(); hideSearch(); query.blur(); return; }
     if (e.key==="Tab") hideSearch();
@@ -476,33 +485,23 @@
       results.querySelectorAll("a")[Math.max(cursor,0)]?.click();
     }
   };
-  function drawer(open) {
-    toggle.setAttribute("aria-expanded",open);
-    nav.classList.toggle("open",open);
-    $(".veil").hidden=!open;
-    main.inert=open;
-    if (open) {
-      const current=$('a[aria-current]',nav);
-      current.focus({preventScroll:true});
-      nav.scrollTop=current.offsetTop-nav.clientHeight/2;
-    }
-  }
-  toggle.onclick=()=>drawer(!nav.classList.contains("open"));
-  $(".veil").onclick=()=>drawer(false);
-  matchMedia("(max-width: 930px)").onchange=()=>drawer(false);
   document.addEventListener("keydown",e=>{
-    if (e.key==="Escape" && nav.classList.contains("open")) { drawer(false);toggle.focus(); }
     if (e.key==="/" && !e.ctrlKey && !e.altKey && !e.metaKey && !e.target.matches("input,select,textarea")) {
-      e.preventDefault();drawer(false);query.focus();query.select();
+      e.preventDefault();siteNavigation.close();query.focus();query.select();
     }
   });
   document.addEventListener("click",e=>{
     if (!e.target.closest(".lookup")) hideSearch();
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button!==0) return;
+    const language = e.target.closest(".language-control");
+    if (language) {
+      rememberReading(language.href);
+      return;
+    }
     const a=e.target.closest('a[href^="#"]');
     if (!a) return;
     if (results.contains(a)) { query.value=""; hideSearch(); }
-    drawer(false);
+    siteNavigation.close();
     if (a.hash===location.hash || a.hash==="#content") {
       e.preventDefault();
       show(a.hash==="#content" ? "" : location.hash.split("/")[1]);
@@ -537,11 +536,11 @@
   window.addEventListener("scroll",trackSection,{passive:true});
   window.addEventListener("resize",trackSection);
   function navigate() {
-    const [id,part,choice]=location.hash.slice(1).split("/");
+    const [id,part,choice,rival,phase]=location.hash.slice(1).split("/");
     const a=byId.get(id) || chapters[0];
     hideSearch();
-    drawer(false);
-    $("#language").hash=location.hash;
+    siteNavigation.close();
+    for (const control of document.querySelectorAll(".language-control")) control.hash=location.hash;
     if (active!==a) {
       active=a;
       document.title=`${a.title} · ${a.id==="wiki"?"":"Wiki · "}Blades Between Turns`;
@@ -551,25 +550,69 @@
       if (a.id==="board") atlas();
       if (a.id==="health") calculator();
       const key=a.unit?"characters":a.id;
-      for (const link of nav.querySelectorAll("a")) {
+      for (const link of nav.querySelectorAll(".nav-group a")) {
         if (link.hash==="#"+key) link.setAttribute("aria-current","page");
         else link.removeAttribute("aria-current");
       }
-      const current=$("[aria-current]",nav);
+      const current=$(".nav-group [aria-current]",nav);
       if (nav.clientHeight && (current.offsetTop<nav.scrollTop || current.offsetTop+current.offsetHeight>nav.scrollTop+nav.clientHeight)) {
         nav.scrollTop=current.offsetTop-nav.clientHeight/2;
       }
     }
-    if (a.id==="board" && part==="map" && unitAt.has(choice)) {
+    if (a.id==="board" && part==="map" && fields.some(field=>field.id===choice)) {
       $(`[data-field="${choice}"]`,main).click();
     }
     if (a.id==="health" && part==="formula" && unitById.has(choice)) {
       $("#fighter").value=choice;
+      if (unitById.has(rival)) $("#opponent").value=rival;
+      if (roman.includes(phase)) $("#field").value=String(10+roman.indexOf(phase));
       $("#fighter").dispatchEvent(new Event("change",{bubbles:true}));
     }
     show(part);
     trackSection();
   }
+  // Preserve the reader's place and tool settings on an explicit language switch.
+  const languageVisit = "bbt:language:wiki";
+  function rememberReading(destination) {
+    const top = $(".library-bar").getBoundingClientRect().bottom;
+    const entry = [...main.querySelectorAll("[data-part]")].findLast(el => el.getBoundingClientRect().top <= top+32);
+    const fields = Object.fromEntries([...main.querySelectorAll("select")].map(el=>[el.id, el.value]));
+    const visit = {
+      destination, fields, part: entry?.dataset.part,
+      offset: entry ? top-entry.getBoundingClientRect().top : 0, scroll: scrollY,
+      square: $('.tile[aria-pressed="true"]')?.dataset.field,
+      filter: $('.filters [aria-pressed="true"]')?.dataset.side,
+      order: $("#stats .direction")?.textContent
+    };
+    try { sessionStorage.setItem(languageVisit, JSON.stringify(visit)); } catch { /* The fragment still travels with the link. */ }
+  }
+  function resumeReading() {
+    let visit;
+    try {
+      visit = JSON.parse(sessionStorage.getItem(languageVisit));
+      sessionStorage.removeItem(languageVisit);
+    } catch { return; }
+    if (visit?.destination !== location.href) return;
+    for (const select of main.querySelectorAll("select")) {
+      const value = visit.fields[select.id];
+      if ([...select.options].some(option=>option.value===value)) {
+        select.value=value;
+        select.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+    }
+    if (visit.filter) {
+      [...main.querySelectorAll(".filters button")].find(b=>b.dataset.side===visit.filter)?.click();
+      const direction = $("#stats .direction");
+      if (direction && direction.textContent!==visit.order) direction.click();
+    }
+    if (visit.square) [...main.querySelectorAll(".tile")].find(b=>b.dataset.field===visit.square)?.click();
+    const entry = [...main.querySelectorAll("[data-part]")].find(e=>e.dataset.part===visit.part);
+    document.fonts.ready.then(()=>{
+      const top = $(".library-bar").getBoundingClientRect().bottom;
+      window.scrollTo({top:entry ? scrollY+entry.getBoundingClientRect().top-top+visit.offset : visit.scroll, behavior:"instant"});
+    });
+  }
   window.addEventListener("hashchange",navigate);
   navigate();
+  resumeReading();
 })();

@@ -6,8 +6,8 @@
   <title>Face to Face · Blades Between Turns</title>
   <meta name="description" content="Compare Light and Dark fighters in Blades Between Turns. Explore damage, cooldowns, results for 64 matchups and how the light cycle changes starting health.">
   <link rel="icon" type="image/svg+xml" href="../assets/kronika/insignia.svg">
-  <link rel="stylesheet" href="../assets/kronika/home.css?v=4">
-  <link rel="stylesheet" href="../assets/kronika/strona.css?v=3">
+  <link rel="stylesheet" href="../assets/kronika/home.css?v=5">
+  <link rel="stylesheet" href="../assets/kronika/strona.css?v=4">
   <meta name="theme-color" content="#090b13">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -35,11 +35,18 @@
             <span lang="en">Blades <small>Between Turns</small></span>
           </a>
           <nav class="edition-nav" id="navigation" aria-label="Game navigation">
+            <div class="page-switch" role="group" aria-label="Site navigation">
+              <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Game site</a>
+              <a href="#blades-landing" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Face to Face</a>
+              <a href="wiki.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>Wiki</a>
+            </div>
             <a href="#blades-landing" aria-current="location">Duel</a>
             <a href="#blades-gameplay">Gameplay</a>
+            <a class="nav-cycle" href="#blades-cycle">Light cycle</a>
             <a href="#blades-roster">Bestiary</a>
             <a href="#blades-trials">Trials</a>
             <a href="#blades-guide">What’s next</a>
+            <a class="nav-cross" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Game site</a>
             <a class="nav-wiki" href="wiki.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>Wiki</a>
             <a class="mobile-download" href="#blades-download">Download</a>
           </nav>
@@ -56,7 +63,7 @@
                 <a class="language-control" href="../twarza-w-twarz.html" lang="pl" hreflang="pl">Polski</a>
               </div>
             </details>
-            <a class="action mast-download" href="#blades-download">
+            <a class="action mast-download" href="#blades-download" aria-label="Download">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
               Download
             </a>
@@ -66,6 +73,7 @@
           </div>
         </div>
       </header>
+      <div class="veil" hidden></div>
       <main id="blades-main" tabindex="-1">
         <section class="duel-feature" aria-labelledby="duel-title">
           <div class="duel-poster" role="group" aria-labelledby="pick-side">
@@ -191,7 +199,7 @@
                 <span class="phase-light">Light <b>+3 HP</b></span>
                 <span class="phase-dark">Dark <b>+4 HP</b></span>
               </div>
-              <div class="rule-links"><a class="guide-link" href="wiki.html#health/formula">HP formula <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#light/cycle">Cycle rules <span aria-hidden="true">→</span></a><a class="guide-link" href="#blades-landing">Change fighters <span aria-hidden="true">→</span></a></div>
+              <div class="rule-links"><a class="guide-link hp-link" href="wiki.html#health/formula/manticore/valkyrie/III">HP formula <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#light/cycle">Cycle rules <span aria-hidden="true">→</span></a><a class="guide-link" href="#blades-landing">Change fighters <span aria-hidden="true">→</span></a></div>
             </div>
           </div>
         </section>
@@ -308,7 +316,7 @@
                     <div><dt data-copy="hitForce">Damage</dt><dd class="fact-force">4</dd></div>
                     <div><dt class="fact-travel-label">Move range</dt><dd class="fact-travel">3 squares</dd></div>
                   </dl>
-                  <div class="rule-links"><a class="wiki-profile" href="wiki.html#manticore">Full wiki profile <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#characters">Compare fighters <span aria-hidden="true">→</span></a></div>
+                  <div class="rule-links"><a class="wiki-profile" href="wiki.html#manticore">Full wiki profile <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#characters">Compare fighters <span aria-hidden="true">→</span></a><a class="guide-link unit-versus" href="#blades-landing"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>View matchup</a></div>
                 </div>
               </article>
             </div>
@@ -379,7 +387,7 @@
         </a>
         <a class="top-link" href="#blades-landing"><span data-copy="top">Back to top</span><span aria-hidden="true">↑</span></a>
         <a href="wiki.html">Wiki</a>
-        <a class="edition-link" href="index.html">Home <span aria-hidden="true">→</span></a>
+        <a class="edition-link" href="index.html">Game site <span aria-hidden="true">→</span></a>
         <a class="language-control" lang="pl" aria-label="Polski" href="../twarza-w-twarz.html" hreflang="pl">Polski</a>
       </footer>
       <dialog class="still-dialog" data-label="fullCapture" aria-label="Enlarged game screenshot">
@@ -430,7 +438,8 @@
   </div>
   <script src="../assets/kronika/katalog.js?v=4"></script>
   <script src="../assets/kronika/wiki/fighters.js?v=2"></script>
-  <script src="../assets/kronika/strona.js?v=5"></script>
+  <script src="../assets/kronika/nawigacja.js?v=1"></script>
+  <script src="../assets/kronika/strona.js?v=6"></script>
 
 </body>
 </html>

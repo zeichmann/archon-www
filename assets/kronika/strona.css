@@ -233,9 +233,6 @@
 .duel-page .phases .guide-link { font-size: 14px; letter-spacing: .04em; }
 .duel-page .phases .rule-links { gap: 0 16px; }
 
-@media (min-width: 1211px) and (max-width: 1300px) {
-  .edition-nav { gap: 1.8vw; letter-spacing: .075em; }
-}
 @media (min-width: 841px) and (max-width: 1160px) {
   .contender { --inset: 2vw; --size: 3.75vw; }
   [data-fighter-id="shapeshifter"] strong { font-size: 2.63vw; }
