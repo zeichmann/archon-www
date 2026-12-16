@@ -47,7 +47,7 @@
     });
   }
 
-  function prepareArmy(page) {
+  function prepareBoard(page, withArmy) {
     const paper = page.querySelector(".board-paper");
     const board = paper.querySelector(".board-marks");
     const fileLabels = paper.querySelector(".file-labels");
@@ -59,6 +59,7 @@
       marker(rankLabels, "", index + 1);
     });
     drawSquares(board, "square");
+    if (!withArmy) return null;
     marker(board, "route-line");
     marker(board, "destination");
     const moving = {};
@@ -143,8 +144,8 @@
     window.addEventListener("resize", highlightSection);
     highlightSection();
 
-    if (!reducedMotion.matches) {
-      const embers = page.querySelector(".embers");
+    const embers = page.querySelector(".embers");
+    if (embers && !reducedMotion.matches) {
       for (let i = 0; i < 29; i++) {
         const spark = document.createElement("i");
         spark.style.left = (i * 13 % 61) + "%";
@@ -252,7 +253,7 @@
     const key = page.id === "bbt-atlas" ? "atlas" : "duel";
     const isAtlas = key === "atlas";
     const defaultSide = isAtlas ? "light" : "dark";
-    const defaults = { light: "valkyrie", dark: "sorceress", elemental: "elemental-air" };
+    const defaults = { light: "valkyrie", dark: isAtlas ? "sorceress" : "manticore", elemental: "elemental-air" };
     const query = new URLSearchParams(location.search);
     const firstSide = armies.includes(query.get("side")) ? query.get("side") : defaultSide;
     const lang = document.documentElement.lang;
@@ -269,11 +270,19 @@
     }
     const defaultScene = isAtlas ? "board3d" : "arena";
     const openingPhase = side => side === "light" ? 3 : 2;
-    const defaultPhase = isAtlas ? openingPhase(firstSide) : 0;
-    const defaultTrial = isAtlas ? "solstice" : "return";
+    const defaultPhase = openingPhase(firstSide);
+    const defaultTrial = "solstice";
+    const byUnitId = new Map(book.units.map(unit => [unit.id, unit]));
+    const pair = {};
+    if (!isAtlas) {
+      for (const side of armies) {
+        const requested = byUnitId.get(query.get(side));
+        pair[side] = requested?.side === side ? requested.id : defaults[side];
+      }
+    }
     const state = {
       lang,
-      moved: false, side: firstSide, arena: false, group: firstSide, unit: defaults[firstSide],
+      moved: false, side: firstSide, group: firstSide, unit: pair[firstSide] || defaults[firstSide],
       study: "portrait", selections: {},
       scene: defaultScene, phase: defaultPhase, trial: defaultTrial
     };
@@ -282,23 +291,18 @@
     const word = name => book.words[name][state.lang === "en" ? 1 : 0];
     const track = find(".portrait-track");
     const unitTabs = all(".portrait-tab");
-    const byUnitId = new Map(book.units.map(unit => [unit.id, unit]));
     const trials = new Map(book.trials.map(trial => [trial.id, trial]));
     const sun = find(".sun-chapter");
     const dialog = find(".still-dialog");
     const artDialog = find(".art-dialog");
     const collection = group => group === "all" ? book.units : book.units.filter(unit => unit.side === group);
     const unitButton = id => unitTabs.find(button => button.dataset.unit === id);
-    const mover = isAtlas ? prepareArmy(page) : null;
+    const mover = prepareBoard(page, isAtlas);
     const phaseButtons = all("button[data-phase]");
     phaseButtons.forEach((button, i) => button.style.setProperty("--tone", phaseColours[i]));
-    const showSlides = isAtlas ? prepareSlideshow(dialog, word) : null;
-    if (isAtlas) {
-      prepareHome(page);
-      prepareZoom(artDialog);
-    } else {
-      drawSquares(find(".sun-grid"), "sun-square");
-    }
+    const showSlides = prepareSlideshow(dialog, word);
+    prepareHome(page);
+    prepareZoom(artDialog);
     all("img[data-art]").forEach(im => imageFor(im, im.dataset.art));
 
     function showChoice(buttons, dataName, selection) {
@@ -323,24 +327,60 @@
         find(".board-paper").setAttribute("aria-label", word("boardLabel") + ". " + note);
         return;
       }
-      page.dataset.view = state.arena ? "arena" : "portraits";
-      find(".duel-poster").hidden = state.arena;
-      find(".arena-still").hidden = !state.arena;
-      all("[data-pick]").forEach(button => {
-        const army = button.dataset.pick;
-        const unit = army === "light" ? "valkyrie" : "manticore";
-        button.setAttribute("aria-pressed", String(army === state.side));
-        button.querySelector("strong").textContent = byUnitId.get(unit)[state.lang].name;
-      });
-      const fighter = byUnitId.get(state.side === "light" ? "valkyrie" : "manticore")[state.lang];
-      find(".duel-credit").textContent = fighter.name + " / " + word(state.side);
-      find(".fighter-copy h2").textContent = word(state.side + "Title");
-      find(".fighter-description").textContent = word(state.side + "Tip");
-      find(".arena-link").setAttribute("aria-pressed", String(state.arena));
-      find(".arena-action").textContent = word(state.arena ? "backFighters" : "showArena");
-      find(".arena-arrow").textContent = state.arena ? "↶" : "↗";
-      const face = find(".portrait-" + state.side + " img");
-      find(".arena-thumb").style.backgroundImage = state.arena ? 'url("' + face.src + '")' : "";
+      renderMatchup();
+    }
+
+    // Only the two armies have matchup records. A summoned elemental is a separate bestiary entry.
+    function combatant(side) {
+      const unit = byUnitId.get(pair[side]);
+      const stats = unit.id === "shapeshifter" ? byUnitId.get(pair.light) : unit;
+      return { unit, stats, details: unit[lang] };
+    }
+
+    function renderMatchup() {
+      showChoice(all("[data-pick]"), "pick", state.side);
+      for (const side of armies) {
+        const {unit, stats, details} = combatant(side);
+        const timing = wikiStats[stats.id];
+        const panel = find("." + side + "-pick");
+        panel.dataset.fighterId = unit.id;
+        imageFor(panel.querySelector(".fighter-art"), unit.id);
+        panel.querySelector("strong").textContent = details.name;
+        panel.querySelector(".fighter-health").textContent = stats.health;
+        panel.querySelector(".fighter-damage").textContent = timing.attack === "area" ? stats.force * 6 + "/s" : stats.force;
+        panel.querySelector(".fighter-cooldown").textContent = (timing.frames / 60).toLocaleString(lang, {maximumFractionDigits: 2}) + " s";
+        find(".score-" + side + " dt").textContent = details.name;
+      }
+      const {unit, details} = combatant(state.side);
+      find(".duel-credit").textContent = details.name + " · " + word(state.side);
+      find(".fighter-copy h2").textContent = details.weapon;
+      find(".fighter-description").textContent = details.duelTip;
+      find(".fighter-profile").hash = unit.id;
+      find(".matchup-link").hash = unit.id + "/matchups";
+
+      // The fixed AI sample is independent of the board's interactive light cycle.
+      const [,wins,draws,losses] = wikiStats[pair.light].results.find(([id]) => id === pair.dark);
+      const total = wins + draws + losses;
+      find(".score-light dd").textContent = wins;
+      find(".score-draw dd").textContent = draws;
+      find(".score-dark dd").textContent = losses;
+      const bar = find(".score-track");
+      bar.style.setProperty("--wins", (100 * wins / total) + "%");
+      bar.style.setProperty("--draws-end", (100 * (wins + draws) / total) + "%");
+      renderStartingHealth();
+    }
+
+    function renderStartingHealth() {
+      const light = bonus[state.phase];
+      for (const side of armies) {
+        const {stats, details} = combatant(side);
+        const amount = side === "light" ? light : 7 - light;
+        const row = find(".start-" + side);
+        row.querySelector("dt").textContent = details.name;
+        const total = document.createElement("strong");
+        total.textContent = (stats.health + amount) + (lang === "pl" ? " PŻ" : " HP");
+        row.querySelector("dd").replaceChildren(stats.health + " + " + amount + " = ", total);
+      }
     }
 
     function renderScene() {
@@ -359,10 +399,7 @@
       readout.style.setProperty("--advantage", (light / 7 * 100) + "%");
       find(".phase-light b").textContent = "+" + light + " " + hp;
       find(".phase-dark b").textContent = "+" + (7 - light) + " " + hp;
-      if (!isAtlas) {
-        const label = word("phase") + " " + roman[state.phase];
-        find(".sun-grid").setAttribute("aria-label", word("boardLabel") + ". " + label + ". " + word("powerPoints"));
-      }
+      if (!isAtlas) renderStartingHealth();
     }
 
     function revealUnit(smooth = false) {
@@ -439,6 +476,11 @@
       find(".unit-count").textContent = details.name + " · " + (index + 1) + " / " + pool.length;
       renderStudy(unit);
       revealUnit(smooth);
+      if (!isAtlas && armies.includes(unit.side) && (unit.side !== state.side || pair[unit.side] !== unit.id)) {
+        state.side = unit.side;
+        pair[unit.side] = unit.id;
+        renderHero();
+      }
     }
 
     function enlargeArt() {
@@ -501,11 +543,19 @@
       renderUnit(smooth);
     }
 
+    function setSelectionParams(url) {
+      if (state.side !== defaultSide || query.has("side")) url.searchParams.set("side", state.side);
+      else url.searchParams.delete("side");
+      if (isAtlas) return;
+      for (const side of armies) {
+        if (pair[side] !== defaults[side]) url.searchParams.set(side, pair[side]);
+        else url.searchParams.delete(side);
+      }
+    }
+
     function updateLanguageLinks() {
       const target = new URL(alternatePage);
-      if (state.side !== defaultSide || new URL(location.href).searchParams.has("side")) {
-        target.searchParams.set("side", state.side);
-      }
+      setSelectionParams(target);
       target.hash = location.hash;
       all(".language-control").forEach(link => { link.href = target.href; });
     }
@@ -513,7 +563,7 @@
     function writeLocation(fragment) {
       const url = new URL(location.href);
       if (fragment) url.hash = "blades-" + fragment;
-      if (state.side !== defaultSide || url.searchParams.has("side")) url.searchParams.set("side", state.side);
+      setSelectionParams(url);
       url.searchParams.delete("lang");
       try { history.replaceState(null, "", url); } catch { /* Embedded file viewers may restrict URL changes. */ }
       updateLanguageLinks();
@@ -524,20 +574,28 @@
       const pool = collection(group);
       const previous = state.selections[group];
       const eligible = id => pool.some(unit => unit.id === id);
-      if (armies.includes(group) && state.side !== group) {
+      if (isAtlas && armies.includes(group) && state.side !== group) {
         state.side = group;
         state.moved = false;
-        if (isAtlas) {
-          state.phase = openingPhase(group);
-          renderPhase();
-        }
+        state.phase = openingPhase(group);
+        renderPhase();
         renderHero();
         writeLocation();
       }
       state.group = group;
-      if (eligible(previous)) state.unit = previous;
+      if (pair[group]) state.unit = pair[group];
+      else if (eligible(previous)) state.unit = previous;
       else if (!eligible(state.unit)) state.unit = defaults[group] || pool[0].id;
       renderUnit();
+    }
+
+    function chooseFighter(side, direction) {
+      const pool = collection(side);
+      const index = pool.findIndex(unit => unit.id === pair[side]);
+      state.selections[state.group] = state.unit;
+      state.group = side;
+      changeUnit(pool[(index + direction + pool.length) % pool.length].id, false);
+      writeLocation(location.hash ? "landing" : "");
     }
 
     page.addEventListener("click", event => {
@@ -556,13 +614,15 @@
       }
       const button = event.target.closest("button");
       if (!button) return;
-      if (button.dataset.realm || button.dataset.pick || button.dataset.group) {
-        selectCollection(button.dataset.realm || button.dataset.pick || button.dataset.group);
+      if (button.dataset.pick || button.dataset.fighter) {
+        chooseFighter(button.dataset.pick || button.dataset.fighter, Number(button.dataset.direction || 0));
+      } else if (button.dataset.realm || button.dataset.group) {
+        selectCollection(button.dataset.realm || button.dataset.group);
         if (button.dataset.group) writeLocation("unit-" + state.unit);
       } else if (button.matches(".move-link")) {
         state.moved = !state.moved; renderHero();
       } else if (button.matches(".arena-link")) {
-        state.arena = !state.arena; renderHero();
+        showSlides("arena");
       } else if (button.dataset.scene) {
         state.scene = button.dataset.scene;
         renderScene();
@@ -591,10 +651,7 @@
       } else if (button.matches(".show-game")) {
         showSlides("board3d", true);
       } else if (button.matches(".enlarge-capture")) {
-        if (showSlides) return showSlides(state.scene);
-        imageFor(find(".large-still"), state.scene, word(state.scene + "Alt"));
-        find(".large-caption").textContent = word(state.scene + "Caption");
-        dialog.showModal(); return;
+        showSlides(state.scene);
       } else if (button.matches(".close-capture")) {
         dialog.close(); return;
       } else { return; }
@@ -619,7 +676,6 @@
     function restoreLanguageVisit(value) {
       if (!value || typeof value !== "object") return;
       state.moved = value.moved === true;
-      state.arena = value.arena === true;
       state.side = armies.includes(value.side) ? value.side : defaultSide;
       const pastUnit = byUnitId.get(value.unit);
       state.group = groups.includes(value.group) ? value.group : pastUnit?.side || state.side;
@@ -644,6 +700,7 @@
       if (unitId !== fragment && byUnitId.has(unitId)) {
         selectCollection(byUnitId.get(unitId).side);
         changeUnit(unitId, false);
+        if (!isAtlas) writeLocation();
         find(".bestiary-chapter").scrollIntoView();
       } else if (trialId !== fragment && trials.has(trialId)) {
         state.trial = trialId;
