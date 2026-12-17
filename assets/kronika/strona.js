@@ -492,7 +492,11 @@
     function renderTrial() {
       const trial = trials.get(state.trial);
       showChoice(all("[data-trial]"), "trial", trial.id);
-      imageFor(find(".trial-illustration"), trial.art || trial.id);
+      const illustration = find(".trial-illustration");
+      const key = trial.art || trial.id;
+      // Keep the selected trial when its image is still waiting for the viewport.
+      if (illustration.hasAttribute("data-src")) illustration.dataset.src = art[key];
+      else imageFor(illustration, key);
       find(".trial-brief").dataset.scenario = trial.id;
       find(".trial-location").textContent = [word(trial.side), trial.limit + " " + word(trial.limit < 5 ? "trialLimit" : "trialLong"), trial.target.join(" / ")].join(" · ");
       find(".trial-link").hash = "trials/" + trial.id;
