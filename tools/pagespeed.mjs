@@ -11,12 +11,14 @@ const pages = {
 };
 const categories = ["performance", "accessibility", "best-practices", "seo"];
 const { values } = parseArgs({ options: {
+  "compare-home": { type: "boolean" },
   check: { type: "boolean" }, lighthouse: { type: "boolean" }, mobile: { type: "boolean" },
 } });
 
 async function checkPages() {
   const available = [];
   for (const [id, path] of Object.entries(pages)) {
+    if (values["compare-home"] && id !== "home" && id !== "enhome") continue;
     const url = origin + path;
     try {
       const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(30000) });
@@ -79,7 +81,59 @@ async function startLighthouse() {
   };
 }
 
+async function audit(engine, source, output, { id, url }, mode, prefix = "") {
+  const report = await engine.measure(url, mode);
+  if (report?.runtimeError) throw Error(report.runtimeError.code);
+  const settings = report?.configSettings;
+  const device = settings?.formFactor ?? settings?.emulatedFormFactor;
+  if (report?.finalUrl !== url || device !== mode) {
+    throw Error("Missing report, unexpected URL or device");
+  }
+  const scores = categories.map(key => report.categories?.[key]?.score);
+  if (!scores.every(Number.isFinite)) throw Error("Incomplete scores");
+  const lcp = report.audits["largest-contentful-paint"]?.numericValue;
+  const tbt = report.audits["total-blocking-time"]?.numericValue;
+  await writeFile(join(output, `${prefix}${id}-${mode}.json`), JSON.stringify(report));
+  console.log(source, mode, id, scores.map(v => Math.round(v * 100)).join("/"),
+    Number.isFinite(lcp) ? `LCP ${Math.round(lcp)} ms` : "LCP unavailable",
+    Number.isFinite(tbt) ? `TBT ${Math.round(tbt)} ms` : "TBT unavailable");
+  return { id, score: Math.round(scores[0] * 100), lcp, tbt };
+}
+
+// In two independent Chrome sessions each language occupies every slot
+// exactly once, including the first load after browser startup.
+async function compareHome(targets, output) {
+  if (targets.length !== 2) throw Error("Both home pages must pass the site check.");
+  const [pl, en] = targets;
+  const results = [];
+  for (const order of [[en, pl, pl, en], [pl, en, en, pl]]) {
+    const engine = await startLighthouse();
+    try {
+      for (const page of order) {
+        const prefix = `${results.length + 1}-`;
+        const result = await audit(engine, "lighthouse", output, page, "mobile", prefix);
+        if (!Number.isFinite(result.lcp) || !Number.isFinite(result.tbt)) throw Error("Missing timing data");
+        results.push(result);
+      }
+    } finally {
+      await engine.close();
+    }
+  }
+  for (const { id } of targets) {
+    const samples = results.filter(r => r.id === id);
+    const median = key => {
+      const [, low, high] = samples.map(r => r[key]).sort((a, b) => a - b);
+      return (low + high) / 2;
+    };
+    console.log("Mobile median", id, median("score"),
+      `LCP ${Math.round(median("lcp"))} ms`, `TBT ${Math.round(median("tbt"))} ms`);
+  }
+}
+
 async function run() {
+  if (values["compare-home"] && !values.lighthouse) {
+    throw Error("Use --lighthouse --compare-home for a local PL/EN mobile comparison.");
+  }
   const targets = await checkPages();
   if (values.check || !targets.length) return;
   if (!values.lighthouse && !process.env.PAGESPEED_API_KEY?.trim()) {
@@ -88,27 +142,16 @@ async function run() {
   const source = values.lighthouse ? "lighthouse" : "pagespeed";
   const output = await mkdtemp(join(tmpdir(), `archon-${source}-`));
   console.log(`Reports (${source}): ${output}`);
+  if (values["compare-home"]) return compareHome(targets, output);
   const engine = values.lighthouse ? await startLighthouse() : { measure: pageSpeed };
   try {
     for (const mode of values.mobile ? ["mobile"] : ["mobile", "desktop"]) {
-      for (const { id, url } of targets) {
+      for (const page of targets) {
         try {
-          const report = await engine.measure(url, mode);
-          if (report?.runtimeError) throw Error(report.runtimeError.code);
-          const settings = report?.configSettings;
-          const device = settings?.formFactor ?? settings?.emulatedFormFactor;
-          if (report?.finalUrl !== url || device !== mode) {
-            throw Error("Missing report, unexpected URL or device");
-          }
-          const scores = categories.map(key => report.categories?.[key]?.score);
-          if (!scores.every(Number.isFinite)) throw Error("Incomplete scores");
-          const lcp = report.audits["largest-contentful-paint"]?.numericValue;
-          await writeFile(join(output, `${id}-${mode}.json`), JSON.stringify(report));
-          console.log(source, mode, id, scores.map(v => Math.round(v * 100)).join("/"),
-            Number.isFinite(lcp) ? `LCP ${Math.round(lcp)} ms` : "LCP unavailable");
+          await audit(engine, source, output, page, mode);
         } catch (error) {
           if (error instanceof AccessError) throw error;
-          console.error(source, mode, url, error.cause?.code ?? error.message);
+          console.error(source, mode, page.url, error.cause?.code ?? error.message);
           process.exitCode = 1;
         }
       }

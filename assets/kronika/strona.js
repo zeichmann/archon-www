@@ -285,7 +285,6 @@
     phaseButtons.forEach((button, i) => button.style.setProperty("--tone", phaseColours[i]));
     const showSlides = prepareSlideshow(dialog, word);
     prepareZoom(artDialog);
-    all("img[data-art]").forEach(im => imageFor(im, im.dataset.art));
 
     function showChoice(buttons, dataName, selection) {
       buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset[dataName] === selection)));
@@ -502,6 +501,7 @@
     }
 
     function renderLanguage() {
+      all("img[data-art]").forEach(im => imageFor(im, im.dataset.art));
       page.lang = state.lang;
       if (page.dataset.label) page.setAttribute("aria-label", word(page.dataset.label));
       all("[data-copy]").forEach(el => {
@@ -724,8 +724,15 @@
     // Position deep links and restored language visits using real chapter heights.
     if (location.hash || switchedLanguage) page.classList.add("linked-view");
     if (switchedLanguage) restoreLanguageVisit(visit.state);
-    renderLanguage();
-    updateLanguageLinks();
+    // The landing pages ship with the default gallery, roster and trial
+    // already rendered in their own language. Keep those nodes intact.
+    if (isAtlas && !switchedLanguage && !location.search && !location.hash) {
+      renderHero();
+      renderPhase();
+    } else {
+      renderLanguage();
+      updateLanguageLinks();
+    }
     if (switchedLanguage && Number.isFinite(visit.scroll)) {
       document.fonts.ready.then(() => {
         const point = readingPoints[visit.point];

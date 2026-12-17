@@ -431,10 +431,21 @@ main:focus { outline: none; }
   .bbt-page:not(.linked-view, :has(:target)) main > :where(.chapter, .sun-chapter, .next-edition, .download-chapter) {
     content-visibility: auto;
   }
+  #bbt-atlas:not(.linked-view, :has(:target)) .site-colophon {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--footer-depth, 52px);
+  }
   .chapter, .sun-chapter, .next-edition, .download-chapter {
     contain-intrinsic-block-size: auto 600px;
   }
   .bestiary-chapter { contain-intrinsic-block-size: auto 900px; }
+}
+/* The gallery starts below the fold on these screens. A fragment, focus
+   or restored reading position always takes precedence over first paint. */
+@media screen and (max-width: 570px) and (max-height: 940px) and (min-aspect-ratio: 2/5) {
+  .opening-view #bbt-atlas:not(.linked-view, :focus-within, :has(:target)) main > :where(.chapter, .sun-chapter, .next-edition, .download-chapter) {
+    content-visibility: hidden;
+  }
 }
 @media screen and (max-width: 840px) {
   .sun-chapter { contain-intrinsic-block-size: auto 1050px; }
@@ -1118,6 +1129,7 @@ dialog::backdrop { background: #05060bec; }
   .trial-index button { min-width: 0; }
   .unit-vitals { gap: 16px; }
   .unit-vitals dt { font-size: 13px; letter-spacing: .02em; }
+  #bbt-atlas .site-colophon { --footer-depth: 88px; }
   .site-colophon { font-size: 14px; letter-spacing: .035em; gap: 0 18px; padding-block: 18px; }
   .site-colophon .top-link { width: 100%; }
   .large-caption { min-height: 4.35em; }

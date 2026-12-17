@@ -35,6 +35,16 @@ node tools/pagespeed.mjs --lighthouse
 Opcja `--mobile` działa również w tym trybie. Wyniki Lighthouse zależą od obciążenia komputera.
 Przy dużym rozrzucie powtórz serię i porównaj mediany czasów.
 
+### Porównanie polskiej i angielskiej strony głównej na telefonie
+
+```sh
+node tools/pagespeed.mjs --lighthouse --compare-home
+```
+
+Skrypt otwiera dwie osobne sesje Chrome. W pierwszej mierzy strony w kolejności EN, PL, PL, EN, w drugiej PL, EN, EN, PL.
+Oba języki trafiają dzięki temu na każdą pozycję dokładnie raz. Po ośmiu pomiarach skrypt podaje mediany oceny wydajności, LCP i czasu blokowania głównego wątku (TBT).
+Numer na początku nazwy pliku oznacza kolejność pomiaru. Jeśli próba się nie powiedzie, skrypt nie wylicza median z niepełnej serii.
+
 ## Odczyt wyników
 
 Skrypt wypisuje źródło, urządzenie, identyfikator strony i cztery oceny w kolejności wydajność, dostępność, dobre praktyki i SEO.
