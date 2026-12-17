@@ -6,6 +6,9 @@
   <title>Twarzą w twarz · Blades Between Turns</title>
   <meta name="description" content="Porównaj postacie Światłości i Ciemności w Blades Between Turns. Sprawdź obrażenia, czas odnowienia, wyniki 64 par i wpływ cyklu światła na zdrowie.">
   <link rel="icon" type="image/svg+xml" href="assets/kronika/insignia.svg">
+  <link rel="preload" href="assets/fonts/BarlowSemiCondensed-SemiBold-pl-en.woff2" as="font" fetchpriority="high" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Cinzel-SemiBold-pl-en.woff2" as="font" fetchpriority="high" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/CrimsonPro-Regular-pl-en.woff2" as="font" fetchpriority="high" type="font/woff2" crossorigin>
   <script>
     if (!location.search) {
       // Bind the preloaded pair as soon as the parser reaches the end of the
@@ -29,10 +32,7 @@
     }
   </script>
   <link rel="stylesheet" href="assets/kronika/home.css?v=10">
-  <link rel="stylesheet" href="assets/kronika/strona.css?v=6">
-  <link rel="preload" href="assets/fonts/BarlowSemiCondensed-SemiBold-pl-en.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Cinzel-SemiBold-pl-en.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/CrimsonPro-Regular-pl-en.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/kronika/strona.css?v=7">
   <meta name="theme-color" content="#090b13">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
@@ -156,8 +156,8 @@
                 </div>
                 <div class="rule-links">
                   <button type="button" class="arena-link guide-link" aria-haspopup="dialog">Zobacz arenę<svg aria-hidden="true" width="17" height="22" viewBox="0 0 19 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5 16 5.5M10 5.5h6v6M9 18.5H3v-6"/></svg></button>
-                  <a class="guide-link fighter-profile" href="wiki.html#manticore">Karta w wiki <span aria-hidden="true">→</span></a>
-                  <a class="guide-link" href="#blades-cycle">Premia pola <span aria-hidden="true">→</span></a>
+                  <a class="guide-link fighter-profile" href="wiki.html#manticore">Karta w wiki <span class="link-arrow" aria-hidden="true"></span></a>
+                  <a class="guide-link" href="#blades-cycle">Premia pola <span class="link-arrow" aria-hidden="true"></span></a>
                 </div>
               </div>
               <div class="duel-results">
@@ -171,7 +171,7 @@
                   <div class="score-track" aria-hidden="true"></div>
                 </div>
                 <p>W 12 walkach na trzech arenach komputer sterował obiema postaciami. Każda zaczynała z pełnym zdrowiem. Po 60 s bez zwycięzcy zapisywano remis.</p>
-                <a class="guide-link matchup-link" href="wiki.html#manticore/matchups">Wyniki z innymi rywalami <span aria-hidden="true">→</span></a>
+                <a class="guide-link matchup-link" href="wiki.html#manticore/matchups">Wyniki z innymi rywalami <span class="link-arrow" aria-hidden="true"></span></a>
               </div>
             </div>
           </div>
@@ -182,7 +182,7 @@
               <p class="eyebrow">Rozgrywka</p>
               <h2 id="blades-gameplay-title">Walka na arenie</h2>
               <p>Wejdź na pole rywala, by rozpocząć pojedynek. Na arenie poruszasz się i celujesz w ośmiu kierunkach. Pełny kryształ blokuje ruch i zwykłe pociski. Półprzezroczysty zmniejsza o połowę prędkość postaci i pocisków, a zanikający otwiera drogę.</p>
-              <div class="rule-links"><a class="guide-link" href="wiki.html#duel/attacks">Rodzaje ataku <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#duel/crystals">Kryształy <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#controls">Sterowanie <span aria-hidden="true">→</span></a></div>
+              <div class="rule-links"><a class="guide-link" href="wiki.html#duel/attacks">Rodzaje ataku <span class="link-arrow" aria-hidden="true"></span></a><a class="guide-link" href="wiki.html#duel/crystals">Kryształy <span class="link-arrow" aria-hidden="true"></span></a><a class="guide-link" href="wiki.html#controls">Sterowanie <span class="link-arrow" aria-hidden="true"></span></a></div>
               <div class="chapter-choices" role="group" data-label="views" aria-label="Kadry z gry">
                 <button type="button" data-scene="board3d" data-copy="scene3d" aria-pressed="false">Plansza 3D</button>
                 <button type="button" data-scene="board2d" data-copy="scene2d" aria-pressed="false">Plansza 2D</button>
@@ -230,7 +230,7 @@
                 <span class="phase-light">Światłość <b>+3 PŻ</b></span>
                 <span class="phase-dark">Ciemność <b>+4 PŻ</b></span>
               </div>
-              <div class="rule-links"><a class="guide-link hp-link" href="wiki.html#health/formula/manticore/valkyrie/III">Jak liczyć PŻ <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#light/cycle">Zasady cyklu <span aria-hidden="true">→</span></a><a class="guide-link" href="#blades-landing">Zmień parę <span aria-hidden="true">→</span></a></div>
+              <div class="rule-links"><a class="guide-link hp-link" href="wiki.html#health/formula/manticore/valkyrie/III">Jak liczyć PŻ <span class="link-arrow" aria-hidden="true"></span></a><a class="guide-link" href="wiki.html#light/cycle">Zasady cyklu <span class="link-arrow" aria-hidden="true"></span></a><a class="guide-link" href="#blades-landing">Zmień parę <span class="link-arrow" aria-hidden="true"></span></a></div>
             </div>
           </div>
         </section>
@@ -347,7 +347,7 @@
                     <div><dt data-copy="hitForce">Obrażenia</dt><dd class="fact-force">4</dd></div>
                     <div><dt class="fact-travel-label">Zasięg ruchu</dt><dd class="fact-travel">3 pola</dd></div>
                   </dl>
-                  <div class="rule-links"><a class="wiki-profile" href="wiki.html#manticore">Pełna karta w wiki <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#characters">Porównaj postacie <span aria-hidden="true">→</span></a><a class="guide-link unit-versus" href="#blades-landing"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Pokaż pojedynek</a></div>
+                  <div class="rule-links"><a class="wiki-profile" href="wiki.html#manticore">Pełna karta w wiki <span class="link-arrow" aria-hidden="true"></span></a><a class="guide-link" href="wiki.html#characters">Porównaj postacie <span class="link-arrow" aria-hidden="true"></span></a><a class="guide-link unit-versus" href="#blades-landing"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l4 1 13 16M21 3l-4 1L4 20M3 3l1 4 5 4M21 3l-1 4-5 4M3 14l7 7m4 0 7-7"/></svg>Pokaż pojedynek</a></div>
                 </div>
               </article>
             </div>
@@ -374,7 +374,7 @@
                   <p class="trial-location">Światłość · 3 ruchy · E5</p>
                   <h3 class="trial-name">Przesilenie</h3>
                   <p class="trial-description">Odbij E5 w ciągu trzech swoich ruchów. Potem utrzymaj je przez cztery kolejne tury obu stron łącznie. Masz jedno Odwrócenie czasu.</p>
-                  <a class="guide-link trial-link" href="wiki.html#trials/solstice">Układ figur i zasady <span aria-hidden="true">→</span></a>
+                  <a class="guide-link trial-link" href="wiki.html#trials/solstice">Układ figur i zasady <span class="link-arrow" aria-hidden="true"></span></a>
                 </figcaption>
               </figure>
             </div>
@@ -393,7 +393,7 @@
             </div>
             <div class="board-settings">
               <p>W pojedynkach epickich i legendarnych żywioły wchodzą w reakcje. Ogień i lód tworzą parę, która spowalnia postacie.</p>
-              <a class="guide-link" href="wiki.html#elements">Żywioły i kryształy <span aria-hidden="true">→</span></a>
+              <a class="guide-link" href="wiki.html#elements">Żywioły i kryształy <span class="link-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
         </section>
@@ -409,7 +409,7 @@
             <p class="build-line" data-copy="requirements">Windows 10 22H2 lub Windows 11 (x64) · EXE · 960 MiB</p>
             <p class="build-line" data-copy="version">Wersja 0.1.0-preview.3 · 2,23 GiB po instalacji</p>
             <a class="checksum-link" data-checksum data-copy="checksum" href="https://github.com/zeichmann/archon-www/releases/download/windows-0.1.0-preview.3/BladesBetweenTurns-Setup-Windows-x64.exe.sha256">Suma kontrolna SHA-256</a>
-            <div class="rule-links"><a class="guide-link" href="wiki.html#modes/online">Gra online <span aria-hidden="true">→</span></a><a class="guide-link" href="wiki.html#modes/versions">Porównaj wersje <span aria-hidden="true">→</span></a></div>
+            <div class="rule-links"><a class="guide-link" href="wiki.html#modes/online">Gra online <span class="link-arrow" aria-hidden="true"></span></a><a class="guide-link" href="wiki.html#modes/versions">Porównaj wersje <span class="link-arrow" aria-hidden="true"></span></a></div>
           </div>
         </section>
       </main>
