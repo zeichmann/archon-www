@@ -724,10 +724,13 @@
     // Position deep links and restored language visits using real chapter heights.
     if (location.hash || switchedLanguage) page.classList.add("linked-view");
     if (switchedLanguage) restoreLanguageVisit(visit.state);
-    // The landing pages ship with the default gallery, roster and trial
-    // already rendered in their own language. Keep those nodes intact.
-    if (isAtlas && !switchedLanguage && !location.search && !location.hash) {
-      renderHero();
+    // Each locale already ships the default text, stats and selections.
+    // Avoid rebuilding those nodes or calculating the same matchup twice.
+    if (!switchedLanguage && !location.search && !location.hash) {
+      if (isAtlas) renderHero();
+      else {
+        for (const side of armies) imageFor(find("." + side + "-pick .fighter-art"), pair[side]);
+      }
       renderPhase();
     } else {
       renderLanguage();

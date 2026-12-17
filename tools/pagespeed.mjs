@@ -11,14 +11,16 @@ const pages = {
 };
 const categories = ["performance", "accessibility", "best-practices", "seo"];
 const { values } = parseArgs({ options: {
-  "compare-home": { type: "boolean" },
+  "compare-home": { type: "boolean" }, "compare-duel": { type: "boolean" },
   check: { type: "boolean" }, lighthouse: { type: "boolean" }, mobile: { type: "boolean" },
 } });
+
+const comparison = values["compare-duel"] ? "duel" : values["compare-home"] ? "home" : null;
 
 async function checkPages() {
   const available = [];
   for (const [id, path] of Object.entries(pages)) {
-    if (values["compare-home"] && id !== "home" && id !== "enhome") continue;
+    if (comparison && id !== comparison && id !== "en" + comparison) continue;
     const url = origin + path;
     try {
       const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(30000) });
@@ -102,8 +104,8 @@ async function audit(engine, source, output, { id, url }, mode, prefix = "") {
 
 // In two independent Chrome sessions each language occupies every slot
 // exactly once, including the first load after browser startup.
-async function compareHome(targets, output) {
-  if (targets.length !== 2) throw Error("Both home pages must pass the site check.");
+async function compareLanguages(targets, output) {
+  if (targets.length !== 2) throw Error("Both language versions must pass the site check.");
   const [pl, en] = targets;
   const results = [];
   for (const order of [[en, pl, pl, en], [pl, en, en, pl]]) {
@@ -131,8 +133,9 @@ async function compareHome(targets, output) {
 }
 
 async function run() {
-  if (values["compare-home"] && !values.lighthouse) {
-    throw Error("Use --lighthouse --compare-home for a local PL/EN mobile comparison.");
+  if (values["compare-home"] && values["compare-duel"]) throw Error("Choose one page to compare.");
+  if (comparison && !values.lighthouse) {
+    throw Error(`Use --lighthouse --compare-${comparison} for a local PL/EN mobile comparison.`);
   }
   const targets = await checkPages();
   if (values.check || !targets.length) return;
@@ -142,7 +145,7 @@ async function run() {
   const source = values.lighthouse ? "lighthouse" : "pagespeed";
   const output = await mkdtemp(join(tmpdir(), `archon-${source}-`));
   console.log(`Reports (${source}): ${output}`);
-  if (values["compare-home"]) return compareHome(targets, output);
+  if (comparison) return compareLanguages(targets, output);
   const engine = values.lighthouse ? await startLighthouse() : { measure: pageSpeed };
   try {
     for (const mode of values.mobile ? ["mobile"] : ["mobile", "desktop"]) {

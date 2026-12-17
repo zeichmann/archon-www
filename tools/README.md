@@ -35,10 +35,13 @@ node tools/pagespeed.mjs --lighthouse
 Opcja `--mobile` działa również w tym trybie. Wyniki Lighthouse zależą od obciążenia komputera.
 Przy dużym rozrzucie powtórz serię i porównaj mediany czasów.
 
-### Porównanie polskiej i angielskiej strony głównej na telefonie
+### Porównanie wersji językowych na telefonie
+
+Pierwsze polecenie porównuje strony główne, drugie strony „Twarzą w twarz”.
 
 ```sh
 node tools/pagespeed.mjs --lighthouse --compare-home
+node tools/pagespeed.mjs --lighthouse --compare-duel
 ```
 
 Skrypt otwiera dwie osobne sesje Chrome. W pierwszej mierzy strony w kolejności EN, PL, PL, EN, w drugiej PL, EN, EN, PL.

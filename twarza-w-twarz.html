@@ -8,6 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/kronika/insignia.svg">
   <script>
     if (!location.search) {
+      // Bind the preloaded pair as soon as the parser reaches the end of the
+      // document. Custom matchups are resolved by the catalogue instead.
       for (const id of ["valkyrie", "manticore"]) {
         const portrait = document.createElement("link");
         portrait.rel = "preload";
@@ -15,11 +17,19 @@
         portrait.fetchPriority = "high";
         portrait.href = "assets/kronika/media/" + id + ".webp";
         document.head.append(portrait);
+        document.addEventListener("readystatechange", () => {
+          document.querySelector('[data-fighter-id="' + id + '"] .fighter-art').src = portrait.href;
+        }, { once: true });
+      }
+      if (!location.hash && matchMedia("(max-width: 570px)").matches) {
+        const root = document.documentElement;
+        root.classList.add("opening-view");
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("opening-view")));
       }
     }
   </script>
-  <link rel="stylesheet" href="assets/kronika/home.css?v=8">
-  <link rel="stylesheet" href="assets/kronika/strona.css?v=4">
+  <link rel="stylesheet" href="assets/kronika/home.css?v=10">
+  <link rel="stylesheet" href="assets/kronika/strona.css?v=5">
   <link rel="preload" href="assets/fonts/BarlowSemiCondensed-SemiBold-pl-en.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Cinzel-SemiBold-pl-en.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/CrimsonPro-Regular-pl-en.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,9 +51,9 @@
   <script defer src="assets/kronika/katalog.js?v=4"></script>
   <script defer src="assets/kronika/wiki/fighters.js?v=2"></script>
   <script defer src="assets/kronika/nawigacja.js?v=2"></script>
-  <script defer src="assets/kronika/strona.js?v=8"></script>
+  <script defer src="assets/kronika/strona.js?v=10"></script>
 </head>
-<body id="blades-landing">
+<body id="blades-landing" data-side="dark">
   <div id="bbt-kierunki">
     <div class="bbt-page duel-page" id="bbt-duel" data-side="dark">
       <a class="skip-story" href="#blades-main">Przejdź do treści</a>
@@ -100,7 +110,7 @@
               <h1 id="duel-title">Twarzą w twarz</h1>
               <p class="eyebrow" id="pick-side" data-copy="pickSide">Wybierz stronę pojedynku</p>
             </div>
-            <div class="contender light-pick">
+            <div class="contender light-pick" data-fighter-id="valkyrie">
               <button class="side-pick" type="button" data-pick="light" aria-pressed="false" aria-controls="duel-tactics">
                 <img class="fighter-art" fetchpriority="high" width="780" height="780" alt="">
                 <noscript><img class="fighter-art" fetchpriority="high" src="assets/kronika/media/valkyrie.webp" alt=""></noscript>
@@ -118,7 +128,7 @@
               </dl>
             </div>
             <div class="versus" aria-hidden="true"><i></i></div>
-            <div class="contender dark-pick">
+            <div class="contender dark-pick" data-fighter-id="manticore">
               <button class="side-pick" type="button" data-pick="dark" aria-pressed="true" aria-controls="duel-tactics">
                 <img class="fighter-art" fetchpriority="high" width="780" height="780" alt="">
                 <noscript><img class="fighter-art" fetchpriority="high" src="assets/kronika/media/manticore.webp" alt=""></noscript>
@@ -145,7 +155,7 @@
                   <p class="fighter-description">Schowaj się za pełnym kryształem. Półprzezroczysty tylko spowolni pocisk, a zanikający go przepuści. Gdy rywal wyjdzie na otwartą przestrzeń, strzel z żądła.</p>
                 </div>
                 <div class="rule-links">
-                  <button type="button" class="arena-link guide-link" data-copy="showArena" aria-haspopup="dialog">Zobacz arenę</button>
+                  <button type="button" class="arena-link guide-link" aria-haspopup="dialog">Zobacz arenę<svg aria-hidden="true" width="17" height="22" viewBox="0 0 19 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5 16 5.5M10 5.5h6v6M9 18.5H3v-6"/></svg></button>
                   <a class="guide-link fighter-profile" href="wiki.html#manticore">Karta w wiki <span aria-hidden="true">→</span></a>
                   <a class="guide-link" href="#blades-cycle">Premia pola <span aria-hidden="true">→</span></a>
                 </div>
@@ -183,7 +193,7 @@
               <button type="button" class="capture-mat enlarge-capture" data-defer-art aria-label="Powiększ kadr" aria-haspopup="dialog"><img class="capture-img" data-art="arena" data-alt="arenaAlt" loading="lazy" alt="Walkiria i Mantykora po przeciwnych stronach kamiennej areny z fioletowymi kryształami" src="assets/kronika/media/arena.webp"></button>
               <figcaption>
                 <span class="capture-caption" aria-live="polite">Na arenie sterujesz postacią w czasie rzeczywistym. Jeśli wygra atakujący, zajmie pole. Jeśli zwycięży obrońca, utrzyma pozycję.</span>
-                <button class="enlarge-capture word-action" aria-haspopup="dialog" type="button"><span data-copy="enlarge">Powiększ kadr</span><span aria-hidden="true">⤢</span></button>
+                <button class="enlarge-capture word-action" aria-haspopup="dialog" type="button"><span data-copy="enlarge">Powiększ kadr</span><svg aria-hidden="true" width="19" height="24" viewBox="0 0 19 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5 16 5.5M10 5.5h6v6M9 18.5H3v-6"/></svg></button>
               </figcaption>
             </figure>
           </div>
@@ -357,7 +367,7 @@
                 <button type="button" data-trial="return" aria-pressed="false" class="trial-choice">Powrót czarodziejki</button>
                 <button type="button" data-trial="seal" aria-pressed="false" class="trial-choice">Ślad pojedynku</button>
               </div>
-              <figure class="trial-brief" data-defer-art>
+              <figure class="trial-brief" data-scenario="solstice" data-defer-art>
                 <img class="trial-illustration" alt="" width="1000" height="500" loading="lazy" data-art="solstice" src="assets/kronika/media/solstice.avif">
                 <figcaption class="trial-orders" aria-live="polite" aria-atomic="true">
                   <p class="trial-location">Światłość · 3 ruchy · E5</p>
@@ -387,7 +397,8 @@
           </div>
         </section>
         <section class="download-chapter" data-defer-art id="blades-download" aria-labelledby="blades-download-title">
-          <img class="download-scenery" data-art="gate" alt="" width="1400" height="788" loading="lazy" src="assets/kronika/media/gate.avif">
+          <img class="download-scenery" data-defer-art alt="" width="1400" height="788" loading="lazy" data-src="assets/kronika/media/gate.avif">
+          <noscript><img class="download-scenery" alt="" width="1400" height="788" loading="lazy" src="assets/kronika/media/gate.avif"></noscript>
           <div class="download-wash" aria-hidden="true"></div>
           <div class="chapter-inner download-body">
             <p class="eyebrow" lang="en">Windows · Preview 3</p>

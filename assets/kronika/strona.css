@@ -195,7 +195,7 @@
 .fighter-copy p:last-child { margin-top: .65em; color: #dfd9d5; }
 .duel-lower .rule-links { margin-top: .7em; }
 .duel-lower .arena-link { margin: 0; min-height: 40px; }
-.arena-link::after { content: "⤢"; font: 22px/1 var(--text); }
+.download-scenery[data-src] { visibility: hidden; }
 .duel-results {
   border-left: 1px solid var(--line);
   padding-left: clamp(36px, 4vw, 76px);
