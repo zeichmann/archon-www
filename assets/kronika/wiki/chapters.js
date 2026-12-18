@@ -245,8 +245,8 @@ function wikiChapters(t) {
     t("Poziom komputera i zasady pojedynków ustawia się osobno. Trzy pierwsze [trials|próby] używają klasycznego poziomu komputera, a Ślad pojedynku łagodnego.",
       "Difficulty and duel rules are separate settings. The first three [trials|trials] use Classic difficulty and Duel’s Trace uses Gentle."));
   section("online", t("Pokój online", "Online rooms"),
-    t("Wybierz **Zagraj online → Utwórz pokój** i przekaż kod drugiej osobie. Gość wpisuje sześcioznakowy kod pokoju. Oboje musicie korzystać z tego samego serwera. Opcja **Zmień serwer** pozwala wskazać inny. Mecz sieciowy korzysta z klasycznych reguł.",
-      "Choose **Play online → Create room** and share the room code with your opponent. The guest enters the six-character code. Both players need the same server. Use **Change server** to select another one. Online matches use classic rules."));
+    t("W menu **Zagraj online** wybierz **Zaloguj przez azgames** i zatwierdź kod gry w przeglądarce. Możesz też grać jako gość. Wybierz **Utwórz pokój** i przekaż kod drugiej osobie. Gość wpisuje sześcioznakowy kod pokoju. Oboje musicie korzystać z tego samego serwera. Opcja **Zmień serwer** pozwala wskazać inny. Mecz sieciowy korzysta z klasycznych reguł.",
+      "In **Play online**, choose **Sign in with AZGames** and approve the game code in your browser, or play as a guest. Choose **Create room** and share the room code with your opponent. The guest enters the six-character code. Both players need the same server. Use **Change server** to select another one. Online matches use classic rules."));
   section("save", t("Kontynuowanie partii", "Continuing a match"),
     t("Gra zapisuje rozstrzygnięte tury przeciw komputerowi i w grze lokalnej we dwoje. **Kontynuuj** pokazuje rundę i stronę na ruchu. Zamknięcie w trakcie walki przywraca ostatnią zakończoną turę. Próby, pokaz i pokoje online mają osobne sesje.",
       "Computer matches and local two-player games save completed turns. **Continue** shows round and side to move. Closing during combat returns to the last resolved turn. Trials, demos and online rooms use separate sessions."),
@@ -261,9 +261,9 @@ function wikiChapters(t) {
       "**Environments** · Cartographer’s Table, Throne Room, Wizard’s Tower, Eclipse Temple, Celestial Citadel and Dragon Fortress."),
     t("Złote narożniki oznaczają cel ruchu, rubinowy znak zapowiada pojedynek, a łańcuch oznacza więźnia. Aby zobaczyć najazd kamery, wybierz oprawę epicką lub legendarną, włącz **Najazd kamery** oraz przejścia do areny w zakładce **Dźwięk**. Spacja pomija zbliżenie.",
       "Gold corners mark a move destination, a ruby symbol signals a duel and a chain marks a prisoner. For a camera close-up, choose Epic or Legendary visuals, enable the camera approach and turn on arena transitions under **Sound**. Space skips the close-up."));
-  section("versions", t("Preview 3 i wersja rozwojowa", "Preview 3 and development"),
-    t("Podstawowe rozdziały opisują wydanie **0.1.0-preview.3**. Rozdziały oznaczone **Wersja rozwojowa** i dodatkowe umiejętności na kartach opisują późniejsze zmiany w grze. Wersja instalacyjna ze strony nie zawiera tych dodatków.",
-      "Core chapters cover **0.1.0-preview.3**. Sections marked **Development** and the additional abilities on character pages cover later game changes. The installer on this site predates these additions."),
+  section("versions", t("Preview 4 i wersja rozwojowa", "Preview 4 and development"),
+    t("Podstawowe rozdziały opisują wydanie **0.1.0-preview.4**. Rozdziały oznaczone **Wersja rozwojowa** i dodatkowe umiejętności na kartach opisują późniejsze zmiany w grze. Wersja instalacyjna ze strony nie zawiera tych dodatków.",
+      "Core chapters cover **0.1.0-preview.4**. Sections marked **Development** and the additional abilities on character pages cover later game changes. The installer on this site predates these additions."),
     t("W wersji rozwojowej wybierz zasady klasyczne, [epic|epickie] lub [legendary|legendarne] na całą lokalną partię. Zapis zachowa wybór. Starsze zapisy bez wyboru trybu, próby i gra online używają zasad klasycznych.",
       "In development builds choose classic, [epic|Epic] or [legendary|Legendary] rules for a full local match. Saves preserve that choice. Older saves without a mode, trials and online play use classic rules."));
 

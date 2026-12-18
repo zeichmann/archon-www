@@ -174,7 +174,7 @@
   const byId = new Map(articles.map(a => [a.id, a]));
   nav.insertAdjacentHTML("beforeend", groups.map((group,i) => `<div class="nav-group${i===3?" upcoming":""}"><h2>${group}</h2>${chapters.filter(a => a.group === i).map(a =>
     `<a href="#${a.id}">${icon(a.icon)}${a.id==="wiki" ? t("Start wiki","Wiki home") : a.title}</a>`).join("")}</div>`).join("") +
-    `<a class="revision" href="#modes/versions">Preview 3 · ${t("Wersje gry","Game versions")} →</a>`);
+    `<a class="revision" href="#modes/versions">Preview 4 · ${t("Wersje gry","Game versions")} →</a>`);
   function gallery() {
     return `<div class="section-title">${caption("wiki/roster",t("Postacie","Characters"))}<a class="compare" href="#characters">${icon("compare")}${t("Porównaj statystyki","Compare stats")}</a></div>
       ${Object.entries(sides).map(([side,label],i)=>`<section class="faction ${side}">
@@ -186,7 +186,7 @@
     return `<div class="home-art" data-part="roster">${gallery()}</div>
       <div class="index-list" data-part="rules">${caption("wiki/rules", t("Zasady i tryby gry","Rules and modes"))}
       ${groups.slice(1).map((group,i)=>`<section><h3>${group}</h3>${chapters.filter(c=>c.group===i+1).map(c=>`<a href="#${c.id}">${icon(c.icon)}${c.title}</a>`).join("")}</section>`).join("")}</div>
-      <p class="revision-note">${inline(t("Podstawy dotyczą **Preview 3**. Zaawansowane tryby są opisane osobno. [modes/versions|Porównaj wersje gry].","Core rules cover **Preview 3**. Advanced modes are documented separately. [modes/versions|Compare game versions]."))}</p>`;
+      <p class="revision-note">${inline(t("Podstawy dotyczą **Preview 4**. Zaawansowane tryby są opisane osobno. [modes/versions|Porównaj wersje gry].","Core rules cover **Preview 4**. Advanced modes are documented separately. [modes/versions|Compare game versions]."))}</p>`;
   }
   function banner(a, part) {
     const sourceAttr = part ? "data-src" : "src";
@@ -232,7 +232,7 @@
   }
   function edition(a, section) {
     if (!isNew(a, section)) return "";
-    return `<a class="development" href="#modes/versions">${groups[3]} · ${t("po Preview 3","after Preview 3")}</a>`;
+    return `<a class="development" href="#modes/versions">${groups[3]} · ${t("po Preview 4","after Preview 4")}</a>`;
   }
   function reading(a) {
     return `<div class="text-columns"><div class="entries">${a.sections.map(s=>`<section class="entry${a.group===3?" later":""}" data-part="${s.id}">${caption(a.id+"/"+s.id,s.title)}${edition(a,s.id)}${s.blocks.map(block).join("")}</section>`).join("")}</div>
